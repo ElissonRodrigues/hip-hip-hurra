@@ -114,6 +114,33 @@ const KINDS := {
 		hands = Vector3(0.23, 1.16, 0.32),
 		feet = Vector3(0.54, 0.52, 0.12),
 	},
+	"cockroach":
+	{
+		name = "Barata",
+		speed = 20.0,
+		size = Vector2(1.2, 2.0),
+		room = 1.15,
+		turn = 9.0,
+		lean = 0.12,
+		bend = 0.25,
+		cycle = 4.0,
+		hop = 0.04,
+		hips = Vector3(0, 0.76, -0.15),
+		hands = Vector3(0.24, 1.02, 0.3),
+		feet = Vector3(0.5, 0.42, 0.3),
+	},
+	"football":
+	{
+		name = "Bola de futebol",
+		speed = 17.0,
+		size = Vector2(1.0, 1.3),
+		room = 1.25,
+		turn = 7.0,
+		lean = 0.3,
+		bend = 0.12,
+		cycle = 5.0,
+		hips = Vector3(0, 1.84, -0.02),
+	},
 	"flipflop":
 	{
 		name = "Chinelo",
@@ -162,6 +189,7 @@ const CRANK_LENGTH := 0.16
 const DOLL_LEG := 0.4  # coxa e canela do piloto de brinquedo
 const SPRING := 0.12  # quanto a mola do pula-pula cede
 const SOLE := 0.05  # altura da sola do chinelo
+const BALL := 0.5  # raio da bola de futebol
 const PEG := 0.72  # altura do apoio na perna de pau
 const GRIP := 1.62  # e de onde a mão segura
 
@@ -200,6 +228,8 @@ func roll(meters: float) -> void:
 			_strut()
 		elif kind == KINDS.frog:
 			_leap()
+		elif kind == KINDS.cockroach:
+			_scurry()
 		elif kind == KINDS.flipflop:
 			_flap()
 		elif kind == KINDS.stilts:
@@ -225,6 +255,9 @@ func pitch() -> float:
 func hand(side: float) -> Vector3:
 	if kind == KINDS.stilts:
 		return _along_stilt(side, GRIP)
+	if kind == KINDS.football:  # braços abertos, para se equilibrar
+		var sway := sin(_phase * 0.5) * 0.16 * _energy
+		return Vector3(side * 0.66, 2.24 + side * sway, 0.12)
 	if kind == KINDS.flipflop:  # braço de corrida, ao contrário da perna do mesmo lado
 		var swing := -sin(_stride(side)) * _energy
 		return Vector3(side * 0.24, 1.14 + swing * 0.1, 0.24 + swing * 0.24)
@@ -242,6 +275,11 @@ func foot(side: float) -> Vector3:
 		return pedal + Vector3(side * 0.13, 0.1, -0.07)
 	if kind == KINDS.stilts:
 		return _along_stilt(side, PEG) + Vector3(side * -0.07, 0.1, -0.03)
+	if kind == KINDS.football:
+		# O alto da bola anda para a frente: quem está em cima dá passos para trás.
+		var step := -sin(_stride(side)) * 0.2 * _energy
+		var top := sqrt(BALL * BALL - step * step - 0.01) + BALL
+		return Vector3(side * 0.1, top + 0.1 + _lift(side) * 0.2, step - 0.04)
 	if kind == KINDS.flipflop:
 		var forward := sin(_stride(side)) * 0.4 * _energy
 		return Vector3(side * 0.12, SOLE + 0.1 + _lift(side) * 0.3, forward)
@@ -342,6 +380,15 @@ func _leap() -> void:
 		parts[2].position = ankle
 		parts[2].rotation.x = stretch * 1.9
 		parts[3].rotation.x = stretch * 1.0
+
+
+## Três pernas de cada vez, como os insetos: a do meio de um lado com as pontas do outro.
+func _scurry() -> void:
+	for i in 6:
+		var side := 1.0 if i < 3 else -1.0
+		var angle := _phase + PI * (i % 2)
+		_legs[i].rotation.y = -side * sin(angle) * 0.4 * _energy
+		_legs[i].rotation.z = side * maxf(cos(angle), 0.0) * 0.3 * _energy
 
 
 ## O chinelo segue o pé, preso só pela ponta: no ar, o calcanhar dele cai.
@@ -532,6 +579,114 @@ func _build_frog() -> void:
 			_legs.append(node)
 		_legs[-1].position = Vector3(side * 0.34, 0.47, 0.36)
 	_leap()
+
+
+func _build_cockroach() -> void:
+	var shell := Color(0.42, 0.16, 0.05)
+	var dark := Color(0.2, 0.07, 0.03)
+	var amber := Color(0.72, 0.38, 0.12)
+	var b := Blocks.new()
+	b.ball(dark, Vector3(0, 0.36, -0.1), Vector3(0.38, 0.16, 0.88))
+	for ring in 5:  # anéis da barriga, que aparecem dos lados
+		b.ball(
+			amber,
+			Vector3(0, 0.34, -0.75 + ring * 0.24),
+			Vector3(0.405 - absf(ring - 2) * 0.03, 0.1, 0.09)
+		)
+	b.ball(amber, Vector3(0, 0.46, 0.58), Vector3(0.38, 0.17, 0.27))
+	b.ball(dark, Vector3(0, 0.52, 0.58), Vector3(0.22, 0.135, 0.17))
+	b.ball(shell, Vector3(0, 0.38, 0.86), Vector3(0.18, 0.15, 0.15))
+	# Asas fechadas: um casco achatado, com a emenda no meio e um veio de cada lado.
+	var middle := Vector3(0, 0.42, -0.28)
+	var half := Vector3(0.41, 0.17, 0.92)
+	b.ball(shell, middle, half)
+	for vein: float in [-0.5, 0.0, 0.5]:
+		var before := Vector3.ZERO
+		for i in 15:
+			var a := lerpf(0.5, 2.95, i / 14.0)
+			var around := Vector3(sin(a) * sin(vein), sin(a) * cos(vein), cos(a))
+			var point := middle + around * half
+			if i > 0:
+				b.tube(dark, before, point, 0.012 if vein == 0.0 else 0.007)
+			before = point
+	b.ball(_color, Vector3(0, 0.51, -0.12), Vector3(0.33, 0.13, 0.27))
+	b.ball(DARK, Vector3(0, 0.64, -0.15), Vector3(0.18, 0.06, 0.24))
+	for side: float in [1.0, -1.0]:
+		b.ball(Color.WHITE, Vector3(side * 0.13, 0.45, 0.94), Vector3(0.06, 0.07, 0.05))
+		b.ball(RUBBER, Vector3(side * 0.135, 0.46, 0.98), Vector3(0.03, 0.04, 0.03))
+		b.tube(amber, Vector3(side * 0.12, 0.38, -0.9), Vector3(side * 0.24, 0.42, -1.15), 0.02)
+		# As antenas são as rédeas.
+		var root := Vector3(side * 0.07, 0.5, 0.94)
+		var last := root
+		for i in range(1, 13):
+			var next := root.bezier_interpolate(
+				Vector3(side * 0.15, 1.1, 1.1),
+				hand(side) + Vector3(0, 0.12, 0.3),
+				hand(side),
+				i / 12.0
+			)
+			b.tube(dark, last, next, 0.016)
+			last = next
+		b.tube(dark, last, last + Vector3(side * 0.22, 0.02, -0.5), 0.011)
+		var stirrup: Vector3 = kind.feet * Vector3(side, 1, 1)
+		b.tube(DARK, Vector3(side * 0.27, 0.58, -0.05), stirrup + Vector3(0, -0.02, 0.02), 0.014)
+		b.box(STEEL, stirrup + Vector3(0, -0.11, 0.06), Vector3(0.12, 0.02, 0.07))
+	add_child(b.instance())
+	for side: float in [1.0, -1.0]:
+		for reach: float in [0.22, 0.0, -0.3]:
+			var leg := Blocks.new()
+			var knee := Vector3(side * 0.34, 0.14, reach)
+			var ankle := Vector3(side * 0.6, -0.27, reach * 1.8)
+			leg.tube(shell, Vector3.ZERO, knee, 0.05).tube(dark, knee, ankle, 0.028)
+			leg.tube(dark, ankle, ankle + Vector3(side * 0.1, -0.03, reach * 0.3), 0.018)
+			for i in range(1, 4):  # espinhos
+				var thorn := knee.lerp(ankle, i / 4.0)
+				leg.tube(dark, thorn, thorn + Vector3(side * 0.07, 0.03, 0), 0.008)
+			var node := leg.instance()
+			node.position = Vector3(side * 0.28, 0.33, reach * 1.6 + 0.12)
+			add_child(node)
+			_legs.append(node)
+
+
+## Bola clássica: doze gomos pretos nas pontas de um icosaedro, com as costuras entre eles.
+func _build_football() -> void:
+	_wheel_radius = BALL
+	var golden := (1.0 + sqrt(5.0)) / 2.0
+	var corners: Array[Vector3] = []
+	for a: float in [1.0, -1.0]:
+		for b: float in [golden, -golden]:
+			for corner: Vector3 in [Vector3(0, a, b), Vector3(a, b, 0), Vector3(b, 0, a)]:
+				corners.append(corner.normalized() * BALL)
+	var blocks := Blocks.new()
+	var leather := SphereMesh.new()
+	leather.radius = BALL
+	leather.height = BALL * 2
+	leather.radial_segments = 40
+	leather.rings = 20
+	blocks.add(leather, Color(0.96, 0.96, 0.94), Vector3.ZERO)
+	var patch := CylinderMesh.new()
+	patch.radial_segments = 5
+	patch.rings = 0
+	patch.bottom_radius = 0.185
+	patch.top_radius = 0.11
+	patch.height = 0.045
+	for corner in corners:
+		var up := corner.normalized()
+		var toward := Vector3.ZERO
+		for other in corners:
+			if other == corner or other.distance_to(corner) > BALL * 1.1:
+				continue
+			toward = (other - corner).slide(up).normalized()
+			if corner < other:  # cada costura uma vez só
+				var from := corner.lerp(other, 0.33).normalized() * BALL
+				var to := corner.lerp(other, 0.67).normalized() * BALL
+				var middle := (from + to).normalized() * BALL
+				blocks.tube(DARK, from, middle, 0.008).tube(DARK, middle, to, 0.008)
+		blocks.add(patch, RUBBER, up * (BALL - 0.015), Basis(up.cross(toward), up, toward))
+	var ball := blocks.instance()
+	ball.position.y = BALL
+	add_child(ball)
+	_wheels.append(ball)
 
 
 ## Um chinelo por pé, bem maior que o pé. A origem fica embaixo do dedo.
