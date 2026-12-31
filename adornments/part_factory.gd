@@ -1,9 +1,9 @@
 class_name PartFactory
 extends RefCounted
 ## Malhas e materiais dos enfeites. Peças iguais dividem o mesmo recurso:
-## quem for alterar um material precisa antes de um duplicate().
+## quem quiser um material diferente pede um variant(), sem alterar o original.
 
-var _cache := {}
+static var _cache := {}  # dura o jogo todo: refazer material recompila o shader e trava a tela
 
 
 func sphere(radius: float) -> SphereMesh:
@@ -51,6 +51,18 @@ func _smooth(color: Color, metallic: float, roughness: float) -> StandardMateria
 			m.albedo_color = color
 			m.metallic = metallic
 			m.roughness = roughness
+			return m
+	)
+
+
+## Um material como `base`, mas com outros valores.
+func variant(base: StandardMaterial3D, changes: Dictionary) -> StandardMaterial3D:
+	return _shared(
+		["variant", base, changes],
+		func() -> StandardMaterial3D:
+			var m := base.duplicate()
+			for property: String in changes:
+				m.set(property, changes[property])
 			return m
 	)
 

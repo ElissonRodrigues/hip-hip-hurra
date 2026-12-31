@@ -2,7 +2,9 @@ class_name Adornments
 extends RefCounted
 ## Constrói joias, acessórios e fantasias e os prende aos ossos do personagem.
 
+const WING := preload("res://adornments/wing.png")
 const GOLD := Color(1.0, 0.72, 0.22)
+const BLACK := Color(0.05, 0.03, 0.03)
 const RAINBOW: Array[Color] = [
 	Color(1, 0.35, 0.45),
 	Color(1, 0.62, 0.25),
@@ -61,6 +63,10 @@ func costume(type: String) -> void:
 			_unicorn()
 		"bear":
 			_bear()
+		"bee":
+			_bee()
+		"cow":
+			_cow()
 
 
 # --- joias ---
@@ -111,8 +117,7 @@ func _necklace() -> void:
 
 func _glasses() -> void:
 	var bone := _attach_to_bone("Bip01 Head")
-	var black: StandardMaterial3D = _factory.metal(Color(0.03, 0.03, 0.04)).duplicate()
-	black.roughness = 0.08
+	var black := _factory.variant(_factory.metal(Color(0.03, 0.03, 0.04)), {roughness = 0.08})
 	var d := _bone_point("Bip01 REye")
 	var e := _bone_point("Bip01 LEye")
 	var z := maxf(d.z, e.z) + 0.034
@@ -151,8 +156,7 @@ func _crown() -> void:
 	ring.height = 0.03
 	ring.cap_top = false
 	ring.cap_bottom = false
-	var gold: StandardMaterial3D = _factory.metal(GOLD).duplicate()
-	gold.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var gold := _factory.variant(_factory.metal(GOLD), {cull_mode = BaseMaterial3D.CULL_DISABLED})
 	_add_part(bone, ring, gold, base, Vector3.ZERO)
 	for i in 8:
 		var a := TAU * i / 8
@@ -200,15 +204,29 @@ func _flowers() -> void:
 
 func _fairy() -> void:
 	_flowers()
+	_wings(Vector2(0.62, 0.72), 0.35)
+	_skirt()
+	_wand()
+
+
+## `beat` é quanto dura cada batida, em segundos.
+func _wings(size: Vector2, beat: float) -> void:
 	var back := _attach_to_bone("Bip01 Spine2")
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = load("res://adornments/wing.png")
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.emission_enabled = true
-	material.emission = Color(0.35, 0.45, 0.6)
-	material.emission_energy_multiplier = 0.35
-	material.roughness = 0.3
+	var material := (
+		_factory
+		. variant(
+			_factory.matte(Color.WHITE),
+			{
+				albedo_texture = WING,
+				transparency = BaseMaterial3D.TRANSPARENCY_ALPHA,
+				cull_mode = BaseMaterial3D.CULL_DISABLED,
+				emission_enabled = true,
+				emission = Color(0.35, 0.45, 0.6),
+				emission_energy_multiplier = 0.35,
+				roughness = 0.3,
+			}
+		)
+	)
 	var wing_root := _bone_point("Bip01 Spine2") + Vector3(0, 0.02, -0.13)
 	for side: float in [1.0, -1.0]:
 		var hinge := Node3D.new()
@@ -216,8 +234,8 @@ func _fairy() -> void:
 		hinge.scale.x = side
 		back.add_child(hinge)
 		var wing := QuadMesh.new()
-		wing.size = Vector2(0.62, 0.72)
-		wing.center_offset = Vector3(0.31, 0.06, 0)
+		wing.size = size
+		wing.center_offset = Vector3(size.x / 2, 0.06, 0)
 		var mesh := MeshInstance3D.new()
 		mesh.mesh = wing
 		mesh.material_override = material
@@ -225,10 +243,8 @@ func _fairy() -> void:
 		hinge.add_child(mesh)
 		mesh.rotation.y = 0.25
 		var flap := mesh.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-		flap.tween_property(mesh, "rotation:y", 0.75, 0.35)
-		flap.tween_property(mesh, "rotation:y", 0.15, 0.35)
-	_skirt()
-	_wand()
+		flap.tween_property(mesh, "rotation:y", 0.75, beat)
+		flap.tween_property(mesh, "rotation:y", 0.15, beat)
 
 
 ## Saia de tule: três camadas onduladas, uma por cima da outra.
@@ -259,12 +275,10 @@ func _skirt() -> void:
 				]:
 					st.add_index(k)
 		st.generate_normals()
-		var tulle: StandardMaterial3D = (
-			_factory
-			. matte([Color(1, 0.62, 0.82), Color(0.86, 0.6, 1), Color(0.62, 0.75, 1)][layer])
-			. duplicate()
+		var color: Color = [Color(1, 0.62, 0.82), Color(0.86, 0.6, 1), Color(0.62, 0.75, 1)][layer]
+		var tulle := _factory.variant(
+			_factory.matte(color), {cull_mode = BaseMaterial3D.CULL_DISABLED}
 		)
-		tulle.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_add_part(hips, st.commit(), tulle, Vector3.ZERO, Vector3.ZERO)
 
 
@@ -286,10 +300,17 @@ func _wand() -> void:
 		palm + direction * 0.26
 	)
 	var star := palm + direction * 0.285
-	var glowing: StandardMaterial3D = _factory.matte(Color(1, 0.86, 0.3)).duplicate()
-	glowing.emission_enabled = true
-	glowing.emission = Color(1, 0.75, 0.2)
-	glowing.emission_energy_multiplier = 0.8
+	var glowing := (
+		_factory
+		. variant(
+			_factory.matte(Color(1, 0.86, 0.3)),
+			{
+				emission_enabled = true,
+				emission = Color(1, 0.75, 0.2),
+				emission_energy_multiplier = 0.8,
+			}
+		)
+	)
 	_add_part(hand, PartFactory.star(0.05, 0.022, 0.014), glowing, star, Vector3.ZERO)
 	var dust := CPUParticles3D.new()
 	var grain := SphereMesh.new()
@@ -322,14 +343,8 @@ func _bear() -> void:
 	_ball(bone, 0.034, _factory.plush(light), center + Vector3(0, 0.135, 0.085)).scale = Vector3(
 		1.15, 0.8, 0.8
 	)
-	_ball(bone, 0.012, _factory.metal(Color(0.05, 0.03, 0.03)), center + Vector3(0, 0.145, 0.112))
-	for side: float in [1.0, -1.0]:
-		_ball(
-			bone,
-			0.009,
-			_factory.metal(Color(0.05, 0.03, 0.03)),
-			center + Vector3(side * 0.042, 0.162, 0.07)
-		)
+	_ball(bone, 0.012, _factory.metal(BLACK), center + Vector3(0, 0.145, 0.112))
+	_hood_eyes(bone, center)
 	var belly := _attach_to_bone("Bip01 Spine")
 	var tummy := _ball(
 		belly, 0.15, _factory.plush(light), _bone_point("Bip01 Spine") + Vector3(0, 0.09, 0.1)
@@ -337,6 +352,74 @@ func _bear() -> void:
 	tummy.scale = Vector3(0.82, 1.15, 0.52)
 	var hips := _attach_to_bone("Bip01 Pelvis")
 	_ball(hips, 0.055, _factory.plush(brown), _bone_point("Bip01 Pelvis") + Vector3(0, 0.03, -0.16))
+
+
+func _hood_eyes(bone: Node3D, center: Vector3) -> void:
+	for side: float in [1.0, -1.0]:
+		_ball(bone, 0.009, _factory.metal(BLACK), center + Vector3(side * 0.042, 0.162, 0.07))
+
+
+func _bee() -> void:
+	var bone := _attach_to_bone("Bip01 Head")
+	var center := _hood(bone, Catalog.PLUSH_COLORS.bee)
+	_hood_eyes(bone, center)
+	for side: float in [1.0, -1.0]:
+		var root := center + Vector3(side * 0.04, 0.15, 0.02)
+		var tip := root + Vector3(side * 0.045, 0.115, 0.03)
+		_rod(bone, 0.005, _factory.matte(BLACK), root, tip)
+		_ball(bone, 0.018, _factory.plush(BLACK), tip)
+	_wings(Vector2(0.4, 0.46), 0.06)
+	var sting := CylinderMesh.new()
+	sting.top_radius = 0.0
+	sting.bottom_radius = 0.045
+	sting.height = 0.15
+	var hips := _attach_to_bone("Bip01 Pelvis")
+	var place := _bone_point("Bip01 Pelvis") + Vector3(0, 0.02, -0.2)
+	_add_part(hips, sting, _factory.plush(BLACK), place, Vector3(-105, 0, 0))
+
+
+func _cow() -> void:
+	var white: Color = Catalog.PLUSH_COLORS.cow
+	var pink := Color(0.95, 0.6, 0.62)
+	var bone := _attach_to_bone("Bip01 Head")
+	var center := _hood(bone, white)
+	_hood_eyes(bone, center)
+	for side: float in [1.0, -1.0]:
+		var ear := _ball(
+			bone, 0.045, _factory.plush(BLACK), center + Vector3(side * 0.145, 0.085, 0.0)
+		)
+		ear.scale = Vector3(1.0, 0.55, 0.4)
+		ear.rotation_degrees.z = -side * 18
+		var horn := CylinderMesh.new()
+		horn.top_radius = 0.003
+		horn.bottom_radius = 0.018
+		horn.height = 0.07
+		_add_part(
+			bone,
+			horn,
+			_factory.matte(Color(0.9, 0.8, 0.6)),
+			center + Vector3(side * 0.075, 0.175, 0.01),
+			Vector3(0, 0, -side * 22)
+		)
+		# Mancha em volta de um olho só.
+		if side > 0:
+			var patch := center + Vector3(0.05, 0.15, 0.045)
+			_ball(bone, 0.034, _factory.plush(BLACK), patch).scale = Vector3(1.0, 0.9, 0.7)
+	var muzzle := center + Vector3(0, 0.135, 0.085)
+	_ball(bone, 0.034, _factory.plush(pink), muzzle).scale = Vector3(1.4, 0.75, 0.8)
+	for side: float in [1.0, -1.0]:
+		_ball(bone, 0.006, _factory.metal(BLACK), muzzle + Vector3(side * 0.02, 0.004, 0.026))
+	# Sininho no pescoço.
+	var neck := _attach_to_bone("Bip01 Spine2")
+	var bell := center + Vector3(0, -0.235, 0.15)
+	_ball(neck, 0.028, _factory.metal(GOLD), bell)
+	_ball(neck, 0.008, _factory.metal(BLACK), bell + Vector3(0, -0.026, 0.008))
+	# Rabo fino com um tufo na ponta.
+	var hips := _attach_to_bone("Bip01 Pelvis")
+	var tail := _bone_point("Bip01 Pelvis") + Vector3(0, 0.05, -0.14)
+	var tuft := tail + Vector3(0.03, -0.38, -0.08)
+	_rod(hips, 0.01, _factory.plush(white), tail, tuft)
+	_ball(hips, 0.032, _factory.plush(BLACK), tuft).scale = Vector3(0.8, 1.5, 0.8)
 
 
 func _unicorn() -> void:

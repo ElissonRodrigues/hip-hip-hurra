@@ -15,3 +15,5 @@ Nada desta pasta vai para o APK.
 - `images/hair.py`: texturas de cabelo. Espera em `cab/<avatar>/` os avatares da Microsoft Rocketbox listados em `hair_avatars.txt`.
 - `images/makeup.py`: maquiagens e asa da fada.
 - `generate_fall.gd`: animação de queda.
+- `costume/`: macacão das fantasias (`character/*/costume.res`), feito do corpo de cada personagem.
+  Precisa de numpy, scipy e scikit-image: `PYTHON=<python com elas> godot --headless --path . -s tools/costume/mesh.gd`.

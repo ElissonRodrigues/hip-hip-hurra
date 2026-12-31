@@ -78,9 +78,27 @@ const JEWELRY := {
 	"set": "Brincos e colar"
 }
 const ACCESSORIES := {"none": "Nenhum", "glasses": "Óculos", "crown": "Coroa", "flowers": "Flores"}
-const COSTUMES := {"none": "Sem fantasia", "fairy": "Fada", "unicorn": "Unicórnio", "bear": "Urso"}
-# Fantasias de corpo inteiro: cor da pelúcia.
-const PLUSH_COLORS := {"unicorn": Color(0.8, 0.76, 0.84), "bear": Color(0.42, 0.24, 0.12)}
+const COSTUMES := {
+	"none": "Sem fantasia",
+	"fairy": "Fada",
+	"unicorn": "Unicórnio",
+	"bear": "Urso",
+	"bee": "Abelha",
+	"cow": "Vaquinha",
+}
+# Toda fantasia cobre o corpo inteiro. As de pelúcia têm capuz.
+const FAIRY_COLOR := Color(0.93, 0.62, 0.86)
+const PLUSH_COLORS := {
+	"unicorn": Color(0.8, 0.76, 0.84),
+	"bear": Color(0.42, 0.24, 0.12),
+	"bee": Color(0.98, 0.72, 0.08),
+	"cow": Color(0.88, 0.86, 0.83),
+}
+# Desenho da pelúcia: listras com esta largura em metros, ou manchas.
+const PLUSH_PATTERNS := {
+	"bee": {stripe_width = 0.085, second_color = Color(0.05, 0.04, 0.04)},
+	"cow": {has_patches = true, second_color = Color(0.05, 0.045, 0.045)},
+}
 # Brilho médio do cabelo em cada head.png, para a tinta sair na cor certa.
 const HAIR_BRIGHTNESS := {
 	"male":

@@ -50,6 +50,15 @@ func _run_tests() -> void:
 	game._change_style("hairstyle", 1)
 	wardrobe._save("costume_female", "none")
 	var hairstyle: String = wardrobe.selected("hairstyle")
+	# A fantasia substitui a roupa, que volta quando ela sai.
+	wardrobe._save("outfit_female", "suit")
+	var suit_shown := _shows_outfit(game)
+	var costumes_cover := true
+	for costume: String in Catalog.COSTUMES:
+		wardrobe._save("costume_female", costume)
+		costumes_cover = costumes_cover and _shows_outfit(game) == (costume == "none")
+	wardrobe._save("costume_female", "none")
+	costumes_cover = costumes_cover and suit_shown and _shows_outfit(game)
 	# Mexer no rosto de costas traz o personagem de frente.
 	game._character.rotation.y = PI
 	game._change_style("makeup", 1)
@@ -66,6 +75,7 @@ func _run_tests() -> void:
 		and changes > 80
 		and hairstyle == "coily"
 		and facing_front
+		and costumes_cover
 		and cheered
 		and migrated
 	):
@@ -79,11 +89,21 @@ func _run_tests() -> void:
 				changes = changes,
 				hairstyle = hairstyle,
 				facing_front = facing_front,
+				costumes_cover = costumes_cover,
 				cheered = cheered,
 				migrated = migrated
 			}
 		)
 		quit(1)
+
+
+## A roupa escolhida (terno) está no corpo?
+func _shows_outfit(game: Node) -> bool:
+	game._character.dress(game._wardrobe.look())
+	for part: MeshInstance3D in game._character._appearance._parts:
+		if "f020_body" in part.mesh.surface_get_material(0).resource_name:
+			return part.material_override == null
+	return false
 
 
 ## Quem atualiza da versão 1.7 continua com o estilo que tinha.

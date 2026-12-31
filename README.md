@@ -62,5 +62,5 @@ Cada pasta reúne o código e os arquivos de uma parte do jogo, como recomenda a
 - Só `voice/voice.gd` fala com o plugin Android. O teste troca o plugin por um falso.
 - Opção nova de estilo: uma linha em `wardrobe/catalog.gd` e os arquivos na pasta dela.
   Cabelo também precisa do brilho em `HAIR_BRIGHTNESS`; fundo novo fica em `scenery/scenery.gd`.
-- Material vindo de `adornments/part_factory.gd` é dividido entre peças: use `duplicate()` antes de alterar.
+- Material vindo de `adornments/part_factory.gd` é dividido entre peças e dura o jogo todo: para mudar algo, use `variant()`.
 - `wardrobe/legacy_preferences.gd` converte os estilos salvos até a versão 1.7. Pode sair quando ninguém mais usar essas versões.

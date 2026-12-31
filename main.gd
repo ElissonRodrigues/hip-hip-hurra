@@ -36,6 +36,7 @@ func _ready() -> void:
 	_style_panel.change_requested.connect(_change_style)
 	_style_panel.closed.connect(_set_style_panel_open.bind(false))
 	%StyleButton.pressed.connect(_set_style_panel_open.bind(true))
+	%DanceButton.pressed.connect(_dance)
 	(%FemaleButton if _wardrobe.gender == "female" else %MaleButton).button_pressed = true
 	%MaleButton.pressed.connect(_select_gender.bind("male"))
 	%FemaleButton.pressed.connect(_select_gender.bind("female"))
@@ -95,6 +96,12 @@ func _react_to_tap(point: Vector2) -> void:
 	if part:
 		_title.text = "Hip hip..."
 		_character.play_gesture(part)
+		_character.sway_from(point)
+
+
+func _dance() -> void:
+	if _character.dance():
+		_title.text = "Dançando!"
 
 
 func _on_knocked() -> void:
@@ -139,7 +146,7 @@ func _set_style_panel_open(open: bool) -> void:
 	else:
 		_character.rotation.y = 0.0
 	_style_panel.visible = open
-	for node: Control in [_title, _text_input, _status, _microphone, %StyleButton]:
+	for node: Control in [_title, _text_input, _status, _microphone, %StyleButton, %DanceButton]:
 		node.visible = not open
 	_camera.move_to(GameCamera.BODY if open else GameCamera.GAME)
 

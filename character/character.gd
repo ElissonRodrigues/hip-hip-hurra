@@ -22,6 +22,9 @@ const CLIPS := {
 		"dust_off": [1.0, 4.6, 1.2],
 		"stretch": [0.3, 5.5, 1.3],
 		"angry": [0.3, 4.5, 1.2],
+		"dance_cool": [0.3, 28.6, 1.0],
+		"dance_silly": [0.4, 25.0, 1.0],
+		"dance_aggressive": [0.3, 25.0, 1.0],
 	},
 	"female":
 	{
@@ -34,10 +37,14 @@ const CLIPS := {
 		"dust_off": [1.0, 4.2, 1.2],
 		"stretch": [0.3, 5.5, 1.3],
 		"angry": [0.3, 4.5, 1.2],
+		"dance_cool": [0.4, 22.8, 1.0],
+		"dance_silly": [0.4, 33.8, 1.0],
+		"dance_aggressive": [0.4, 23.5, 1.0],
 	},
 }
 # O que ele faz logo depois de se levantar de uma queda, sorteado sem repetir o último.
 const RECOVERY_GESTURES: Array[String] = ["dust_off", "stretch", "angry", "head"]
+const DANCES: Array[String] = ["dance_cool", "dance_silly", "dance_aggressive"]
 const FALL := &"mocap/fall"
 const FINGER_DISTANCE := 4.0  # metros à frente da câmera; fica entre ela e o rosto
 const BONES := {
@@ -67,6 +74,7 @@ var _gaze: Gaze
 var _appearance: Appearance
 var _state := State.STANDING
 var _last_recovery := ""
+var _next_dance := 0
 
 
 func switch_to(gender: String) -> void:
@@ -137,6 +145,15 @@ func play_gesture(gesture: String) -> void:
 	_anim.play_section("mocap/" + gesture, clip[0], clip[1], 0.15, clip[2])
 
 
+## Cada chamada passa para a dança seguinte. Devolve false se estiver no chão.
+func dance() -> bool:
+	if _state != State.STANDING:
+		return false
+	play_gesture(DANCES[_next_dance])
+	_next_dance = (_next_dance + 1) % DANCES.size()
+	return true
+
+
 func look_toward(point: Vector2) -> void:
 	_gaze.target = get_viewport().get_camera_3d().project_position(point, FINGER_DISTANCE)
 	_gaze.following = true
@@ -146,21 +163,35 @@ func stop_looking() -> void:
 	_gaze.following = false
 
 
+## O toque de um lado empurra o tronco para o outro.
+func sway_from(point: Vector2) -> void:
+	if _state != State.STANDING:
+		return
+	var camera := get_viewport().get_camera_3d()
+	var middle := camera.unproject_position(_bone_place("Bip01 Spine1")).x
+	var reach := TOUCH_REACH * get_viewport().get_visible_rect().size.y
+	var side := clampf((point.x - middle) / reach, -1.0, 1.0)
+	# Inclina em volta do eixo da câmera e torce um pouco em volta da vertical.
+	var axis := (camera.global_basis.z + Vector3.UP * 0.6).normalized() * side
+	_gaze.sway(_skeleton.global_basis.inverse() * axis)
+
+
 ## Parte do corpo mais próxima do ponto tocado, ou "" se o toque foi fora do personagem.
 func touched_part(point: Vector2) -> String:
 	var camera := get_viewport().get_camera_3d()
 	var nearest := TOUCH_REACH * get_viewport().get_visible_rect().size.y
 	var part := ""
 	for bone: String in BONES:
-		var place := (
-			_skeleton.global_transform
-			* _skeleton.get_bone_global_pose(_skeleton.find_bone(bone)).origin
-		)
-		var distance := camera.unproject_position(place).distance_to(point)
+		var distance := camera.unproject_position(_bone_place(bone)).distance_to(point)
 		if distance < nearest:
 			nearest = distance
 			part = BONES[bone]
 	return part
+
+
+func _bone_place(bone: String) -> Vector3:
+	var pose := _skeleton.get_bone_global_pose(_skeleton.find_bone(bone))
+	return _skeleton.global_transform * pose.origin
 
 
 func _load_animation(gesture: String, loop: Animation.LoopMode) -> Animation:

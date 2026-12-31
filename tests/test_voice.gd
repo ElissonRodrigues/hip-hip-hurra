@@ -40,6 +40,7 @@ func _run_tests() -> void:
 	voice.attach_plugin(plugin)
 	_check("começa sentindo batidas", plugin.requests == ["startKnockDetection"])
 	await _test_touch(game)
+	_test_dance(game)
 
 	voice._on_permission_result(Voice.PERMISSION, false)
 	_check(
@@ -102,6 +103,10 @@ func _test_touch(game: Node) -> void:
 		"toque com o dedo tremendo mexe na cabeça",
 		character._anim.current_animation == "mocap/head"
 	)
+	for side: float in [-1.0, 1.0]:
+		_drag(head + Vector2(side * 60, 0), Vector2.ZERO)
+		var axis := skeleton.global_basis * character._gaze._sway_axis
+		_check("toque de um lado empurra para o outro", signf(axis.z) == side)
 	character._anim.play(Character.IDLE)
 
 	_drag(head, Vector2(200, 0), false)
@@ -120,6 +125,24 @@ func _test_touch(game: Node) -> void:
 		is_equal_approx(character.rotation.y, turn) and not character._gaze.following
 	)
 	game._set_style_panel_open(false)
+
+
+func _test_dance(game: Node) -> void:
+	var anim: AnimationPlayer = game._character._anim
+	var button: Button = game.get_node("%DanceButton")
+	var dances: Array[String] = []
+	for i in Character.DANCES.size():
+		button.pressed.emit()
+		dances.append(anim.current_animation)
+	_check(
+		"cada toque no botão muda a dança",
+		dances == Character.DANCES.map(func(dance: String) -> String: return "mocap/" + dance)
+	)
+	anim.advance(60.0)
+	_check(
+		"a dança acaba e ele volta a esperar",
+		anim.current_animation == Character.IDLE and game._title.text == "Hip hip..."
+	)
 
 
 ## Encosta o dedo, arrasta e, se `lift`, solta.

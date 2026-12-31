@@ -2,6 +2,15 @@
 
 O texto de cada versão vira a página dela em Releases.
 
+## 1.10
+
+- Botão Dançar: três danças para cada personagem; cada toque passa para a próxima.
+- Fantasias novas: abelha e vaquinha.
+- Com fantasia, a roupa não aparece mais por baixo.
+- Trocar de fantasia trava bem menos.
+- O corpo balança conforme o lado do toque e o tronco acompanha o dedo.
+- O grito do hurra aparece antes da torcida, em vez de disputar com ela.
+
 ## 1.9
 
 - Ícone novo: o personagem de braços para cima, gritando hurra.
