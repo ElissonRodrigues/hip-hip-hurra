@@ -84,6 +84,21 @@ const KINDS := {
 		hands = Vector3(0.09, 1.66, 0.34),
 		feet = Vector3(0.36, 0.86, 0.02),
 	},
+	"chicken":
+	{
+		name = "Galinha",
+		speed = 16.0,
+		size = Vector2(1.0, 1.8),
+		room = 1.25,
+		turn = 7.0,
+		lean = 0.25,
+		bend = 0.2,
+		cycle = 5.0,
+		hop = 0.1,
+		hips = Vector3(0, 1.49, -0.16),
+		hands = Vector3(0.13, 1.62, 0.3),
+		feet = Vector3(0.44, 0.9, 0.16),
+	},
 	"stilts":
 	{
 		name = "Pernas de pau",
@@ -130,6 +145,8 @@ var _crank: Node3D
 var _phase := 0.0  # ângulo da passada
 var _energy := 0.0  # 0 parado, 1 andando
 var _legs: Array[Node3D] = []  # do cavalo ou de pau
+var _wings: Array[Node3D] = []
+var _head: Node3D
 var _spring: Node3D
 var _doll_legs: Array[Node3D] = []
 
@@ -151,6 +168,8 @@ func roll(meters: float) -> void:
 		_energy = lerpf(_energy, 1.0 if meters > 0.02 else 0.0, 0.1)
 		if kind == KINDS.horse:
 			_gallop()
+		elif kind == KINDS.chicken:
+			_strut()
 		elif kind == KINDS.stilts:
 			for i in 2:
 				_aim(_legs[i], _stilt_tip(1.0 - i * 2.0), _stilt_top(1.0 - i * 2.0))
@@ -234,6 +253,15 @@ func _gallop() -> void:
 		_legs[i].get_child(0).rotation.x = maxf(-cos(angle), 0.0) * 1.2 * _energy
 
 
+func _strut() -> void:
+	for i in 2:
+		var angle := _phase + PI * i
+		_legs[i].rotation.x = sin(angle) * 0.75 * _energy
+		_legs[i].get_child(0).rotation.x = maxf(-cos(angle), 0.0) * 1.3 * _energy
+		_wings[i].rotation.z = (1.0 - i * 2.0) * (0.15 + absf(sin(_phase * 2.0)) * 0.9 * _energy)
+	_head.position.z = sin(_phase * 2.0) * 0.07 * _energy
+
+
 func _stilt_tip(side: float) -> Vector3:
 	var angle := _phase + (0.0 if side > 0 else PI)
 	var lift := maxf(cos(angle), 0.0) * 0.16
@@ -296,6 +324,64 @@ func _build_horse() -> void:
 		lower.cone(RUBBER, Vector3(0, -0.5, 0.01), Vector3.UP, 0.085, 0.06, 0.1)
 		var shin := lower.instance()
 		shin.position.y = -0.45
+		leg.add_child(shin)
+		add_child(leg)
+		_legs.append(leg)
+
+
+func _build_chicken() -> void:
+	var white := Color(0.97, 0.95, 0.9)
+	var red := Color(0.88, 0.08, 0.08)
+	var yellow := Color(1, 0.65, 0.08)
+	var b := Blocks.new()
+	b.ball(white, Vector3(0, 1.02, -0.05), Vector3(0.36, 0.38, 0.52))
+	b.ball(white, Vector3(0, 1.12, 0.3), Vector3(0.27, 0.32, 0.27))
+	b.cone(white, Vector3(0, 1.45, 0.42), Vector3(0, 0.95, 0.3).normalized(), 0.22, 0.12, 0.5)
+	for i in 5:  # rabo em leque
+		var way := Vector3((i - 2) * 0.16, 0.6, -0.42)
+		var root := Vector3((i - 2) * 0.05, 1.15, -0.42)
+		b.tube(white.darkened(0.06 * (i % 2)), root, root + way * 0.75, 0.075)
+	b.ball(_color, Vector3(0, 1.2, -0.12), Vector3(0.3, 0.22, 0.27))
+	b.ball(DARK, Vector3(0, 1.4, -0.15), Vector3(0.18, 0.06, 0.24))
+	for side: float in [1.0, -1.0]:
+		var stirrup: Vector3 = kind.feet * Vector3(side, 1, 1)
+		b.tube(DARK, Vector3(side * 0.27, 1.32, -0.06), stirrup + Vector3(0, 0.03, 0.03), 0.014)
+		b.box(STEEL, stirrup + Vector3(0, -0.11, 0.06), Vector3(0.12, 0.02, 0.07))
+	add_child(b.instance())
+	var h := Blocks.new()
+	h.ball(white, Vector3(0, 1.8, 0.53), Vector3(0.15, 0.17, 0.17))
+	h.cone(yellow, Vector3(0, 1.78, 0.76), Vector3.BACK, 0.075, 0.005, 0.2)
+	for i in 3:
+		h.ball(
+			red, Vector3(0, 1.97 - absf(i - 1) * 0.03, 0.43 + i * 0.09), Vector3(0.03, 0.08, 0.06)
+		)
+	for side: float in [1.0, -1.0]:
+		h.ball(red, Vector3(side * 0.03, 1.64, 0.68), Vector3(0.03, 0.07, 0.03))
+		h.ball(Color.WHITE, Vector3(side * 0.115, 1.84, 0.61), Vector3(0.035, 0.05, 0.05))
+		h.ball(RUBBER, Vector3(side * 0.137, 1.845, 0.63), Vector3(0.02, 0.028, 0.028))
+	_head = h.instance()
+	add_child(_head)
+	for side: float in [1.0, -1.0]:
+		var wing := Blocks.new()
+		for i in 3:
+			var feather := Vector3(side * 0.03, -0.12 - i * 0.05, -0.05 - i * 0.12)
+			wing.ball(white.darkened(0.05 * i), feather, Vector3(0.05, 0.17, 0.22))
+		var node := wing.instance()
+		node.position = Vector3(side * 0.33, 1.22, -0.12)
+		add_child(node)
+		_wings.append(node)
+		var upper := Blocks.new()
+		upper.ball(white, Vector3(0, -0.08, 0), Vector3(0.13, 0.2, 0.15))
+		upper.tube(yellow, Vector3.ZERO, Vector3(0, -0.36, 0), 0.04)
+		var leg := upper.instance()
+		leg.position = Vector3(side * 0.17, 0.75, -0.05)
+		var lower := Blocks.new()
+		lower.tube(yellow, Vector3.ZERO, Vector3(0, -0.35, 0), 0.036)
+		for toe: Vector3 in [Vector3(-0.11, 0, 0.18), Vector3(0, 0, 0.22), Vector3(0.11, 0, 0.18)]:
+			lower.tube(yellow, Vector3(0, -0.35, 0), toe + Vector3(0, -0.355, 0), 0.03)
+		lower.tube(yellow, Vector3(0, -0.35, 0), Vector3(0, -0.355, -0.11), 0.028)
+		var shin := lower.instance()
+		shin.position.y = -0.36
 		leg.add_child(shin)
 		add_child(leg)
 		_legs.append(leg)
