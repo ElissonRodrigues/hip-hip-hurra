@@ -338,6 +338,7 @@ func _place_everything(delta: float) -> void:
 	var spin := sin(_skid * 14.0) * 0.6 if _skid > 0.0 else 0.0
 	_vehicle.rotation.y = lerpf(_vehicle.rotation.y, tilt * 0.2 + spin, smooth)
 	_vehicle.roll(_speed * delta)
+	_vehicle.rotation.x = _vehicle.pitch()
 	_character.transform = _vehicle.transform * Transform3D(Basis(), _rider.seat())
 
 	_circuit.transform = _circuit.frame(distance).inverse()
@@ -346,6 +347,7 @@ func _place_everything(delta: float) -> void:
 	for rival in _rivals:
 		rival.node.transform = _circuit.frame(rival.distance, rival.side)
 		rival.node.position.y += rival.node.bounce()
+		rival.node.rotate_object_local(Vector3.RIGHT, rival.node.pitch())
 		# Na chegada, ninguém para entre a câmera e quem correu.
 		var ahead: float = rival.distance - distance
 		var is_in_front := state == State.FINISHED and ahead > 2.0 and ahead < 9.0
