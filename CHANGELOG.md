@@ -5,7 +5,7 @@ O texto de cada versão vira a página dela em Releases.
 ## 1.10
 
 - Botão Dançar com seis danças, cada uma com a música dela: galinha, russa, charleston, moonwalk, lambada e balada.
-- Fantasias novas: abelha, com bumbum listrado e ferrão; vaquinha, com úbere na personagem feminina; e dinossauro.
+- Fantasias novas: abelha, com bumbum listrado e ferrão; vaquinha, com úbere na personagem feminina; dinossauro, tubarão, panda, coelho, burro e borboleta.
 - Fada com vestido de cetim, renda e tule; a saia acompanha as pernas e a varinha desvia do corpo.
 - Com fantasia, a roupa não aparece mais por baixo.
 - Trocar de fantasia trava bem menos.

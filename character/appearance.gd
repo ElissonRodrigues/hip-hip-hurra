@@ -13,7 +13,7 @@ var _gender: String
 var _skeleton: Skeleton3D
 var _default_model: Dictionary  # malha e pele que já vêm no body.fbx
 var _parts: Array[MeshInstance3D] = []
-var _adornments: Adornments
+var _adornments: Costumes
 var _loaded := {}  # caminho -> recurso; ler do disco trava a tela
 var _in_use := {}
 
@@ -59,7 +59,7 @@ func dress(look: Dictionary) -> void:
 		part.free()
 	if _adornments:
 		_adornments.remove()
-	_adornments = Adornments.new(_skeleton, head.mesh, model.skin)
+	_adornments = Costumes.new(_skeleton, head.mesh, model.skin)
 	_adornments.jewelry(look.jewelry)
 	_adornments.accessory(look.accessory)
 	_adornments.costume(look.costume, _gender)

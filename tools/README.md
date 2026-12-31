@@ -14,6 +14,7 @@ Nada desta pasta vai para o APK.
   `ffmpeg -i gravacao.m4a -ar 16000 -ac 1 -c:a pcm_s16le -bitexact -map_metadata -1 ../tests/samples/positive/nome.wav`
 - `images/hair.py`: texturas de cabelo. Espera em `cab/<avatar>/` os avatares da Microsoft Rocketbox listados em `hair_avatars.txt`.
 - `images/makeup.py`: maquiagens e asa da fada.
+- `images/butterfly.py`: asa da borboleta.
 - `generate_fall.gd`: animação de queda.
 - `costume/`: macacão das fantasias (`character/*/costume.res`), feito do corpo de cada personagem.
   Precisa de numpy, scipy e scikit-image: `PYTHON=<python com elas> godot --headless --path . -s tools/costume/mesh.gd`.

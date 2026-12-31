@@ -8,6 +8,8 @@ uniform float thickness = 0.012;
 uniform vec3 second_color : source_color = vec3(0.0);
 uniform float stripe_width = 0.0;
 uniform bool has_patches = false;
+uniform bool has_belly = false;  // frente do tronco
+uniform bool has_limbs = false;  // braços, ombros e pernas
 
 float noise(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -37,6 +39,14 @@ void fragment() {
 		base = mix(color, second_color, smoothstep(-0.12, 0.12, sin(UV.y * PI / stripe_width)));
 	} else if (has_patches) {
 		base = mix(color, second_color, smoothstep(0.57, 0.59, smooth_noise(vec3(UV2, UV.y) * 6.5 + 3.0)));
+	}
+	if (has_belly) {
+		vec2 from = vec2(UV2.x / 0.125, (UV.y - 1.12) / 0.27);
+		float belly = (1.0 - smoothstep(0.94, 1.0, length(from))) * step(UV2.y, 0.0);
+		base = mix(color, second_color, belly);
+	} else if (has_limbs) {
+		float arm = max(smoothstep(0.195, 0.205, abs(UV2.x)) * step(0.95, UV.y), smoothstep(1.255, 1.265, UV.y));
+		base = mix(color, second_color, max(arm, 1.0 - smoothstep(0.835, 0.845, UV.y)));
 	}
 	ALBEDO = base * (0.86 + 0.22 * fur) + base * rim * 0.45;
 	ROUGHNESS = 1.0;
