@@ -8,6 +8,7 @@ uniform float thickness = 0.012;
 uniform vec3 second_color : source_color = vec3(0.0);
 uniform float stripe_width = 0.0;
 uniform bool has_patches = false;
+uniform bool has_crumbs = false;  // casquinha frita
 uniform bool has_belly = false;  // frente do tronco
 uniform bool has_limbs = false;  // braços, ombros e pernas
 
@@ -39,6 +40,12 @@ void fragment() {
 		base = mix(color, second_color, smoothstep(-0.12, 0.12, sin(UV.y * PI / stripe_width)));
 	} else if (has_patches) {
 		base = mix(color, second_color, smoothstep(0.57, 0.59, smooth_noise(vec3(UV2, UV.y) * 6.5 + 3.0)));
+	}
+	if (has_crumbs) {
+		vec3 place = vec3(UV2, UV.y);
+		float crumb = smooth_noise(place * 170.0);
+		base = mix(second_color, color * 1.15, smoothstep(-0.5, 0.8, crumb));
+		base = mix(base, second_color, 0.45 * smoothstep(0.45, 0.8, smooth_noise(place * 9.0)));
 	}
 	if (has_belly) {
 		vec2 from = vec2(UV2.x / 0.125, (UV.y - 1.12) / 0.27);

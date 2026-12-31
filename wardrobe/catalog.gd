@@ -91,6 +91,7 @@ const COSTUMES := {
 	"rabbit": "Coelho",
 	"donkey": "Burro",
 	"butterfly": "Borboleta",
+	"coxinha": "Coxinha",
 }
 # Toda fantasia cobre o corpo inteiro. As de pelúcia têm capuz.
 const FAIRY_COLOR := Color(0.8, 0.3, 0.52)
@@ -105,6 +106,7 @@ const PLUSH_COLORS := {
 	"rabbit": Color(0.68, 0.6, 0.58),
 	"donkey": Color(0.42, 0.4, 0.42),
 	"butterfly": Color(0.12, 0.09, 0.14),
+	"coxinha": Color(0.93, 0.87, 0.74),  # só braços e pernas; a gota é frita
 }
 # Desenho da pelúcia: listras com esta largura em metros, manchas, barriga ou braços e pernas.
 const PLUSH_PATTERNS := {

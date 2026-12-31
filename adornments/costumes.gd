@@ -31,6 +31,8 @@ func costume(type: String, gender: String) -> void:
 			_donkey()
 		"butterfly":
 			_butterfly()
+		"coxinha":
+			_coxinha()
 	_merge_parts()
 
 
@@ -531,6 +533,72 @@ func _butterfly() -> void:
 	_wings(Vector2(0.78, 0.92), 0.45, paint)
 
 
+## Gota empanada: o bojo vai preso ao tronco e a ponta, à cabeça.
+func _coxinha() -> void:
+	var crust: Dictionary = {has_crumbs = true, second_color = Color(0.5, 0.22, 0.04)}
+	var color := Color(0.78, 0.42, 0.1)
+	var fried := _factory.plush(color, crust)
+	var bone := _attach_to_bone("Bip01 Head")
+	var center := _hood(bone, color, crust)
+	var tip: Array[Vector2] = [
+		Vector2(0.119, 0.03),
+		Vector2(0.115, 0.08),
+		Vector2(0.092, 0.14),
+		Vector2(0.062, 0.21),
+		Vector2(0.036, 0.28),
+		Vector2(0.018, 0.34),
+		Vector2(0.0, 0.37),
+	]
+	_add_part(bone, _turned(tip, 1.2, -0.05), fried, center, Vector3.ZERO)
+	var bulge: Array[Vector2] = [
+		Vector2(0.0, -0.24),
+		Vector2(0.13, -0.225),
+		Vector2(0.225, -0.175),
+		Vector2(0.28, -0.09),
+		Vector2(0.295, 0.0),
+		Vector2(0.28, 0.1),
+		Vector2(0.25, 0.21),
+		Vector2(0.21, 0.32),
+		Vector2(0.165, 0.4),
+		Vector2(0.125, 0.45),
+	]
+	var waist := _bone_point("Bip01 Spine") + Vector3(0, -0.02, 0.01)
+	_add_part(_attach_to_bone("Bip01 Spine"), _turned(bulge, 0.95, 0.0), fried, waist, Vector3.ZERO)
+
+
+## Peça de torno: gira `profile` (raio, altura) em volta de Y. `depth` estica em Z e `bend`
+## entorta o alto para a frente.
+func _turned(profile: Array[Vector2], depth: float, bend: float) -> ArrayMesh:
+	const SEGMENTS := 40
+	const STEPS := 4  # entre dois pontos do perfil
+	var last := profile.size() - 1
+	var rows := last * STEPS
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for f in rows + 1:
+		var i := mini(floori(f / float(STEPS)), last - 1)
+		var ring := profile[i].cubic_interpolate(
+			profile[i + 1],
+			profile[maxi(i - 1, 0)],
+			profile[mini(i + 2, last)],
+			f / float(STEPS) - i
+		)
+		for v in SEGMENTS + 1:
+			var a := TAU * v / SEGMENTS
+			var lift := pow(f / float(rows), 2.0) * bend
+			var place := Vector3(sin(a) * ring.x, ring.y, cos(a) * ring.x * depth + lift)
+			st.set_uv(Vector2(v / float(SEGMENTS), place.y))
+			st.set_uv2(Vector2(place.x, place.z))
+			st.add_vertex(place)
+	for f in rows:
+		for v in SEGMENTS:
+			var i := f * (SEGMENTS + 1) + v
+			for k: int in [i, i + SEGMENTS + 1, i + 1, i + 1, i + SEGMENTS + 1, i + SEGMENTS + 2]:
+				st.add_index(k)
+	st.generate_normals()
+	return st.commit()
+
+
 func _unicorn() -> void:
 	var white: Color = Catalog.PLUSH_COLORS.unicorn
 	var pink := Color(1, 0.7, 0.82)
@@ -576,7 +644,7 @@ func _unicorn() -> void:
 
 
 ## Capuz felpudo com abertura para o rosto. Devolve o centro da cabeça.
-func _hood(bone: Node3D, color: Color) -> Vector3:
+func _hood(bone: Node3D, color: Color, pattern := {}) -> Vector3:
 	var eyes := (_bone_point("Bip01 REye") + _bone_point("Bip01 LEye")) / 2
 	var center := eyes + Vector3(0, 0.01, -0.085)
 	const OPENING := 132.0
@@ -589,15 +657,17 @@ func _hood(bone: Node3D, color: Color) -> Vector3:
 		var a := deg_to_rad(OPENING) * f / BANDS
 		for v in SEGMENTS + 1:
 			var b := TAU * v / SEGMENTS
-			st.set_uv(Vector2(b / TAU, a))
-			st.add_vertex(center + _hood_point(a, b))
+			var place := _hood_point(a, b)
+			st.set_uv(Vector2(b / TAU, a if pattern.is_empty() else place.y))
+			st.set_uv2(Vector2(place.x, place.z))
+			st.add_vertex(center + place)
 	for f in BANDS:
 		for v in SEGMENTS:
 			var i := f * (SEGMENTS + 1) + v
 			for k: int in [i, i + SEGMENTS + 1, i + 1, i + 1, i + SEGMENTS + 1, i + SEGMENTS + 2]:
 				st.add_index(k)
 	st.generate_normals()
-	var material := _factory.plush(color)
+	var material := _factory.plush(color, pattern)
 	_add_part(bone, st.commit(), material, Vector3.ZERO, Vector3.ZERO)
 	# Barra do capuz, que também esconde a borda aberta da malha.
 	for v in 44:
