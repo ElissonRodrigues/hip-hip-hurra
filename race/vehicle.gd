@@ -137,12 +137,11 @@ const KINDS := {
 		room = 1.3,
 		turn = 7.0,
 		lean = 0.2,
-		bend = 0.12,
+		bend = -0.8,  # recostado, de lado no colo
+		aside = PI / 2,
 		cycle = 4.6,  # igual ao do chinelo, que dá a pose de quem carrega
 		hop = 0.07,
-		hips = Vector3(0, 1.17, -0.27),
-		hands = Vector3(0.1, 1.38, 0.23),
-		feet = Vector3(0.3, 0.76, 0.02),
+		hips = Vector3(0.06, 1.12, 0.36),
 	},
 	"football":
 	{
@@ -219,7 +218,7 @@ var _legs: Array[Node3D] = []  # do cavalo ou de pau
 var _wings: Array[Node3D] = []
 var _head: Node3D
 var _spring: Node3D
-var _runner: Vehicle  # quem corre levando o outro nas costas
+var _runner: Vehicle  # quem corre levando o outro no colo
 var _is_carrying := false
 var _doll_legs: Array[Node3D] = []
 
@@ -277,12 +276,19 @@ func hand(side: float) -> Vector3:
 	if kind == KINDS.football:  # braços abertos, para se equilibrar
 		var sway := sin(_phase * 0.5) * 0.16 * _energy
 		return Vector3(side * 0.66, 2.24 + side * sway, 0.12)
-	if _is_carrying:  # segura as pernas de quem vai em cima
-		return Vector3(side * 0.27, 0.98, 0.14)
+	if _runner:  # um braço no pescoço de quem carrega, o outro na barriga
+		return Vector3(-0.02, 1.44, -0.13) if side > 0 else Vector3(0.05, 1.3, 0.5)
+	if _is_carrying:  # um braço sob os joelhos, o outro nas costas de quem vai no colo
+		return Vector3(0.36, 1.06, 0.5) if side > 0 else Vector3(-0.26, 1.16, 0.5)
 	if kind == KINDS.flipflop:  # braço de corrida, ao contrário da perna do mesmo lado
 		var swing := -sin(_stride(side)) * _energy
 		return Vector3(side * 0.24, 1.14 + swing * 0.1, 0.24 + swing * 0.24)
 	return kind.hands * Vector3(side, 1, 1)
+
+
+## Para onde quem vai em cima está virado.
+func facing() -> Basis:
+	return Basis(Vector3.UP, kind.get("aside", 0.0))
 
 
 ## Para onde o cotovelo dobra: aberto no guidão, para trás ao correr.
@@ -307,6 +313,8 @@ func foot(side: float) -> Vector3:
 		return Vector3(side * 0.12, sole + 0.1 + _lift(side) * 0.3, forward)
 	if kind == KINDS.scooter and side < 0:
 		return Vector3(-0.05, 0.27, -0.2)
+	if _runner:
+		return Vector3(0.68, 0.82, 0.36 - side * 0.07)
 	return kind.feet * Vector3(side, 1, 1)
 
 
@@ -332,7 +340,7 @@ func add_carrier(gender: String) -> void:
 	add_child(carrier)
 	carrier.switch_to(gender)
 	carrier.dress(Catalog.PLAIN_LOOK)
-	carrier.position = carrier.ride(_runner).seat()
+	carrier.transform = carrier.ride(_runner).place()
 
 
 ## Piloto de brinquedo, para os adversários.
@@ -341,14 +349,14 @@ func add_doll(suit: Color, skin: Color) -> void:
 		_runner.add_doll(suit.darkened(0.45), skin.lerp(Color(0.6, 0.4, 0.3), 0.5))
 	var b := Blocks.new()
 	var hips: Vector3 = kind.hips
-	var up := Vector3(0, cos(kind.bend), sin(kind.bend))
+	var up := facing() * Vector3(0, cos(kind.bend), sin(kind.bend))
 	var neck := hips + up * 0.5
 	b.tube(suit, hips + up * 0.05, hips + up * 0.38, 0.15)
 	b.ball(skin, neck + Vector3(0, 0.16, 0.03), Vector3(0.13, 0.15, 0.14))
 	b.ball(_color, neck + Vector3(0, 0.22, 0), Vector3(0.165, 0.15, 0.18))
 	b.box(DARK, neck + Vector3(0, 0.17, 0.14), Vector3(0.2, 0.05, 0.08))
 	for side: float in [1.0, -1.0]:
-		var shoulder := hips + up * 0.44 + Vector3(side * 0.18, 0, 0)
+		var shoulder := hips + up * 0.44 + facing() * Vector3(side * 0.18, 0, 0)
 		var bent := Rider.joint(shoulder, hand(side), 0.29, 0.29, elbow(side))
 		b.tube(suit, shoulder, bent, 0.055).tube(suit, bent, hand(side), 0.045)
 		b.ball(DARK, hand(side), Vector3.ONE * 0.06)
@@ -367,9 +375,9 @@ func add_doll(suit: Color, skin: Color) -> void:
 func _move_doll_legs() -> void:
 	for i in _doll_legs.size():
 		var side := 1.0 if i < 2 else -1.0
-		var hip: Vector3 = kind.hips + Vector3(side * 0.09, 0, 0)
+		var hip: Vector3 = kind.hips + facing() * Vector3(side * 0.09, 0, 0)
 		var ankle := foot(side)
-		var pole := Vector3(side * 0.25, 0.5, 1)
+		var pole := facing() * Vector3(side * 0.25, 0.5, 1)
 		var knee := Rider.joint(hip, ankle, DOLL_LEG, DOLL_LEG, pole)
 		if i % 2:
 			_aim(_doll_legs[i], knee, ankle)

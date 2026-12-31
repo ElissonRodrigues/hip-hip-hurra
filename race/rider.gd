@@ -16,29 +16,33 @@ static func joint(from: Vector3, to: Vector3, upper: float, lower: float, pole: 
 
 
 ## Lugar do personagem, no espaço do veículo, para o quadril cair no banco.
-func seat() -> Vector3:
-	var skeleton := get_skeleton()
-	return vehicle.kind.hips - skeleton.get_bone_global_rest(_bone("Pelvis")).origin
+func place() -> Transform3D:
+	var turn := vehicle.facing()
+	var pelvis := get_skeleton().get_bone_global_rest(_bone("Pelvis")).origin
+	return Transform3D(turn, vehicle.kind.hips - turn * pelvis)
 
 
 func _process_modification_with_delta(_delta: float) -> void:
 	var skeleton := get_skeleton()
 	skeleton.reset_bone_poses()
-	var bend: float = vehicle.kind.bend * (1.0 - cheer * 0.7)
+	var bend: float = vehicle.kind.bend
+	if bend > 0:  # endireita as costas para comemorar
+		bend *= 1.0 - cheer * 0.7
 	_turn(skeleton, "Pelvis", Basis(Vector3.RIGHT, bend * 0.4))
 	_turn(skeleton, "Spine", Basis(Vector3.RIGHT, bend * 0.4))
 	_turn(skeleton, "Spine1", Basis(Vector3.RIGHT, bend * 0.2))
 	_turn(skeleton, "Neck", Basis(Vector3.RIGHT, -bend * 0.4))
-	_turn(skeleton, "Head", Basis(Vector3.RIGHT, -bend * 0.5))
-	var start := seat()
+	var here := place().affine_inverse()
+	var ahead := Basis.IDENTITY.slerp(here.basis, 0.6)  # de lado, vira o rosto para a pista
+	_turn(skeleton, "Head", ahead * Basis(Vector3.RIGHT, -bend * 0.5))
 	for side: float in [1.0, -1.0]:
 		var name_start := "L " if side > 0 else "R "
-		var up := Vector3(side * 0.42, 2.0, -0.02) + Vector3(0, start.y, start.z)
-		var hand := vehicle.hand(side).lerp(up, cheer) - start
+		var up := Vector3(side * 0.42, 2.0, minf(bend, 0.0) * 0.9 - 0.02)
+		var hand := (here * vehicle.hand(side)).lerp(up, cheer)
 		var elbow := vehicle.elbow(side).lerp(Vector3(side, 0, 0.3), cheer)
 		_limb(skeleton, name_start, ["UpperArm", "Forearm", "Hand"], hand, elbow)
 		var knee := Vector3(side * 0.25, 0.5, 1)
-		_limb(skeleton, name_start, ["Thigh", "Calf", "Foot"], vehicle.foot(side) - start, knee)
+		_limb(skeleton, name_start, ["Thigh", "Calf", "Foot"], here * vehicle.foot(side), knee)
 		var foot := _bone(name_start + "Foot")
 		var pose := skeleton.get_bone_global_pose(foot)
 		var pitch := Basis(Vector3.RIGHT, vehicle.foot_pitch(side))

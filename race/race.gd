@@ -352,7 +352,7 @@ func _place_everything(delta: float) -> void:
 	_vehicle.rotation.y = lerpf(_vehicle.rotation.y, tilt * 0.2 + spin, smooth)
 	_vehicle.roll(_speed * delta)
 	_vehicle.rotation.x = _vehicle.pitch()
-	_character.transform = _vehicle.transform * Transform3D(Basis(), _rider.seat())
+	_character.transform = _vehicle.transform * _rider.place()
 
 	_circuit.transform = _circuit.frame(distance).inverse()
 	for obstacle in _obstacles:
