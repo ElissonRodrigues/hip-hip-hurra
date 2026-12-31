@@ -24,9 +24,9 @@ scripts/lint.sh fix      # arruma sozinho o que der
 
 1. Em `export_presets.cfg`, aumente `version/code` e `version/name`.
 2. Escreva as novidades em `CHANGELOG.md`, com o título `## <versão>`.
-3. Envie para a `main`.
+3. Abra um pull request e junte na `main` quando os testes passarem. A `main` não aceita envio direto.
 
-O GitHub testa, compila e cria a release. Sem versão nova, ele só testa e compila.
+Ao juntar, o GitHub testa, compila e cria a release. Sem versão nova, ele só testa e compila.
 Tudo que o CI baixa tem o SHA-256 conferido. Ao trocar a versão do Godot, refaça `scripts/gradle-verification.xml`:
 em `android/build`, rode `GRADLE_USER_HOME=$(mktemp -d) ./gradlew --write-verification-metadata sha256 assembleStandardRelease` e copie `gradle/verification-metadata.xml`.
 Com o cache antigo do Gradle a lista sai incompleta; por isso a pasta vazia.
