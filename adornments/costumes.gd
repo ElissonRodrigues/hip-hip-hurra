@@ -456,9 +456,8 @@ func _rabbit() -> void:
 		var place := center + Vector3(side * 0.0068, 0.104, 0.108)
 		_add_part(bone, tooth, _factory.matte(Color(1, 0.99, 0.95)), place, Vector3.ZERO)
 	_ball(bone, 0.011, pink, center + Vector3(0, 0.147, 0.112)).scale = Vector3(1.2, 0.8, 0.8)
-	_ball(_attach_to_bone("Bip01 Spine"), 0.15, white, _bone_point("Bip01 Spine") + Vector3(0, 0.09, 0.105)).scale = Vector3(
-		0.82, 1.15, 0.55
-	)
+	var belly := _bone_point("Bip01 Spine") + Vector3(0, 0.09, 0.105)
+	_ball(_attach_to_bone("Bip01 Spine"), 0.15, white, belly).scale = Vector3(0.82, 1.15, 0.55)
 	_ball(
 		_attach_to_bone("Bip01 Pelvis"),
 		0.085,
@@ -484,9 +483,8 @@ func _donkey() -> void:
 		var a := lerpf(0.35, -2.2, i / 13.0)
 		var tuft := center + Vector3(0, cos(a) * 0.178, sin(a) * 0.168)
 		_ball(bone, 0.026, dark, tuft)
-	_ball(_attach_to_bone("Bip01 Spine"), 0.15, light, _bone_point("Bip01 Spine") + Vector3(0, 0.09, 0.105)).scale = Vector3(
-		0.82, 1.15, 0.55
-	)
+	var belly := _bone_point("Bip01 Spine") + Vector3(0, 0.09, 0.105)
+	_ball(_attach_to_bone("Bip01 Spine"), 0.15, light, belly).scale = Vector3(0.82, 1.15, 0.55)
 	var hips := _attach_to_bone("Bip01 Pelvis")
 	var tail := _bone_point("Bip01 Pelvis") + Vector3(0, 0.05, -0.14)
 	var end := tail + Vector3(0.03, -0.38, -0.1)
