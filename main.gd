@@ -131,7 +131,8 @@ func _open_race() -> void:
 	_voice.stop_listening()
 	%DanceButton.button_pressed = false
 	_race = load("res://race/race.tscn").instantiate()
-	_race.won.connect(_cheer)
+	_race.started.connect(_play_music.bind(RACE_MUSIC))
+	_race.finished.connect(_on_race_finished)
 	_race.closed.connect(_close_race)
 	add_child(_race)
 	_race.open(_character)
@@ -140,11 +141,21 @@ func _open_race() -> void:
 	_play_music(RACE_MUSIC)
 
 
+## Quem venceu grita; se foi o jogador, a torcida responde depois.
+func _on_race_finished(won: bool) -> void:
+	%Music.stop()
+	%ShoutSound.stream = load("res://audio/shout_%s.ogg" % (_wardrobe.gender if won else "male"))
+	%ShoutSound.play()
+	if won:
+		_race.create_tween().tween_callback(_cheer).set_delay(1.4)  # some se a corrida fechar
+
+
 func _close_race() -> void:
 	_race.release()
 	_race.queue_free()
 	_race = null
 	%Music.stop()
+	%ShoutSound.stop()
 	_camera.make_current()
 	_scenery.switch_to(_wardrobe.selected("background"))
 	_show_main_screen(true)

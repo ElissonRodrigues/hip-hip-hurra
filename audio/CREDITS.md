@@ -16,4 +16,7 @@ Músicas das danças, do OpenGameArt:
 - Lambada: https://opengameart.org/content/tropical-loop "Tropical Loop", GlitchArt
 - Balada: https://opengameart.org/content/funky-house "Funky House", Of Far Different Nature
 
+Hakuna matata (`shout_male.ogg`, `shout_female.ogg`): vozes `pt_BR-faber-medium` e `it_IT-paola-medium` do Piper
+(https://huggingface.co/rhasspy/piper-voices, dados CC0), com compressão e eco do ffmpeg.
+
 O som da queda (fall.ogg) foi sintetizado para este jogo.

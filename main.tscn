@@ -101,6 +101,9 @@ script = ExtResource("12")
 [node name="Character" type="Node3D" parent="."]
 script = ExtResource("2")
 
+[node name="ShoutSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
 [node name="CheerSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("4")

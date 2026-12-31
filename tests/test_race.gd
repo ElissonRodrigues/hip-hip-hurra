@@ -22,7 +22,7 @@ func _run_tests() -> void:
 		game._open_race()
 		var race: Race = game._race
 		race.set_process(false)
-		race.won.connect(func() -> void: wins[0] += 1)
+		race.finished.connect(func(won: bool) -> void: wins[0] += int(won))
 		race._type = type
 		for careful: bool in [true, false]:
 			race.start()
@@ -40,6 +40,10 @@ func _run_tests() -> void:
 				time += STEP
 			if time >= 200.0:
 				failures.append(type + " não chega")
+			var shout: AudioStream = game.get_node("%ShoutSound").stream
+			var winner: String = game._wardrobe.gender if careful else "male"
+			if not shout or not shout.resource_path.ends_with("shout_%s.ogg" % winner):
+				failures.append(type + " chega sem o grito de quem venceu")
 			if (wins[0] > before) != careful:
 				failures.append("%s: pista livre %s, vitória %s" % [type, careful, not careful])
 			print("%s %s: %.0f s, %s" % [type, careful, time, race.get_node("%Place").text])

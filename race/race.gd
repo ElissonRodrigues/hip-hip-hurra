@@ -2,7 +2,8 @@ class_name Race
 extends Node3D
 ## Minijogo de corrida. Quem dirige fica parado na origem e a pista é que anda.
 
-signal won
+signal started
+signal finished(won: bool)
 signal closed
 
 enum State { CHOOSING, COUNTDOWN, RUNNING, FINISHED }
@@ -19,6 +20,8 @@ const RIVALS := [
 	[Color(0.1, 0.7, 0.3), Color(0.95, 0.95, 0.95), Color(0.45, 0.28, 0.2), -1.8, 6.0, -2.5, 0.97],
 	[Color(1, 0.65, 0.05), Color(0.55, 0.25, 0.8), Color(0.8, 0.55, 0.4), 1.8, 3.0, 0.0, 0.99],
 ]
+const RIVAL_NAMES: Array[String] = ["azul", "verde", "laranja"]
+const SHOUT := "Hakuna matata!"
 const OBSTACLE_GAP := 0.8  # segundos de um para o outro
 const SKID_SECONDS := 0.9
 const BOOST_REACH := Vector2(1.0, 1.2)
@@ -81,6 +84,7 @@ func start() -> void:
 	%Chooser.hide()
 	%Controls.show()
 	%Hint.text = "Segure Acelerar"
+	started.emit()
 
 
 func _choose(step: int) -> void:
@@ -251,13 +255,21 @@ func _finish(place: int) -> void:
 	state = State.FINISHED
 	_shot = FRONT
 	%Place.text = "%dº lugar%s" % [place, "!" if place == 1 else ""]
-	%Hint.text = "Você ganhou!" if place == 1 else "Quase! Tente de novo"
+	%Hint.text = SHOUT if place == 1 else "O piloto %s: %s" % [_leader(), SHOUT]
 	%Start.text = "De novo"
 	%Chooser.show()
 	%Controls.hide()
 	if place == 1:
 		_rider.create_tween().tween_property(_rider, "cheer", 1.0, 0.4)
-		won.emit()
+	finished.emit(place == 1)
+
+
+func _leader() -> String:
+	var first := 0
+	for i in _rivals.size():
+		if _rivals[i].distance > _rivals[first].distance:
+			first = i
+	return RIVAL_NAMES[first]
 
 
 func _hit_obstacles() -> void:
