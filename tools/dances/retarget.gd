@@ -29,13 +29,10 @@ const SOURCES := {
 	"R Calf": "RightLeg",
 	"R Foot": "RightFoot",
 }
-# Membros em que a pose de descanso dos dois esqueletos aponta para lados diferentes.
-const LIMBS := {
-	"UpperArm": "Forearm", "Forearm": "Hand", "Thigh": "Calf", "Calf": "Foot", "Foot": "Toe0"
-}
-const NEXT_IN_SOURCE := {
-	"UpperArm": "ForeArm", "Forearm": "Hand", "Thigh": "Leg", "Calf": "Foot", "Foot": "ToeBase"
-}
+# Membros em que a pose de descanso dos dois esqueletos aponta para lados diferentes. O pé não
+# entra: nos dois a sola está reta no chão, só a altura do tornozelo muda.
+const LIMBS := {"UpperArm": "Forearm", "Forearm": "Hand", "Thigh": "Calf", "Calf": "Foot"}
+const NEXT_IN_SOURCE := {"UpperArm": "ForeArm", "Forearm": "Hand", "Thigh": "Leg", "Calf": "Foot"}
 
 # Arquivo da CMU, início e fim em segundos e para que lado ele dança (0 = de frente).
 const DANCES := {
@@ -52,6 +49,12 @@ const SQUAT_DANCE := "dance_russian"
 const KICKS := 10  # em cada repetição; par, para emendar
 const SQUAT_LEAN := 22.0  # graus para a frente, para o peso cair sobre o pé
 
+# Aqui o pé desliza de propósito; nas outras, fica parado no chão enquanto apoia.
+const SLIDING_DANCE := "dance_moonwalk"
+const STILL_SPEED := 0.3  # m/s; na gravação, pé mais lento que isso e baixo está apoiado
+const LOW := 0.05  # metros acima do ponto mais baixo por perto
+const EASE_FRAMES := 4  # para o pé prender e soltar sem tranco
+
 var _names: Array[String] = []
 var _parents: Array[int] = []
 var _offsets: Array[Vector3] = []
@@ -64,9 +67,7 @@ func _init() -> void:
 		var clip: Array = DANCES[dance]
 		_read(OS.get_environment("BVH").path_join(clip[0] + ".bvh"))
 		for gender in Catalog.GENDERS:
-			var animation := _retarget(
-				gender, clip[1], clip[2], deg_to_rad(clip[3]), dance == SQUAT_DANCE
-			)
+			var animation := _retarget(gender, clip[1], clip[2], deg_to_rad(clip[3]), dance)
 			var file := "res://character/%s/animations/%s.res" % [gender, dance]
 			var error := ResourceSaver.save(animation, file, ResourceSaver.FLAG_COMPRESS)
 			print(file, ": ", error_string(error))
@@ -126,7 +127,8 @@ func _turns(row: PackedFloat64Array) -> Array[Basis]:
 	return turns
 
 
-func _retarget(gender: String, from: float, to: float, side: float, squat: bool) -> Animation:
+func _retarget(gender: String, from: float, to: float, side: float, dance: String) -> Animation:
+	var squat := dance == SQUAT_DANCE
 	var body: Node = load("res://character/%s/body.fbx" % gender).instantiate()
 	var skeleton: Skeleton3D = body.get_node("Skeleton3D")
 	var idle_scene: Node = load("res://character/%s/animations/idle.fbx" % gender).instantiate()
@@ -175,7 +177,7 @@ func _retarget(gender: String, from: float, to: float, side: float, squat: bool)
 	var places: Array[Vector3] = []
 	var world: Array[Transform3D] = []  # o Skeleton3D só atualiza as poses globais em cena
 	world.resize(skeleton.get_bone_count())
-	var floor_height := INF
+	var poses: Array[Array] = []  # world de cada quadro
 	for frame in frames:
 		var t := frame / FRAMES_PER_SECOND
 		var row := _rows[mini(first + roundi(t / _row_seconds), last)]
@@ -204,20 +206,132 @@ func _retarget(gender: String, from: float, to: float, side: float, squat: bool)
 			var step := skeleton.get_bone_pose_position(i) if parent >= 0 else Vector3.ZERO
 			world[i] = base * Transform3D(Basis(pose), step)
 			animation.rotation_track_insert_key(tracks[i], t, pose)
-		for foot: String in ["L Toe0", "R Toe0", "L Foot", "R Foot"]:
-			var index := _bone(skeleton, foot)
-			floor_height = minf(
-				floor_height, world[index].origin.y - skeleton.get_bone_global_rest(index).origin.y
-			)
 		places.append(place)
+		poses.append(world.duplicate())
+	var moves: Array[Vector3] = []  # do lugar da gravação para o do palco
+	var floors: Array[float] = []
 	for frame in frames:
-		var place := places[frame] - _average(places, frame)
-		place.y = places[frame].y - (0.0 if squat else floor_height)
-		animation.position_track_insert_key(root_track, frame / FRAMES_PER_SECOND, place)
+		floors.append(
+			minf(_height(skeleton, poses[frame], "L "), _height(skeleton, poses[frame], "R "))
+		)
+	for frame in frames:
+		var move := -_average(places, frame)
+		move.y = 0.0 if squat else -_smooth(floors, frame)
+		moves.append(move)
+		animation.position_track_insert_key(
+			root_track, frame / FRAMES_PER_SECOND, places[frame] + move
+		)
+	if not squat:
+		for leg: String in ["L ", "R "]:
+			var goals := _plant(skeleton, poses, moves, floors, leg, dance != SLIDING_DANCE)
+			for frame in frames:
+				_bend_leg(skeleton, animation, tracks, poses[frame], leg, goals[frame], frame)
 	animation.optimize()
 	body.free()
 	idle_scene.free()
 	return animation
+
+
+## Quanto o pé está acima de onde fica em descanso.
+func _height(skeleton: Skeleton3D, pose: Array, side: String) -> float:
+	var lowest := INF
+	for bone: String in ["Toe0", "Foot"]:
+		var index := _bone(skeleton, side + bone)
+		lowest = minf(lowest, pose[index].origin.y - skeleton.get_bone_global_rest(index).origin.y)
+	return lowest
+
+
+func _smooth(values: Array[float], frame: int) -> float:
+	var sum := 0.0
+	for i in range(frame - 2, frame + 3):
+		sum += values[clampi(i, 0, values.size() - 1)]
+	return sum / 5.0
+
+
+## Onde o tornozelo deve estar em cada quadro, no espaço da gravação: parado e encostado no chão
+## enquanto o pé apoia, nunca abaixo dele.
+func _plant(
+	skeleton: Skeleton3D,
+	poses: Array[Array],
+	moves: Array[Vector3],
+	floors: Array[float],
+	side: String,
+	hold: bool
+) -> Array[Vector3]:
+	var ankle := _bone(skeleton, side + "Foot")
+	var toe := _bone(skeleton, side + "Toe0")  # é a ponta que fica parada: o calcanhar gira
+	var count := poses.size()
+	var stage: Array[Vector3] = []
+	var is_down: Array[bool] = []
+	for i in count:
+		stage.append(poses[i][toe].origin + moves[i])
+		var before: Vector3 = poses[maxi(i - 1, 0)][toe].origin
+		var after: Vector3 = poses[mini(i + 1, count - 1)][toe].origin
+		var speed := (
+			Vector2(after.x - before.x, after.z - before.z).length() * FRAMES_PER_SECOND / 2
+		)
+		is_down.append(
+			hold and speed < STILL_SPEED and _height(skeleton, poses[i], side) - floors[i] < LOW
+		)
+	var shifts: Array[Vector3] = []
+	shifts.resize(count)
+	var start := 0
+	while start < count:
+		var end := start
+		while end < count and is_down[end] == is_down[start]:
+			end += 1
+		if is_down[start] and end - start >= EASE_FRAMES:
+			var middle := Vector3.ZERO
+			for i in range(start, end):
+				middle += stage[i] / (end - start)
+			for i in range(start, end):
+				shifts[i] = middle - stage[i]
+				shifts[i].y = -_height(skeleton, poses[i], side) - moves[i].y
+		start = end
+	var goals: Array[Vector3] = []
+	for i in count:
+		var shift := Vector3.ZERO
+		for k in range(i - EASE_FRAMES, i + EASE_FRAMES + 1):
+			shift += shifts[clampi(k, 0, count - 1)] / (2 * EASE_FRAMES + 1)
+		var under := -(_height(skeleton, poses[i], side) + moves[i].y + shift.y)
+		shift.y += maxf(under, 0.0)
+		goals.append(poses[i][ankle].origin + shift)
+	return goals
+
+
+## Dobra a perna para o tornozelo chegar em `goal`, com o joelho para o lado em que já estava.
+func _bend_leg(
+	skeleton: Skeleton3D,
+	animation: Animation,
+	tracks: Array[int],
+	pose: Array,
+	side: String,
+	goal: Vector3,
+	frame: int
+) -> void:
+	var thigh := _bone(skeleton, side + "Thigh")
+	var calf := _bone(skeleton, side + "Calf")
+	var foot := _bone(skeleton, side + "Foot")
+	var hip: Vector3 = pose[thigh].origin
+	var knee: Vector3 = pose[calf].origin
+	var ankle: Vector3 = pose[foot].origin
+	var front := (knee - (hip + ankle) / 2).slide((ankle - hip).normalized())
+	var end := (
+		hip + (goal - hip).limit_length((hip.distance_to(knee) + knee.distance_to(ankle)) * 0.995)
+	)
+	var bent := Rider.joint(hip, end, hip.distance_to(knee), knee.distance_to(ankle), front)
+	var upper := Basis(Quaternion((knee - hip).normalized(), (bent - hip).normalized()))
+	var lower := Basis(Quaternion((ankle - knee).normalized(), (end - bent).normalized()))
+	var parent: Basis = pose[skeleton.get_bone_parent(thigh)].basis
+	var turns: Array[Basis] = [
+		parent, upper * pose[thigh].basis, lower * pose[calf].basis, pose[foot].basis
+	]
+	for i in 3:
+		animation.rotation_track_insert_key(
+			tracks[[thigh, calf, foot][i]],
+			frame / FRAMES_PER_SECOND,
+			(turns[i].inverse() * turns[i + 1]).get_rotation_quaternion()
+		)
 
 
 ## Giros de coxa, canela e pé (osso -> giro no mundo) para o quadril em `hip`.

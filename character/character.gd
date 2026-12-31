@@ -85,6 +85,17 @@ var _repeats_left := 0
 var _rider: Rider
 
 
+## Lê em segundo plano o que switch_to(gender) vai pedir.
+static func load_ahead(gender: String) -> void:
+	var folder := "res://character/%s/" % gender
+	var files: Array[String] = [folder + "body.fbx", folder + "animations/idle.fbx"]
+	for gesture: String in CLIPS[gender]:
+		files.append(folder + "animations/%s.fbx" % gesture)
+	for file in files:
+		if not ResourceLoader.has_cached(file):
+			ResourceLoader.load_threaded_request(file)
+
+
 func switch_to(gender: String) -> void:
 	if gender == _gender:
 		return

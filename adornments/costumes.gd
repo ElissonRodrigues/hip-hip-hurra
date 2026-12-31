@@ -3,7 +3,24 @@ extends Adornments
 ## Constrói as fantasias: capuz, orelhas, rabos, asas e saia. O macacão por baixo é de Appearance.
 
 const BUTTERFLY_WING := preload("res://adornments/butterfly_wing.png")
+const HOOD_OPENING := deg_to_rad(132.0)
+const VEILS: Array[Color] = [Color(0.62, 0.3, 0.62), Color(0.9, 0.57, 0.86), Color(1, 0.74, 0.86)]
 const DROP_BONES: Array[String] = ["Spine", "Spine1", "Spine2", "Head"]
+
+
+## Calcula na abertura do jogo as malhas mais demoradas, para vestir sem travar.
+static func prepare() -> void:
+	var factory := PartFactory.new()
+	for is_plain: bool in [true, false]:
+		factory.mesh(["hood", is_plain], _hood_shell.bind(is_plain))
+	factory.mesh(["rim"], _hood_rim.bind(factory.sphere(0.0135)))
+	for layer in VEILS.size():
+		_shared_veil(factory, layer)
+
+
+static func _shared_veil(factory: PartFactory, layer: int) -> ArrayMesh:
+	var build := _veil.bind(0.175 + 0.03 * layer, 0.34 - 0.04 * layer, layer * 2.0)
+	return factory.mesh(["veil", layer], build)
 
 
 func costume(type: String, gender: String) -> void:
@@ -71,17 +88,12 @@ func _wings(size: Vector2, beat: float, material: Material) -> void:
 func _skirt() -> void:
 	var hips := _attach_to_bone("Bip01 Pelvis")
 	var waist := _bone_point("Bip01 Pelvis") + Vector3(0, 0.1, 0.01)
-	const VEILS: Array[Color] = [
-		Color(0.62, 0.3, 0.62), Color(0.9, 0.57, 0.86), Color(1, 0.74, 0.86)
-	]
 	var skirt := Skirt.new(_skeleton, hips, waist)
 	hips.add_child(skirt)
 	for layer in VEILS.size():
 		var veil := _factory.tulle(VEILS[layer], 1.0 if layer == 0 else 0.6)
-		var spread := 0.175 + 0.03 * layer
-		var part := _add_part(
-			skirt, _veil(spread, 0.34 - 0.04 * layer, layer * 2.0), veil, Vector3.ZERO, Vector3.ZERO
-		)
+		var mesh := _shared_veil(_factory, layer)
+		var part := _add_part(skirt, mesh, veil, Vector3.ZERO, Vector3.ZERO)
 		part.extra_cull_margin = 0.4  # o shader levanta o véu
 		(part.material_override as ShaderMaterial).render_priority = layer
 	var satin := _factory.satin(Catalog.FAIRY_COLOR)
@@ -96,7 +108,7 @@ func _skirt() -> void:
 		tail.rotation = Vector3(0.45, 0, side * 0.25)
 
 
-func _veil(spread: float, drop: float, turn: float) -> ArrayMesh:
+static func _veil(spread: float, drop: float, turn: float) -> ArrayMesh:
 	const SEGMENTS := 180
 	const RINGS := 8
 	var st := SurfaceTool.new()
@@ -119,7 +131,7 @@ func _veil(spread: float, drop: float, turn: float) -> ArrayMesh:
 			for k: int in [i, i + 1, i + SEGMENTS + 1, i + 1, i + SEGMENTS + 2, i + SEGMENTS + 1]:
 				st.add_index(k)
 	st.generate_normals()
-	return st.commit()
+	return MeshJoiner.finish(st)
 
 
 func _wand() -> void:
@@ -296,7 +308,7 @@ func _dinosaur() -> void:
 		_ball(bone, 0.007, _factory.matte(BLACK), center + Vector3(side * 0.03, 0.178, 0.182))
 	for i in 9:
 		var a := PI / 2 + (i - 4) * 0.27
-		var place := center + _hood_point(deg_to_rad(132.0), a)
+		var place := center + _hood_point(HOOD_OPENING, a)
 		_spike(bone, ivory, place + Vector3(0, 0, 0.012), Vector3(0, -0.032, 0), 0.011)
 	for i in 5:
 		var a := lerpf(0.0, -1.9, i / 4.0)
@@ -355,7 +367,7 @@ func _tail(hips: Node3D, skin: Material, thickness: float, reach: Vector3) -> Cu
 			for k: int in [i, i + 1, i + SIDES + 1, i + 1, i + SIDES + 2, i + SIDES + 1]:
 				st.add_index(k)
 	st.generate_normals()
-	_add_part(hips, st.commit(), skin, Vector3.ZERO, Vector3.ZERO)
+	_add_part(hips, MeshJoiner.finish(st), skin, Vector3.ZERO, Vector3.ZERO)
 	return curve
 
 
@@ -403,7 +415,7 @@ func _shark() -> void:
 			_rod(bone, 0.004, _factory.matte(BLACK), top, top + Vector3(-side * 0.012, -0.075, 0))
 	for i in 20:
 		var a := TAU * i / 20
-		var rim := _hood_point(deg_to_rad(132.0), a)
+		var rim := _hood_point(HOOD_OPENING, a)
 		var inward := Vector3(-rim.x, -rim.y, 0).normalized()
 		_spike(bone, ivory, center + rim + Vector3(0, 0, 0.012), inward * 0.03, 0.011)
 	var back := _attach_to_bone("Bip01 Spine1")
@@ -542,7 +554,7 @@ func _coxinha() -> void:
 	# O capuz fecha o vão entre o rosto e a casca.
 	var face := _hood(_attach_to_bone("Bip01 Head"), color, crust)
 	var drop := MeshInstance3D.new()
-	drop.mesh = _drop(face)
+	drop.mesh = _factory.mesh(["drop", face], _drop.bind(_bone_point("Bip01 Pelvis"), face))
 	drop.skin = _spine_skin()
 	drop.material_override = fried
 	drop.skeleton = ^".."
@@ -562,7 +574,7 @@ func _spine_skin() -> Skin:
 
 
 ## `face` é o meio da cabeça. A gota dobra com a coluna; em volta do rosto só segue a cabeça.
-func _drop(face: Vector3) -> ArrayMesh:
+static func _drop(hips: Vector3, face: Vector3) -> ArrayMesh:
 	# Raio e altura; a altura vai de 0, nos quadris, a 1, no rosto.
 	const PROFILE: Array[Vector2] = [
 		Vector2(0.0, -0.16),
@@ -581,9 +593,8 @@ func _drop(face: Vector3) -> ArrayMesh:
 		Vector2(0.0, 1.6),
 	]
 	const HOLE := Vector2(0.083, 0.112)
-	const SEGMENTS := 96
-	const STEPS := 7  # entre dois pontos do perfil
-	var hips := _bone_point("Bip01 Pelvis")
+	const SEGMENTS := 72
+	const STEPS := 5  # entre dois pontos do perfil
 	var last := PROFILE.size() - 1
 	var rows := last * STEPS
 	var in_hole: Array[bool] = []
@@ -625,11 +636,11 @@ func _drop(face: Vector3) -> ArrayMesh:
 				for k: int in triangle:
 					st.add_index(k)
 	st.generate_normals()
-	return st.commit()
+	return MeshJoiner.finish(st)
 
 
 ## Reparte o ponto de altura `y` entre os dois ossos vizinhos de DROP_BONES.
-func _weigh(st: SurfaceTool, y: float, hips: float, face: float) -> void:
+static func _weigh(st: SurfaceTool, y: float, hips: float, face: float) -> void:
 	const HEIGHTS: Array[float] = [0.25, 0.45, 0.6, 0.84]
 	var tall := inverse_lerp(hips, face, y)
 	var lower := 0
@@ -688,37 +699,45 @@ func _unicorn() -> void:
 func _hood(bone: Node3D, color: Color, pattern := {}) -> Vector3:
 	var eyes := (_bone_point("Bip01 REye") + _bone_point("Bip01 LEye")) / 2
 	var center := eyes + Vector3(0, 0.01, -0.085)
-	const OPENING := 132.0
+	var is_plain := pattern.is_empty()
+	var shell := _factory.mesh(["hood", is_plain], _hood_shell.bind(is_plain))
+	_add_part(bone, shell, _factory.plush(color, pattern), center, Vector3.ZERO)
+	# Barra do capuz, que também esconde a borda aberta da malha.
+	var rim := _factory.mesh(["rim"], _hood_rim.bind(_factory.sphere(0.0135)))
+	_add_part(bone, rim, _factory.plush(color.lightened(0.12)), center, Vector3.ZERO)
+	return center
+
+
+## Casca do capuz em volta da origem. A lisa guarda a volta em UV.y; as outras, a altura.
+static func _hood_shell(is_plain: bool) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	const SEGMENTS := 40
 	const BANDS := 20
 	# Polo atrás da cabeça; as faixas avançam até a borda da abertura.
 	for f in BANDS + 1:
-		var a := deg_to_rad(OPENING) * f / BANDS
+		var a := HOOD_OPENING * f / BANDS
 		for v in SEGMENTS + 1:
 			var b := TAU * v / SEGMENTS
 			var place := _hood_point(a, b)
-			st.set_uv(Vector2(b / TAU, a if pattern.is_empty() else place.y))
+			st.set_uv(Vector2(b / TAU, a if is_plain else place.y))
 			st.set_uv2(Vector2(place.x, place.z))
-			st.add_vertex(center + place)
+			st.add_vertex(place)
 	for f in BANDS:
 		for v in SEGMENTS:
 			var i := f * (SEGMENTS + 1) + v
 			for k: int in [i, i + SEGMENTS + 1, i + 1, i + 1, i + SEGMENTS + 1, i + SEGMENTS + 2]:
 				st.add_index(k)
 	st.generate_normals()
-	var material := _factory.plush(color, pattern)
-	_add_part(bone, st.commit(), material, Vector3.ZERO, Vector3.ZERO)
-	# Barra do capuz, que também esconde a borda aberta da malha.
+	return MeshJoiner.finish(st)
+
+
+static func _hood_rim(bead: Mesh) -> ArrayMesh:
+	var joiner := MeshJoiner.new()
 	for v in 44:
-		_ball(
-			bone,
-			0.0135,
-			_factory.plush(color.lightened(0.12)),
-			center + _hood_point(deg_to_rad(OPENING), TAU * v / 44)
-		)
-	return center
+		var place := _hood_point(HOOD_OPENING, TAU * v / 44)
+		joiner.append(MeshJoiner.arrays_of(bead), Transform3D(Basis(), place))
+	return joiner.mesh()
 
 
 ## Ponto da superfície do capuz; `a` vai da nuca para a frente e `b` dá a volta.

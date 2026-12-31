@@ -16,9 +16,9 @@ const DRIFT := 0.06  # quanto a curva joga para fora
 const STEER_SPEED := 6.5  # m/s para o lado com o botão apertado
 const RIVALS := [
 	# cor, roupa, pele, lado e metros à frente na largada, faixa, ritmo
-	[Color(0.12, 0.45, 0.95), Color(1, 0.75, 0.15), Color(0.95, 0.75, 0.6), 1.8, 9.0, 2.5, 0.94],
-	[Color(0.1, 0.7, 0.3), Color(0.95, 0.95, 0.95), Color(0.45, 0.28, 0.2), -1.8, 6.0, -2.5, 0.97],
-	[Color(1, 0.65, 0.05), Color(0.55, 0.25, 0.8), Color(0.8, 0.55, 0.4), 1.8, 3.0, 0.0, 0.99],
+	[Color(0.12, 0.45, 0.95), Color(1, 0.75, 0.15), Color(0.95, 0.75, 0.6), 1.8, 9.0, 2.6, 0.965],
+	[Color(0.1, 0.7, 0.3), Color(0.95, 0.95, 0.95), Color(0.45, 0.28, 0.2), -1.8, 6.0, -2.6, 0.985],
+	[Color(1, 0.65, 0.05), Color(0.55, 0.25, 0.8), Color(0.8, 0.55, 0.4), 1.8, 3.0, 2.6, 1.0],
 ]
 const RIVAL_NAMES: Array[String] = ["azul", "verde", "laranja"]
 const SHOUT := "Hakuna matata!"
@@ -28,6 +28,8 @@ const BOOST_REACH := Vector2(1.0, 1.2)
 const ROAD := preload("res://race/road.tres")
 const CHASE := [Vector3(0, 2.7, -5.0), Vector3(0, 1.0, 5.0)]
 const FRONT := [Vector3(-1.7, 1.5, 5.2), Vector3(0, 0.75, 0)]
+
+static var _boost_mesh: Mesh
 
 var state := State.CHOOSING
 var distance := 0.0
@@ -67,17 +69,28 @@ func _ready() -> void:
 func open(character: Character) -> void:
 	_character = character
 	_camera.make_current()
+	Character.load_ahead(_carrier_gender())  # sem isto, escolher "Humano" trava
 	_prepare()
 
 
 ## Devolve o personagem como veio.
 func release() -> void:
+	set_process(false)  # ainda daria um passo neste quadro, já sem o personagem
 	_character.ride(null)
 	_character.transform = Transform3D()
 
 
+func _carrier_gender() -> String:
+	return "female" if _character.is_male() else "male"
+
+
 func start() -> void:
-	_prepare()
+	if _vehicle.type != _type:
+		_prepare()
+	_go_to_start()
+	_fit_circuit()
+	_place_rivals()
+	_place_obstacles()
 	state = State.COUNTDOWN
 	_countdown = 3.0
 	_shot = CHASE
@@ -93,30 +106,44 @@ func _choose(step: int) -> void:
 	_prepare()
 
 
-func _prepare() -> void:
-	state = State.CHOOSING
+func _go_to_start() -> void:
 	distance = 0.0
 	_speed = 0.0
 	_side = -1.8
 	_target = _side
 	_boost = 0.0
 	_skid = 0.0
+	_rider = _character.ride(_vehicle)  # senta de novo quem estava comemorando
+
+
+## A volta dura o mesmo tempo com qualquer veículo.
+func _fit_circuit() -> void:
+	var goal: float = _vehicle.kind.speed * LAP_SECONDS
+	if not _circuit or not is_equal_approx(_circuit.goal, goal):
+		if _circuit:
+			_circuit.free()
+			_rivals.clear()
+			_obstacles.clear()
+			_boosts.clear()
+		_circuit = Circuit.new(goal, ROAD.duplicate())
+		add_child(_circuit)
+	length = _circuit.lap * LAPS + Circuit.LINE
+
+
+## Mostra o veículo escolhido. O resto só muda na largada: refazer tudo a cada toque travava.
+func _prepare() -> void:
+	state = State.CHOOSING
 	_shot = FRONT
 	if _rider:
 		_character.ride(null)
-	if _circuit:
-		_circuit.free()
 	if _vehicle:
 		_vehicle.free()
 	_vehicle = Vehicle.new(_type, Color(0.92, 0.12, 0.25))
 	add_child(_vehicle)
-	_vehicle.add_carrier("female" if _character.is_male() else "male")
-	_rider = _character.ride(_vehicle)
-	_circuit = Circuit.new(_vehicle.kind.speed * LAP_SECONDS, ROAD.duplicate())
-	add_child(_circuit)
-	length = _circuit.lap * LAPS + Circuit.LINE
-	_place_rivals()
-	_place_obstacles()
+	_vehicle.add_carrier(_carrier_gender())
+	_go_to_start()
+	if not _circuit:
+		_fit_circuit()
 	%Name.text = _vehicle.kind.name
 	%Start.text = "Largar!"
 	%Place.text = "Corrida"
@@ -128,31 +155,35 @@ func _prepare() -> void:
 
 
 func _place_rivals() -> void:
-	_rivals.clear()
-	for look: Array in RIVALS:
-		var rival := Vehicle.new(_type, look[0])
-		rival.add_doll(look[1], look[2])
-		_circuit.add_child(rival)
-		_rivals.append(
-			{node = rival, distance = look[4], side = look[3], lane = look[5], pace = look[6]}
+	if not _rivals.is_empty() and _rivals[0].node.type != _type:
+		for rival in _rivals:
+			rival.node.free()
+		_rivals.clear()
+	for i in RIVALS.size():
+		var look: Array = RIVALS[i]
+		if i == _rivals.size():
+			var node := Vehicle.new(_type, look[0])
+			node.add_doll(look[1], look[2])
+			_circuit.add_child(node)
+			_rivals.append({node = node})
+		_rivals[i].merge(
+			{distance = look[4], side = look[3], lane = look[5], pace = look[6], speed = 0.0}, true
 		)
 
 
 func _place_obstacles() -> void:
+	for node: Node3D in _obstacles + _boosts:
+		node.free()
 	_obstacles.clear()
 	_boosts.clear()
-	var boost := Blocks.new()
-	for z: float in [-0.6, 0.0, 0.6]:
-		for side: float in [1.0, -1.0]:
-			var tip := Vector3(0, 0.0, z + 0.45)
-			boost.tube(Color(1, 0.85, 0.1), tip, Vector3(side * 0.7, 0.0, z), 0.07)
-	var boost_mesh := boost.mesh()
+	if not _boost_mesh:
+		_boost_mesh = _build_boost()
 	var types := Obstacle.KINDS.keys()
 	for i in range(3, int(LAP_SECONDS / OBSTACLE_GAP) - 1):
 		var along: float = i * OBSTACLE_GAP * _vehicle.kind.speed
 		if i % 5 == 0:
 			var node := MeshInstance3D.new()
-			node.mesh = boost_mesh
+			node.mesh = _boost_mesh
 			var side := randf_range(-CURB, CURB) * 0.7
 			node.set_meta("along", along)
 			node.set_meta("side", side)
@@ -166,6 +197,15 @@ func _place_obstacles() -> void:
 		var obstacle := Obstacle.new(type, _circuit, along, randf_range(-CURB, CURB) * 0.85)
 		_circuit.add_child(obstacle)
 		_obstacles.append(obstacle)
+
+
+static func _build_boost() -> Mesh:
+	var arrows := Blocks.new()
+	for z: float in [-0.6, 0.0, 0.6]:
+		for side: float in [1.0, -1.0]:
+			var tip := Vector3(0, 0.0, z + 0.45)
+			arrows.tube(Color(1, 0.85, 0.1), tip, Vector3(side * 0.7, 0.0, z), 0.07)
+	return arrows.mesh()
 
 
 # Os botões comuns só enxergam um dedo; aqui dá para virar e acelerar juntos.
@@ -312,7 +352,7 @@ func _move_rivals(delta: float) -> void:
 		var help := clampf((distance - rival.distance) * 0.004, -0.08, 0.08)
 		var wave := sin(rival.distance * 0.03 + rival.lane) * 0.04
 		var goal: float = top * (rival.pace + help + wave) if rival.distance < length + 25 else 0.0
-		rival.speed = move_toward(rival.get("speed", 0.0), goal, delta * top * 0.45)
+		rival.speed = move_toward(rival.speed, goal, delta * top * 0.45)
 		rival.distance += rival.speed * delta
 		var wanted: float = rival.lane
 		for obstacle in _obstacles:
@@ -326,23 +366,59 @@ func _move_rivals(delta: float) -> void:
 			):
 				wanted = obstacle.side + (room if obstacle.side < 0.0 else -room)
 				break
-		if (
-			state == State.RUNNING
-			and _touches(rival.distance - distance, rival.side - _side, _vehicle.kind.size)
-		):
-			# Encostou: um empurra o outro para o lado.
-			var push := (1.0 if rival.side > _side else -1.0) * delta * 4.0
-			rival.side = clampf(rival.side + push, -ROAD_LIMIT, ROAD_LIMIT)
-			_target = clampf(_target - push, -ROAD_LIMIT, ROAD_LIMIT)
-			wanted = rival.side
+		for other: Dictionary in _rivals + [{distance = distance, side = _side}]:
+			var ahead := _ahead(other.distance, rival.distance)
+			var room: float = _vehicle.kind.size.x + 0.4
+			if ahead > 0.0 and ahead < top * 0.6 and absf(other.side - wanted) < room:
+				wanted = other.side + (room if other.side < 0.0 else -room)
+				break
 		rival.side = lerpf(rival.side, wanted, 1.0 - exp(-2.5 * delta))
 		rival.node.roll(rival.speed * delta)
+
+
+## Ninguém atravessa ninguém: de lado, um empurra o outro; por trás, quem bate perde o embalo.
+func _keep_apart() -> void:
+	var me := {distance = distance, side = _side, speed = _speed}
+	var everyone: Array[Dictionary] = _rivals.duplicate()
+	everyone.append(me)
+	var size: Vector2 = _vehicle.kind.size
+	for again in 8:  # separar dois pode encostar um deles num terceiro
+		for i in everyone.size():
+			for k in i:
+				var a := everyone[i]
+				var b := everyone[k]
+				var ahead := _ahead(a.distance, b.distance)
+				var aside: float = a.side - b.side
+				if not _touches(ahead, aside, size):
+					continue
+				var missing := size.x - absf(aside)
+				if missing < size.y - absf(ahead):
+					var left := a if aside > 0.0 else b
+					var right := b if aside > 0.0 else a
+					left.side += missing / 2.0
+					right.side -= missing / 2.0
+					# Na beira da pista, só quem está por dentro cede.
+					var out: float = maxf(left.side - ROAD_LIMIT, 0.0)
+					out += minf(right.side + ROAD_LIMIT, 0.0)
+					left.side -= out
+					right.side -= out
+				else:
+					var behind := b if ahead > 0.0 else a
+					var front := a if ahead > 0.0 else b
+					behind.distance -= size.y - absf(ahead)
+					behind.speed = minf(behind.speed, front.speed)
+	_target += me.side - _side
+	_side = me.side
+	distance = me.distance
+	_speed = me.speed
 
 
 func _place_everything(delta: float) -> void:
 	var before := _side
 	_side = lerpf(_side, _target, 1.0 - exp(-_vehicle.kind.turn * delta))
 	var drift := (_side - before) / delta if delta > 0.0 else 0.0
+	if state == State.RUNNING or state == State.FINISHED:
+		_keep_apart()
 	drift += _circuit.curvature(distance) * _speed * 3.0
 	var tilt := clampf(drift / 6.0, -1.0, 1.0)
 	var smooth := 1.0 - exp(-10.0 * delta)

@@ -16,6 +16,7 @@ var _parts: Array[MeshInstance3D] = []
 var _adornments: Costumes
 var _loaded := {}  # caminho -> recurso; ler do disco trava a tela
 var _in_use := {}
+var _surfaces := {}  # [malha, sufixo] -> parte separada; copiar os vértices trava a tela
 
 
 func _init(gender: String, body: Node3D) -> void:
@@ -27,6 +28,7 @@ func _init(gender: String, body: Node3D) -> void:
 	for file in _costume_files():  # em segundo plano, para a primeira fantasia não travar
 		ResourceLoader.load_threaded_request(file)
 	PartFactory.prepare()
+	Costumes.prepare()
 
 
 ## Chaves de `look`: outfit, hairstyle, hair_color, makeup, jewelry, accessory, costume.
@@ -86,6 +88,11 @@ func _forget_unused() -> void:
 	for file: String in _loaded.keys():
 		if file not in _in_use and file not in needed:
 			_loaded.erase(file)
+	var shown := _parts.map(func(part: MeshInstance3D) -> Mesh: return part.mesh)
+	var kept := [_default_model.mesh, _loaded.get(_path("costume.res"))]
+	for key: Array in _surfaces.keys():
+		if key[0] not in kept and _surfaces[key] not in shown:
+			_surfaces.erase(key)
 
 
 func _path(file: String) -> String:
@@ -213,7 +220,22 @@ func _load_model(file: String) -> Dictionary:
 
 ## Prende ao esqueleto a superfície de um modelo cujo material termina em `suffix`.
 func _add_surface(model: Dictionary, suffix: String) -> MeshInstance3D:
-	var source_mesh: ArrayMesh = model.mesh
+	var key := [model.mesh, suffix]
+	if key not in _surfaces:
+		_surfaces[key] = _split(model.mesh, suffix)
+	var mesh: ArrayMesh = _surfaces[key]
+	if mesh.get_surface_count() == 0:
+		return null
+	var part := MeshInstance3D.new()
+	part.mesh = mesh
+	part.skin = model.skin
+	_skeleton.add_child(part)
+	part.skeleton = NodePath("..")
+	_parts.append(part)
+	return part
+
+
+static func _split(source_mesh: ArrayMesh, suffix: String) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for i in source_mesh.get_surface_count():
 		var material := source_mesh.surface_get_material(i)
@@ -226,15 +248,7 @@ func _add_surface(model: Dictionary, suffix: String) -> MeshInstance3D:
 				source_mesh.surface_get_format(i) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
 			)
 			mesh.surface_set_material(mesh.get_surface_count() - 1, material)
-	if mesh.get_surface_count() == 0:
-		return null
-	var part := MeshInstance3D.new()
-	part.mesh = mesh
-	part.skin = model.skin
-	_skeleton.add_child(part)
-	part.skeleton = NodePath("..")
-	_parts.append(part)
-	return part
+	return mesh
 
 
 static func _mesh(scene: Node) -> MeshInstance3D:

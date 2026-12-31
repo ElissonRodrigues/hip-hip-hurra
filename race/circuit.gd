@@ -28,13 +28,17 @@ const PAINT: Array[Color] = [
 	RED, Color.WHITE, Color(1, 0.8, 0.1), Color(0.15, 0.45, 0.95), Color(0.1, 0.65, 0.35)
 ]
 
+static var _meshes := {}
+
+var goal: float  # tamanho pedido para a volta
 var lap := 0.0
 var _curve := Curve3D.new()
 var _lights: Array[MeshInstance3D] = []
 
 
-## `goal`: tamanho desejado da volta, em metros.
-func _init(goal: float, road: ShaderMaterial) -> void:
+## `size`: tamanho desejado da volta, em metros.
+func _init(size: float, road: ShaderMaterial) -> void:
+	goal = size
 	_curve.bake_interval = 1.0
 	_draw_curve(1.0)
 	_draw_curve(goal / _curve.get_baked_length())
@@ -144,8 +148,7 @@ func _sign(text: String, height: float, depth: float, size: float) -> Label3D:
 	return label
 
 
-## Arquibancadas cheias de um lado da reta; boxes do outro.
-func _build_stands() -> void:
+static func _stand_mesh() -> Mesh:
 	var stand := Blocks.new()
 	for row in 6:
 		stand.box(
@@ -155,36 +158,47 @@ func _build_stands() -> void:
 		)
 		for seat in 20:
 			var place := Vector3(row, 1.25 + row * 0.7, -8.5 + seat * 0.9 + randf() * 0.3)
-			var person := BoxMesh.new()
-			person.size = Vector3(0.3, 0.6, 0.45)
-			stand.add(person, PAINT.pick_random(), place)
-			person.size = Vector3(0.24, 0.26, 0.24)
-			stand.add(person, Color(0.85, 0.62, 0.48), place + Vector3(0, 0.45, 0))
+			stand.box(PAINT.pick_random(), place, Vector3(0.3, 0.6, 0.45))
+			var head := place + Vector3(0, 0.45, 0)
+			stand.box(Color(0.85, 0.62, 0.48), head, Vector3(0.24, 0.26, 0.24))
 	stand.box(RED, Vector3(3.2, 7.6, 0), Vector3(7.0, 0.2, 18.4))
 	for z: float in [-8.8, 0.0, 8.8]:
 		stand.box(Color.WHITE, Vector3(5.6, 3.8, z), Vector3(0.2, 7.6, 0.2))
+	return stand.mesh()
+
+
+static func _pit_mesh() -> Mesh:
 	var pit := Blocks.new()
 	pit.box(Color(0.9, 0.91, 0.94), Vector3(-2.5, 2.2, 0), Vector3(5, 4.4, 18))
 	pit.box(RED, Vector3(-2.4, 4.6, 0), Vector3(5.6, 0.4, 18.4))
 	for i in 4:
 		pit.box(Color(0.12, 0.13, 0.17), Vector3(0, 1.4, -6.6 + i * 4.4), Vector3(0.1, 2.8, 3.6))
+	return pit.mesh()
+
+
+## Arquibancadas cheias de um lado da reta; boxes do outro.
+func _build_stands() -> void:
 	var straight := lap * 0.2
 	var stands: Array[Transform3D] = []
 	var pits: Array[Transform3D] = []
 	for i in int(straight / 20.0) + 1:
 		stands.append(frame(LINE + i * 20.0, 9.0))
 		pits.append(frame(LINE + i * 20.0, -9.5))
-	_repeat(stand.mesh(), stands)
-	_repeat(pit.mesh(), pits)
+	_repeat(_shared_mesh(_stand_mesh), stands)
+	_repeat(_shared_mesh(_pit_mesh), pits)
 
 
-## Pneus empilhados do lado de fora das curvas fechadas.
-func _build_barriers() -> void:
-	var tires := Blocks.new()
+static func _tires_mesh() -> Mesh:
+	var tires := Blocks.new(12)
 	for level in 3:
 		var place := Vector3(0, 0.15 + level * 0.3, 0)
 		tires.cone(Color.WHITE, place, Vector3.UP, 0.42, 0.42, 0.28)
 		tires.cone(Color(0.1, 0.1, 0.1), place, Vector3.UP, 0.2, 0.2, 0.285)
+	return tires.mesh()
+
+
+## Pneus empilhados do lado de fora das curvas fechadas.
+func _build_barriers() -> void:
 	var places: Array[Transform3D] = []
 	var colors: Array[Color] = []
 	for i in int(lap / 0.9):
@@ -192,14 +206,18 @@ func _build_barriers() -> void:
 		if absf(turn) * _turn_radius() > 0.55:
 			places.append(frame(i * 0.9, -signf(turn) * (EDGE + 0.3)))
 			colors.append(RED if int(i / 4.0) % 2 else Color.WHITE)
-	_repeat(tires.mesh(), places, colors)
+	_repeat(_shared_mesh(_tires_mesh), places, colors)
 
 
-func _build_trees() -> void:
-	var tree := Blocks.new()
+static func _tree_mesh() -> Mesh:
+	var tree := Blocks.new(8)
 	tree.tube(Color(0.35, 0.22, 0.12), Vector3.ZERO, Vector3(0, 1.6, 0), 0.16)
 	tree.ball(Color(0.13, 0.42, 0.14), Vector3(0, 2.7, 0), Vector3(1.2, 1.3, 1.2))
 	tree.ball(Color(0.18, 0.5, 0.17), Vector3(0.5, 3.5, 0.2), Vector3(0.8, 0.8, 0.8))
+	return tree.mesh()
+
+
+func _build_trees() -> void:
 	var places: Array[Transform3D] = []
 	for i in 260:
 		var place := frame(randf() * lap, randf_range(10, 30) * [1, -1].pick_random()).origin
@@ -208,7 +226,15 @@ func _build_trees() -> void:
 		if is_free and not (place.x > -18.0 and place.z > 0.0 and place.z < lap * 0.25):
 			var turn := Basis(Vector3.UP, randf() * TAU).scaled(Vector3.ONE * randf_range(0.9, 1.7))
 			places.append(Transform3D(turn, place))
-	_repeat(tree.mesh(), places)
+	_repeat(_shared_mesh(_tree_mesh), places)
+
+
+## As malhas não dependem do tamanho da volta: servem para todas as corridas.
+static func _shared_mesh(build: Callable) -> Mesh:
+	var key := build.get_method()
+	if key not in _meshes:
+		_meshes[key] = build.call()
+	return _meshes[key]
 
 
 ## Muitas cópias da mesma malha num desenho só.

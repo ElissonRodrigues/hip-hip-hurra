@@ -30,14 +30,19 @@ func _run_tests() -> void:
 				race._obstacles.clear()  # pista livre: tem que dar para ganhar
 			var before: int = wins[0]
 			var time := 0.0
+			var overlaps := 0
 			while race.state != Race.State.FINISHED and time < 200.0:
 				race._gas = true
-				race._target = 0.0
+				race._target = _way_around(race)
 				if not careful:
 					for obstacle in race._obstacles:
 						obstacle.side = race._side  # bate em todos: tem que perder
 				race.advance(STEP)
 				time += STEP
+				if _overlaps(race):
+					overlaps += 1
+			if overlaps:
+				failures.append("%s: um atravessa o outro em %d quadros" % [type, overlaps])
 			if time >= 200.0:
 				failures.append(type + " não chega")
 			var shout: AudioStream = game.get_node("%ShoutSound").stream
@@ -72,8 +77,11 @@ func _run_tests() -> void:
 		if race._speed <= 0.0 or race._target >= race.RIVALS[1][3]:
 			failures.append(type + " não obedece aos botões")
 		game._on_knocked()
+		race.set_process(true)  # fechar no meio do quadro não pode deixar a corrida andar mais um passo
 		await process_frame
 		game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+		if race.is_processing():
+			failures.append(type + ": a corrida continua depois de fechada")
 		await process_frame
 		if game._race or not game.get_node("Screen").visible or character.position != Vector3.ZERO:
 			failures.append(type + " não devolve a tela principal")
@@ -84,3 +92,27 @@ func _run_tests() -> void:
 		print("FAILED: ", failure)
 	print("race ok" if failures.is_empty() else "race FAILED")
 	quit(0 if failures.is_empty() else 1)
+
+
+## Fica no meio da pista e desvia de quem vai na frente, como um jogador faria.
+func _way_around(race: Race) -> float:
+	var room: float = race._vehicle.kind.size.x + 0.3
+	for rival in race._rivals:
+		var ahead := race._ahead(rival.distance, race.distance)
+		if ahead > 0.0 and ahead < 10.0 and absf(rival.side) < room:
+			return rival.side + (room if rival.side < 0.0 else -room)
+	return 0.0
+
+
+## Algum veículo entrou mais de 5 cm em outro?
+func _overlaps(race: Race) -> bool:
+	var places: Array[Vector2] = [Vector2(race._side, race.distance)]
+	for rival in race._rivals:
+		places.append(Vector2(rival.side, rival.distance))
+	var size: Vector2 = race._vehicle.kind.size - Vector2.ONE * 0.05
+	for i in places.size():
+		for k in i:
+			var ahead := race._ahead(places[i].y, places[k].y)
+			if absf(places[i].x - places[k].x) < size.x and absf(ahead) < size.y:
+				return true
+	return false

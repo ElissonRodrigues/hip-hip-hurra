@@ -11,7 +11,7 @@ const KINDS := {
 	{
 		name = "Fórmula 1",
 		speed = 27.0,
-		size = Vector2(1.8, 4.2),
+		size = Vector2(1.8, 4.6),
 		room = 1.35,
 		turn = 7.0,
 		lean = -0.04,
@@ -24,7 +24,7 @@ const KINDS := {
 	{
 		name = "Bicicleta",
 		speed = 15.0,
-		size = Vector2(0.9, 2.0),
+		size = Vector2(0.9, 2.1),
 		turn = 7.0,
 		lean = 0.35,
 		bend = 0.5,
@@ -48,7 +48,7 @@ const KINDS := {
 	{
 		name = "Moto",
 		speed = 22.0,
-		size = Vector2(1.0, 2.2),
+		size = Vector2(1.0, 2.4),
 		turn = 7.0,
 		lean = 0.45,
 		bend = 0.35,
@@ -73,7 +73,7 @@ const KINDS := {
 	{
 		name = "Cavalo",
 		speed = 18.0,
-		size = Vector2(1.0, 2.8),
+		size = Vector2(1.1, 2.8),
 		room = 1.3,
 		turn = 6.0,
 		lean = 0.2,
@@ -88,7 +88,7 @@ const KINDS := {
 	{
 		name = "Galinha",
 		speed = 16.0,
-		size = Vector2(1.0, 1.8),
+		size = Vector2(1.4, 1.8),
 		room = 1.25,
 		turn = 7.0,
 		lean = 0.25,
@@ -103,7 +103,7 @@ const KINDS := {
 	{
 		name = "Sapo",
 		speed = 16.0,
-		size = Vector2(1.2, 1.8),
+		size = Vector2(2.0, 2.2),
 		room = 1.2,
 		turn = 7.0,
 		lean = 0.25,
@@ -118,7 +118,7 @@ const KINDS := {
 	{
 		name = "Barata",
 		speed = 20.0,
-		size = Vector2(1.2, 2.0),
+		size = Vector2(2.3, 2.4),
 		room = 1.15,
 		turn = 9.0,
 		lean = 0.12,
@@ -133,7 +133,7 @@ const KINDS := {
 	{
 		name = "Humano",
 		speed = 15.0,
-		size = Vector2(0.9, 1.3),
+		size = Vector2(1.3, 1.3),
 		room = 1.3,
 		turn = 7.0,
 		lean = 0.2,
@@ -147,7 +147,7 @@ const KINDS := {
 	{
 		name = "Bola de futebol",
 		speed = 17.0,
-		size = Vector2(1.0, 1.3),
+		size = Vector2(1.4, 1.4),
 		room = 1.25,
 		turn = 7.0,
 		lean = 0.3,
@@ -159,7 +159,7 @@ const KINDS := {
 	{
 		name = "Chinelo",
 		speed = 15.0,
-		size = Vector2(0.8, 1.2),
+		size = Vector2(0.8, 1.4),
 		turn = 8.0,
 		lean = 0.2,
 		bend = 0.2,
@@ -207,6 +207,7 @@ const BALL := 0.5  # raio da bola de futebol
 const PEG := 0.72  # altura do apoio na perna de pau
 const GRIP := 1.62  # e de onde a mão segura
 
+var type: String
 var kind: Dictionary
 var _color: Color
 var _wheels: Array[Node3D] = []
@@ -223,7 +224,8 @@ var _is_carrying := false
 var _doll_legs: Array[Node3D] = []
 
 
-func _init(type: String, color: Color) -> void:
+func _init(kind_name: String, color: Color) -> void:
+	type = kind_name
 	kind = KINDS[type]
 	_color = color
 	call("_build_" + type)

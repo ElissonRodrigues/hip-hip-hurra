@@ -25,7 +25,7 @@ var _roots: Array[Node3D] = []
 
 func _init(skeleton: Skeleton3D, head: ArrayMesh, skin: Skin) -> void:
 	_skeleton = skeleton
-	_face = head.surface_get_arrays(0)
+	_face = MeshJoiner.arrays_of(head)
 	_skin = skin
 
 
@@ -153,7 +153,7 @@ func _crown() -> void:
 		for k: int in [0, 1, 2, 1, 3, 2]:
 			st.add_index(2 * i + k)
 	st.generate_normals()
-	_add_part(bone, st.commit(), gold, Vector3.ZERO, Vector3.ZERO)
+	_add_part(bone, MeshJoiner.finish(st), gold, Vector3.ZERO, Vector3.ZERO)
 	for height: float in [0.001, 0.027]:
 		for i in STEPS:
 			_rod(
@@ -196,14 +196,18 @@ func _flowers() -> void:
 		)
 		var radius := 0.025 if big else 0.019
 		var petals := _add_part(
-			bone, PartFactory.flower(radius), paint, place + outward.z * 0.005, Vector3.ZERO
+			bone,
+			_factory.mesh(["flower", radius], PartFactory.flower.bind(radius)),
+			paint,
+			place + outward.z * 0.005,
+			Vector3.ZERO
 		)
 		petals.basis = outward * Basis(Vector3.BACK, i * 0.9)
 		_ball(bone, radius * 0.3, _factory.matte(Color(1, 0.8, 0.2)), place + outward.z * 0.008)
 		for side: float in [-1.0, 1.0]:
 			var leaf := _add_part(
 				bone,
-				PartFactory.leaf(0.042),
+				_factory.mesh(["leaf"], PartFactory.leaf.bind(0.042)),
 				green,
 				_around_head(base, size, a + side * 0.12, 0.0),
 				Vector3.ZERO
@@ -234,19 +238,19 @@ func _around_head(base: Vector3, size: Vector2, angle: float, height: float) -> 
 
 ## Cone de `base` até `base + way`.
 func _spike(parent: Node3D, material: Material, base: Vector3, way: Vector3, radius: float) -> void:
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.0
-	cone.bottom_radius = radius
-	cone.height = way.length()
-	cone.radial_segments = 8
-	cone.rings = 0
-	var node := _add_part(parent, cone, material, base + way / 2, Vector3.ZERO)
+	_stretch(
+		_add_part(parent, _factory.spike(), material, base + way / 2, Vector3.ZERO), way, radius
+	)
+
+
+## Aponta um cilindro de tamanho 1 para `way`, com o comprimento dele.
+func _stretch(node: Node3D, way: Vector3, radius: float) -> void:
 	node.quaternion = Quaternion(Vector3.UP, way.normalized())
+	node.scale = Vector3(radius, way.length(), radius)
 
 
 ## Junta as peças de mesmo osso e material numa malha só: cada peça solta é um desenho a mais
-## por quadro, e o celular não dá conta de centenas. As achatadas ficam de fora porque a junção
-## entortaria a luz delas.
+## por quadro, e o celular não dá conta de centenas.
 func _merge_parts() -> void:
 	for hook in _roots:
 		if hook is not BoneAttachment3D:
@@ -254,17 +258,17 @@ func _merge_parts() -> void:
 		var groups := {}
 		for node in hook.get_child(0).get_children():
 			var part := node as MeshInstance3D
-			if part and part.scale.is_equal_approx(Vector3.ONE):
+			if part:
 				groups.get_or_add(part.material_override, []).append(part)
 		for material: Material in groups:
 			var parts: Array = groups[material]
 			if parts.size() == 1:
 				continue
-			var st := SurfaceTool.new()
+			var joiner := MeshJoiner.new()
 			for part: MeshInstance3D in parts:
-				st.append_from(part.mesh, 0, part.transform)
+				joiner.append(MeshJoiner.arrays_of(part.mesh), part.transform)
 				part.free()
-			_add_part(hook.get_child(0), st.commit(), material, Vector3.ZERO, Vector3.ZERO)
+			_add_part(hook.get_child(0), joiner.mesh(), material, Vector3.ZERO, Vector3.ZERO)
 
 
 ## Nó que acompanha um osso; os filhos usam as coordenadas do corpo em repouso, em metros.
@@ -349,11 +353,5 @@ func _ball(parent: Node3D, radius: float, material: Material, place: Vector3) ->
 
 
 func _rod(parent: Node3D, radius: float, material: Material, from: Vector3, to: Vector3) -> void:
-	var cylinder := CylinderMesh.new()
-	cylinder.top_radius = radius
-	cylinder.bottom_radius = radius
-	cylinder.height = from.distance_to(to)
-	cylinder.radial_segments = 8
-	cylinder.rings = 0
-	var node := _add_part(parent, cylinder, material, (from + to) / 2, Vector3.ZERO)
-	node.quaternion = Quaternion(Vector3.UP, (to - from).normalized())
+	var middle := (from + to) / 2
+	_stretch(_add_part(parent, _factory.rod(), material, middle, Vector3.ZERO), to - from, radius)

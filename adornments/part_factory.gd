@@ -31,6 +31,30 @@ func sphere(radius: float) -> SphereMesh:
 	)
 
 
+## Cilindro de raio e altura 1; quem usa acerta o tamanho pela escala.
+func rod() -> CylinderMesh:
+	return _shared("rod", _thin_cylinder.bind(1.0))
+
+
+func spike() -> CylinderMesh:
+	return _shared("spike", _thin_cylinder.bind(0.0))
+
+
+static func _thin_cylinder(top: float) -> CylinderMesh:
+	var cylinder := CylinderMesh.new()
+	cylinder.top_radius = top
+	cylinder.bottom_radius = 1.0
+	cylinder.height = 1.0
+	cylinder.radial_segments = 8
+	cylinder.rings = 0
+	return cylinder
+
+
+## Malha demorada de calcular: `create` só roda na primeira vez que `key` aparece.
+func mesh(key: Array, create: Callable) -> ArrayMesh:
+	return _shared(key, create)
+
+
 func metal(color: Color) -> StandardMaterial3D:
 	return _smooth(color, 0.6, 0.25)
 
@@ -126,7 +150,7 @@ static func flower(radius: float) -> ArrayMesh:
 	for petal in 5:
 		_blade(st, Basis(Vector3.BACK, TAU * petal / 5), radius, 0.62, 0.3)
 	st.generate_normals()
-	return st.commit()
+	return MeshJoiner.finish(st)
 
 
 ## Folha deitada em XY, com a ponta em +Y.
@@ -135,7 +159,7 @@ static func leaf(length: float) -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_blade(st, Basis(), length, 0.36, 0.2)
 	st.generate_normals()
-	return st.commit()
+	return MeshJoiner.finish(st)
 
 
 ## Lâmina oval do centro até `length`, que sobe para as bordas como uma colher.
@@ -164,7 +188,7 @@ static func star(outer: float, inner: float, depth: float) -> ArrayMesh:
 		for v: Vector3 in [Vector3(0, 0, depth), a, b, Vector3(0, 0, -depth), b, a]:
 			st.add_vertex(v)
 	st.generate_normals()
-	return st.commit()
+	return MeshJoiner.finish(st)
 
 
 static func _tip(i: int, outer: float, inner: float) -> Vector3:
