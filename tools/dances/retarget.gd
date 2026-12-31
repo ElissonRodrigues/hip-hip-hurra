@@ -137,7 +137,10 @@ func _retarget(gender: String, from: float, to: float, side: float) -> Animation
 		var index := _bone(skeleton, bone)
 		driven[index] = [
 			_names.find(SOURCES[bone]),
-			_alignment(skeleton, bone) * skeleton.get_bone_global_rest(index).basis.orthonormalized()
+			(
+				_alignment(skeleton, bone)
+				* skeleton.get_bone_global_rest(index).basis.orthonormalized()
+			)
 		]
 
 	var animation := Animation.new()
@@ -158,7 +161,7 @@ func _retarget(gender: String, from: float, to: float, side: float) -> Animation
 	var last := mini(int(to / _row_seconds), _rows.size() - 1)
 	var facing := Basis(Vector3.UP, side) * _facing(first, last)
 	var hips_height := _bone_height(skeleton, "L Thigh") - _bone_height(skeleton, "L Foot")
-	var source_height := (_offset_length("LeftLeg") + _offset_length("LeftFoot"))
+	var source_height := _offset_length("LeftLeg") + _offset_length("LeftFoot")
 	var size := hips_height / source_height
 	var frames := int(animation.length * FRAMES_PER_SECOND) + 1
 	var places: Array[Vector3] = []
@@ -183,8 +186,7 @@ func _retarget(gender: String, from: float, to: float, side: float) -> Animation
 		for foot: String in ["L Toe0", "R Toe0", "L Foot", "R Foot"]:
 			var index := _bone(skeleton, foot)
 			floor_height = minf(
-				floor_height,
-				world[index].origin.y - skeleton.get_bone_global_rest(index).origin.y
+				floor_height, world[index].origin.y - skeleton.get_bone_global_rest(index).origin.y
 			)
 		places.append(place)
 	for frame in frames:
