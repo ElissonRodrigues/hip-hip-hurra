@@ -303,7 +303,8 @@ func foot(side: float) -> Vector3:
 		return Vector3(side * 0.1, top + 0.1 + _lift(side) * 0.2, step - 0.04)
 	if kind == KINDS.flipflop:
 		var forward := sin(_stride(side)) * 0.4 * _energy
-		return Vector3(side * 0.12, SOLE + 0.1 + _lift(side) * 0.3, forward)
+		var sole := 0.0 if _is_carrying else SOLE
+		return Vector3(side * 0.12, sole + 0.1 + _lift(side) * 0.3, forward)
 	if kind == KINDS.scooter and side < 0:
 		return Vector3(-0.05, 0.27, -0.2)
 	return kind.feet * Vector3(side, 1, 1)
@@ -685,6 +686,8 @@ func _build_cockroach() -> void:
 func _build_human() -> void:
 	_runner = Vehicle.new("flipflop", _color)
 	_runner._is_carrying = true
+	for sandal in _runner._legs:  # corre igual, mas com o próprio sapato
+		sandal.hide()
 	add_child(_runner)
 
 
