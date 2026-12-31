@@ -99,6 +99,21 @@ const KINDS := {
 		hands = Vector3(0.13, 1.62, 0.3),
 		feet = Vector3(0.44, 0.9, 0.16),
 	},
+	"frog":
+	{
+		name = "Sapo",
+		speed = 16.0,
+		size = Vector2(1.2, 1.8),
+		room = 1.2,
+		turn = 7.0,
+		lean = 0.25,
+		bend = 0.3,
+		cycle = 14.0,
+		hop = 0.75,
+		hips = Vector3(0, 1.02, -0.12),
+		hands = Vector3(0.23, 1.16, 0.32),
+		feet = Vector3(0.54, 0.52, 0.12),
+	},
 	"flipflop":
 	{
 		name = "Chinelo",
@@ -185,6 +200,8 @@ func roll(meters: float) -> void:
 			_gallop()
 		elif kind == KINDS.chicken:
 			_strut()
+		elif kind == KINDS.frog:
+			_leap()
 		elif kind == KINDS.stilts:
 			for i in 2:
 				_aim(_legs[i], _stilt_tip(1.0 - i * 2.0), _stilt_top(1.0 - i * 2.0))
@@ -198,8 +215,10 @@ func bounce() -> float:
 	return kind.get("hop", 0.0) * absf(sin(_phase)) * _energy
 
 
-## Quanto empina agora; só o chinelo, que sai batendo na pista.
+## Quanto empina agora: o chinelo sai batendo na pista; o sapo sobe de nariz para cima.
 func pitch() -> float:
+	if kind == KINDS.frog:
+		return -cos(_phase) * signf(sin(_phase)) * 0.3 * _energy
 	return -sin(_phase * 2.0) * 0.16 * _energy if kind == KINDS.flipflop else 0.0
 
 
@@ -280,6 +299,24 @@ func _strut() -> void:
 		_legs[i].get_child(0).rotation.x = maxf(-cos(angle), 0.0) * 1.3 * _energy
 		_wings[i].rotation.z = (1.0 - i * 2.0) * (0.15 + absf(sin(_phase * 2.0)) * 0.9 * _energy)
 	_head.position.z = sin(_phase * 2.0) * 0.07 * _energy
+
+
+## Encolhido no chão; no ar, as pernas de trás esticam e as da frente recolhem.
+func _leap() -> void:
+	var stretch := absf(sin(_phase)) * _energy
+	for i in 2:
+		var side := 1.0 - i * 2.0
+		var hip := Vector3(side * 0.38, 0.5, -0.38)
+		var ankle := Vector3(side * 0.62, 0.07, -0.2).lerp(
+			Vector3(side * 0.42, 0.12, -1.2), stretch
+		)
+		var knee := Rider.joint(hip, ankle, 0.5, 0.5, Vector3(side * 0.6, 0.7, 0.4))
+		var parts := _legs.slice(i * 4, i * 4 + 4)
+		_aim(parts[0], hip, knee)
+		_aim(parts[1], knee, ankle)
+		parts[2].position = ankle
+		parts[2].rotation.x = stretch * 1.9
+		parts[3].rotation.x = stretch * 1.0
 
 
 func _stilt_tip(side: float) -> Vector3:
@@ -405,6 +442,61 @@ func _build_chicken() -> void:
 		leg.add_child(shin)
 		add_child(leg)
 		_legs.append(leg)
+
+
+func _build_frog() -> void:
+	var green := Color(0.27, 0.66, 0.16)
+	var dark := Color(0.13, 0.42, 0.09)
+	var belly := Color(0.93, 0.93, 0.62)
+	var b := Blocks.new()
+	b.ball(green, Vector3(0, 0.56, -0.08), Vector3(0.46, 0.37, 0.6))
+	b.ball(green, Vector3(0, 0.7, 0.42), Vector3(0.44, 0.28, 0.4))
+	b.ball(belly, Vector3(0, 0.47, 0.2), Vector3(0.4, 0.32, 0.5))
+	b.ball(belly, Vector3(0, 0.6, 0.45), Vector3(0.42, 0.25, 0.39))
+	for spot: Vector3 in [
+		Vector3(0.22, 0.8, -0.42), Vector3(-0.26, 0.76, -0.4), Vector3(0, 0.78, -0.52)
+	]:
+		b.ball(dark, spot, Vector3(0.1, 0.06, 0.09))
+	var last := Vector3.ZERO
+	for i in 13:  # boca de orelha a orelha
+		var a := lerpf(-1.25, 1.25, i / 12.0)
+		var next := Vector3(sin(a) * 0.44, 0.66 + absf(a) * 0.05, 0.42 + cos(a) * 0.4)
+		if i > 0:
+			b.tube(Color(0.35, 0.08, 0.08), last, next, 0.014)
+		last = next
+	b.ball(_color, Vector3(0, 0.66, -0.12), Vector3(0.4, 0.29, 0.28))
+	b.ball(DARK, Vector3(0, 0.93, -0.14), Vector3(0.19, 0.06, 0.24))
+	for side: float in [1.0, -1.0]:
+		var eye := Vector3(side * 0.24, 0.98, 0.5)
+		b.ball(green, eye, Vector3(0.15, 0.15, 0.15))
+		b.ball(
+			Color(1, 0.95, 0.7), eye + Vector3(side * 0.02, 0.02, 0.05), Vector3(0.12, 0.12, 0.12)
+		)
+		b.ball(RUBBER, eye + Vector3(side * 0.03, 0.025, 0.14), Vector3(0.075, 0.045, 0.04))
+		b.ball(dark, Vector3(side * 0.06, 0.82, 0.78), Vector3(0.018, 0.014, 0.018))
+		var stirrup: Vector3 = kind.feet * Vector3(side, 1, 1)
+		b.tube(DARK, Vector3(side * 0.34, 0.86, -0.06), stirrup + Vector3(0, 0.03, 0.03), 0.014)
+		b.box(STEEL, stirrup + Vector3(0, -0.11, 0.06), Vector3(0.12, 0.02, 0.07))
+	add_child(b.instance())
+	for side: float in [1.0, -1.0]:
+		var thigh := Blocks.new().tube(green, Vector3.ZERO, Vector3(0, 0.5, 0), 0.13)
+		var shin := Blocks.new().tube(green, Vector3.ZERO, Vector3(0, 0.5, 0), 0.075)
+		var foot_blocks := Blocks.new()
+		var arm := Blocks.new()
+		arm.tube(green, Vector3.ZERO, Vector3(side * 0.08, -0.4, 0.06), 0.075)
+		for toe: float in [-0.5, 0.0, 0.5]:
+			var way := Vector3(sin(toe), 0, cos(toe))
+			foot_blocks.tube(green, Vector3.ZERO, way * 0.34, 0.04)
+			foot_blocks.ball(dark, way * 0.34, Vector3(0.06, 0.035, 0.06))
+			var palm := Vector3(side * 0.08, -0.42, 0.06)
+			arm.tube(green, palm, palm + way * 0.18, 0.032)
+			arm.ball(dark, palm + way * 0.18, Vector3(0.045, 0.03, 0.045))
+		for part: Blocks in [thigh, shin, foot_blocks, arm]:
+			var node := part.instance()
+			add_child(node)
+			_legs.append(node)
+		_legs[-1].position = Vector3(side * 0.34, 0.47, 0.36)
+	_leap()
 
 
 func _build_flipflop() -> void:
