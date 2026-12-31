@@ -249,6 +249,8 @@ func _spike(parent: Node3D, material: Material, base: Vector3, way: Vector3, rad
 ## entortaria a luz delas.
 func _merge_parts() -> void:
 	for hook in _roots:
+		if hook is not BoneAttachment3D:
+			continue
 		var groups := {}
 		for node in hook.get_child(0).get_children():
 			var part := node as MeshInstance3D

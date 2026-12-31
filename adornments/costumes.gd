@@ -3,6 +3,7 @@ extends Adornments
 ## Constrói as fantasias: capuz, orelhas, rabos, asas e saia. O macacão por baixo é de Appearance.
 
 const BUTTERFLY_WING := preload("res://adornments/butterfly_wing.png")
+const DROP_BONES: Array[String] = ["Spine", "Spine1", "Spine2", "Head"]
 
 
 func costume(type: String, gender: String) -> void:
@@ -533,70 +534,110 @@ func _butterfly() -> void:
 	_wings(Vector2(0.78, 0.92), 0.45, paint)
 
 
-## Gota empanada: o bojo vai preso ao tronco e a ponta, à cabeça.
+## Uma gota empanada só, dos quadris à ponta, com um buraco para o rosto.
 func _coxinha() -> void:
-	var crust: Dictionary = {has_crumbs = true, second_color = Color(0.5, 0.22, 0.04)}
+	var crust := {has_crumbs = true, second_color = Color(0.5, 0.22, 0.04)}
 	var color := Color(0.78, 0.42, 0.1)
 	var fried := _factory.plush(color, crust)
-	var bone := _attach_to_bone("Bip01 Head")
-	var center := _hood(bone, color, crust)
-	var tip: Array[Vector2] = [
-		Vector2(0.119, 0.03),
-		Vector2(0.115, 0.08),
-		Vector2(0.092, 0.14),
-		Vector2(0.062, 0.21),
-		Vector2(0.036, 0.28),
-		Vector2(0.018, 0.34),
-		Vector2(0.0, 0.37),
-	]
-	_add_part(bone, _turned(tip, 1.2, -0.05), fried, center, Vector3.ZERO)
-	var bulge: Array[Vector2] = [
-		Vector2(0.0, -0.24),
-		Vector2(0.13, -0.225),
-		Vector2(0.225, -0.175),
-		Vector2(0.28, -0.09),
-		Vector2(0.295, 0.0),
-		Vector2(0.28, 0.1),
-		Vector2(0.25, 0.21),
-		Vector2(0.21, 0.32),
-		Vector2(0.165, 0.4),
-		Vector2(0.125, 0.45),
-	]
-	var waist := _bone_point("Bip01 Spine") + Vector3(0, -0.02, 0.01)
-	_add_part(_attach_to_bone("Bip01 Spine"), _turned(bulge, 0.95, 0.0), fried, waist, Vector3.ZERO)
+	# O capuz fecha o vão entre o rosto e a casca.
+	var face := _hood(_attach_to_bone("Bip01 Head"), color, crust)
+	var drop := MeshInstance3D.new()
+	drop.mesh = _drop(face)
+	drop.skin = _spine_skin()
+	drop.material_override = fried
+	drop.skeleton = ^".."
+	_skeleton.add_child(drop)
+	_roots.append(drop)
+	var arms := ArmSpread.new()
+	_skeleton.add_child(arms)
+	_roots.append(arms)
 
 
-## Peça de torno: gira `profile` (raio, altura) em volta de Y. `depth` estica em Z e `bend`
-## entorta o alto para a frente.
-func _turned(profile: Array[Vector2], depth: float, bend: float) -> ArrayMesh:
-	const SEGMENTS := 40
-	const STEPS := 4  # entre dois pontos do perfil
-	var last := profile.size() - 1
+func _spine_skin() -> Skin:
+	var skin := Skin.new()
+	for bone in DROP_BONES:
+		var pose := _rest_pose("Bip01 " + bone).affine_inverse()
+		skin.add_named_bind("Bip01 " + bone, pose * Transform3D(Z_UP_TO_Y_UP))
+	return skin
+
+
+## `face` é o meio da cabeça. A gota dobra com a coluna; em volta do rosto só segue a cabeça.
+func _drop(face: Vector3) -> ArrayMesh:
+	# Raio e altura; a altura vai de 0, nos quadris, a 1, no rosto.
+	const PROFILE: Array[Vector2] = [
+		Vector2(0.0, -0.16),
+		Vector2(0.17, -0.145),
+		Vector2(0.27, -0.08),
+		Vector2(0.325, 0.05),
+		Vector2(0.33, 0.2),
+		Vector2(0.305, 0.4),
+		Vector2(0.265, 0.6),
+		Vector2(0.225, 0.8),
+		Vector2(0.19, 1.0),
+		Vector2(0.15, 1.17),
+		Vector2(0.1, 1.33),
+		Vector2(0.055, 1.46),
+		Vector2(0.022, 1.56),
+		Vector2(0.0, 1.6),
+	]
+	const HOLE := Vector2(0.083, 0.112)
+	const SEGMENTS := 96
+	const STEPS := 7  # entre dois pontos do perfil
+	var hips := _bone_point("Bip01 Pelvis")
+	var last := PROFILE.size() - 1
 	var rows := last * STEPS
+	var in_hole: Array[bool] = []
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for f in rows + 1:
 		var i := mini(floori(f / float(STEPS)), last - 1)
-		var ring := profile[i].cubic_interpolate(
-			profile[i + 1],
-			profile[maxi(i - 1, 0)],
-			profile[mini(i + 2, last)],
+		var ring := PROFILE[i].cubic_interpolate(
+			PROFILE[i + 1],
+			PROFILE[maxi(i - 1, 0)],
+			PROFILE[mini(i + 2, last)],
 			f / float(STEPS) - i
 		)
+		var y := lerpf(hips.y, face.y, ring.y)
+		var middle := lerpf(-0.03, face.z - 0.08, smoothstep(0.3, 1.0, ring.y))
 		for v in SEGMENTS + 1:
-			var a := TAU * v / SEGMENTS
-			var lift := pow(f / float(rows), 2.0) * bend
-			var place := Vector3(sin(a) * ring.x, ring.y, cos(a) * ring.x * depth + lift)
+			var a := TAU * v / SEGMENTS + PI  # a emenda fica nas costas
+			var place := Vector3(sin(a) * ring.x, y, middle + cos(a) * ring.x)
+			var from_face := Vector2(place.x, y - face.y + 0.012)
+			var reach := (from_face / HOLE).length()
+			var is_inside := reach < 1.0 and cos(a) > 0.0
+			in_hole.append(is_inside)
+			if is_inside:  # encosta na borda, para o buraco sair redondo
+				var edge := from_face / maxf(reach, 0.01)
+				place.x = edge.x
+				place.y = face.y - 0.012 + edge.y
+				place.z = middle + sqrt(maxf(ring.x * ring.x - edge.x * edge.x, 0.0))
+			_weigh(st, place.y, hips.y, face.y)
 			st.set_uv(Vector2(v / float(SEGMENTS), place.y))
 			st.set_uv2(Vector2(place.x, place.z))
 			st.add_vertex(place)
 	for f in rows:
 		for v in SEGMENTS:
 			var i := f * (SEGMENTS + 1) + v
-			for k: int in [i, i + SEGMENTS + 1, i + 1, i + 1, i + SEGMENTS + 1, i + SEGMENTS + 2]:
-				st.add_index(k)
+			var above := i + SEGMENTS + 1
+			for triangle: Array in [[i, above, i + 1], [i + 1, above, above + 1]]:
+				if triangle.all(func(k: int) -> bool: return in_hole[k]):
+					continue
+				for k: int in triangle:
+					st.add_index(k)
 	st.generate_normals()
 	return st.commit()
+
+
+## Reparte o ponto de altura `y` entre os dois ossos vizinhos de DROP_BONES.
+func _weigh(st: SurfaceTool, y: float, hips: float, face: float) -> void:
+	const HEIGHTS: Array[float] = [0.25, 0.45, 0.6, 0.84]
+	var tall := inverse_lerp(hips, face, y)
+	var lower := 0
+	while lower < 2 and tall > HEIGHTS[lower + 1]:
+		lower += 1
+	var share := smoothstep(HEIGHTS[lower], HEIGHTS[lower + 1], tall)
+	st.set_bones(PackedInt32Array([lower, lower + 1, 0, 0]))
+	st.set_weights(PackedFloat32Array([1.0 - share, share, 0, 0]))
 
 
 func _unicorn() -> void:
