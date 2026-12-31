@@ -19,7 +19,8 @@ const RIVALS := [
 	[Color(0.1, 0.7, 0.3), Color(0.95, 0.95, 0.95), Color(0.45, 0.28, 0.2), -1.8, 6.0, -2.5, 0.97],
 	[Color(1, 0.65, 0.05), Color(0.55, 0.25, 0.8), Color(0.8, 0.55, 0.4), 1.8, 3.0, 0.0, 0.99],
 ]
-const CONE_REACH := Vector2(0.65, 0.9)
+const OBSTACLE_GAP := 0.8  # segundos de um para o outro
+const SKID_SECONDS := 0.9
 const BOOST_REACH := Vector2(1.0, 1.2)
 const ROAD := preload("res://race/road.tres")
 const CHASE := [Vector3(0, 2.7, -5.0), Vector3(0, 1.0, 5.0)]
@@ -42,7 +43,9 @@ var _target := 0.0
 var _boost := 0.0  # segundos que faltam
 var _countdown := 0.0
 var _rivals: Array[Dictionary] = []
-var _cones: Array[Node3D] = []
+var _skid := 0.0  # segundos escorregando no óleo
+var _skid_side := 1.0
+var _obstacles: Array[Obstacle] = []
 var _boosts: Array[Node3D] = []
 var _shot: Array = FRONT
 var _circuit: Circuit
@@ -93,6 +96,7 @@ func _prepare() -> void:
 	_side = -1.8
 	_target = _side
 	_boost = 0.0
+	_skid = 0.0
 	_shot = FRONT
 	if _rider:
 		_character.ride(null)
@@ -130,33 +134,33 @@ func _place_rivals() -> void:
 
 
 func _place_obstacles() -> void:
-	_cones.clear()
+	_obstacles.clear()
 	_boosts.clear()
-	var cone := (
-		Blocks
-		. new()
-		. box(Color(1, 0.35, 0.02), Vector3(0, 0.02, 0), Vector3(0.5, 0.04, 0.5))
-		. cone(Color(1, 0.35, 0.02), Vector3(0, 0.38, 0), Vector3.UP, 0.19, 0.03, 0.7)
-		. cone(Color.WHITE, Vector3(0, 0.4, 0), Vector3.UP, 0.145, 0.105, 0.17)
-		. mesh()
-	)
 	var boost := Blocks.new()
 	for z: float in [-0.6, 0.0, 0.6]:
 		for side: float in [1.0, -1.0]:
 			var tip := Vector3(0, 0.0, z + 0.45)
 			boost.tube(Color(1, 0.85, 0.1), tip, Vector3(side * 0.7, 0.0, z), 0.07)
 	var boost_mesh := boost.mesh()
-	# Um obstáculo por segundo de volta; a cada quatro, um impulso no lugar do cone.
-	for i in range(2, int(LAP_SECONDS)):
-		var is_boost := i % 4 == 0
-		var node := MeshInstance3D.new()
-		node.mesh = boost_mesh if is_boost else cone
-		var side := randf_range(-CURB, CURB) * (0.7 if is_boost else 1.0)
-		node.set_meta("along", i * _vehicle.kind.speed)
-		node.set_meta("side", side)
-		node.transform = _circuit.frame(i * _vehicle.kind.speed, side).translated(Vector3.UP * 0.03)
-		_circuit.add_child(node)
-		(_boosts if is_boost else _cones).append(node)
+	var types := Obstacle.KINDS.keys()
+	for i in range(3, int(LAP_SECONDS / OBSTACLE_GAP) - 1):
+		var along: float = i * OBSTACLE_GAP * _vehicle.kind.speed
+		if i % 5 == 0:
+			var node := MeshInstance3D.new()
+			node.mesh = boost_mesh
+			var side := randf_range(-CURB, CURB) * 0.7
+			node.set_meta("along", along)
+			node.set_meta("side", side)
+			node.transform = _circuit.frame(along, side).translated(Vector3.UP * 0.03)
+			_circuit.add_child(node)
+			_boosts.append(node)
+			continue
+		if types.is_empty():  # sorteia sem repetir até passar por todos
+			types = Obstacle.KINDS.keys()
+		var type: String = types.pop_at(randi() % types.size())
+		var obstacle := Obstacle.new(type, _circuit, along, randf_range(-CURB, CURB) * 0.85)
+		_circuit.add_child(obstacle)
+		_obstacles.append(obstacle)
 
 
 # Os botões comuns só enxergam um dedo; aqui dá para virar e acelerar juntos.
@@ -214,7 +218,11 @@ func _run(delta: float) -> void:
 		top *= 0.8
 	var push := _circuit.curvature(distance) * _speed * _speed * DRIFT * delta
 	# Parado não vira. Direita, daqui de trás, é -X.
-	push += _steering * STEER_SPEED * minf(_speed / _vehicle.kind.speed * 2.0, 1.0) * delta
+	_skid = maxf(_skid - delta, 0.0)
+	if _skid > 0.0:  # no óleo o volante não responde
+		push += _skid_side * 3.0 * delta
+	else:
+		push += (_steering * STEER_SPEED * minf(_speed / _vehicle.kind.speed * 2.0, 1.0) * delta)
 	_target = clampf(_target - push, -ROAD_LIMIT, ROAD_LIMIT)
 	var change := 0.5
 	if _brake:
@@ -253,26 +261,31 @@ func _finish(place: int) -> void:
 
 
 func _hit_obstacles() -> void:
-	for cone in _cones:
-		if _touches(_ahead(cone, distance), cone.get_meta("side") - _side, CONE_REACH):
-			_cones.erase(cone)
-			_speed *= 0.2
-			_boost = 0.0
-			var way := signf(cone.get_meta("side") - _side)
-			var landing := _circuit.frame(distance + 8, _side + way * 5).origin + Vector3.UP * 2.5
-			var fly := cone.create_tween().set_parallel()
-			fly.tween_property(cone, "position", landing, 0.6)
-			fly.tween_property(cone, "rotation", Vector3(7, 0, way * 5), 0.6)
-			fly.chain().tween_callback(cone.hide)
-			break
+	for obstacle in _obstacles:
+		var ahead := _ahead(obstacle.along, distance)
+		if (
+			not obstacle.is_standing(distance)
+			or not _touches(ahead, obstacle.side - _side, obstacle.reach())
+		):
+			continue
+		if obstacle.type == "oil":
+			if _skid == 0.0:
+				_skid = SKID_SECONDS
+				_skid_side = [1.0, -1.0].pick_random()
+			continue
+		obstacle.fly(distance, _side)
+		_speed *= Obstacle.KINDS[obstacle.type].keep
+		_boost = 0.0
 	for boost in _boosts:
-		if _touches(_ahead(boost, distance), boost.get_meta("side") - _side, BOOST_REACH):
+		if _touches(
+			_ahead(boost.get_meta("along"), distance), boost.get_meta("side") - _side, BOOST_REACH
+		):
 			_boost = 1.2
 
 
 ## Metros até o obstáculo, contando que a pista dá a volta; negativo se já passou.
-func _ahead(obstacle: Node3D, from: float) -> float:
-	return wrapf(obstacle.get_meta("along") - from, -_circuit.lap / 2, _circuit.lap / 2)
+func _ahead(along: float, from: float) -> float:
+	return wrapf(along - from, -_circuit.lap / 2, _circuit.lap / 2)
 
 
 func _touches(ahead: float, aside: float, reach: Vector2) -> bool:
@@ -289,11 +302,16 @@ func _move_rivals(delta: float) -> void:
 		rival.speed = move_toward(rival.get("speed", 0.0), goal, delta * top * 0.45)
 		rival.distance += rival.speed * delta
 		var wanted: float = rival.lane
-		for cone in _cones:
-			var ahead := _ahead(cone, rival.distance)
-			var side: float = cone.get_meta("side")
-			if ahead > 0.0 and ahead < top and absf(side - wanted) < 1.2:
-				wanted = side + (1.3 if side < 0.0 else -1.3)
+		for obstacle in _obstacles:
+			var ahead := _ahead(obstacle.along, rival.distance)
+			var room := obstacle.reach().x + 0.5
+			if (
+				obstacle.is_standing(distance)
+				and ahead > 0.0
+				and ahead < top
+				and absf(obstacle.side - wanted) < room
+			):
+				wanted = obstacle.side + (room if obstacle.side < 0.0 else -room)
 				break
 		if (
 			state == State.RUNNING
@@ -317,11 +335,14 @@ func _place_everything(delta: float) -> void:
 	var smooth := 1.0 - exp(-10.0 * delta)
 	_vehicle.position = Vector3(_side, _vehicle.bounce(), 0)
 	_vehicle.rotation.z = lerpf(_vehicle.rotation.z, -tilt * _vehicle.kind.lean, smooth)
-	_vehicle.rotation.y = lerpf(_vehicle.rotation.y, tilt * 0.2, smooth)
+	var spin := sin(_skid * 14.0) * 0.6 if _skid > 0.0 else 0.0
+	_vehicle.rotation.y = lerpf(_vehicle.rotation.y, tilt * 0.2 + spin, smooth)
 	_vehicle.roll(_speed * delta)
 	_character.transform = _vehicle.transform * Transform3D(Basis(), _rider.seat())
 
 	_circuit.transform = _circuit.frame(distance).inverse()
+	for obstacle in _obstacles:
+		obstacle.move(delta, distance)
 	for rival in _rivals:
 		rival.node.transform = _circuit.frame(rival.distance, rival.side)
 		rival.node.position.y += rival.node.bounce()

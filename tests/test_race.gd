@@ -27,15 +27,15 @@ func _run_tests() -> void:
 		for careful: bool in [true, false]:
 			race.start()
 			if careful:
-				race._cones.clear()  # pista livre: tem que dar para ganhar
+				race._obstacles.clear()  # pista livre: tem que dar para ganhar
 			var before: int = wins[0]
 			var time := 0.0
 			while race.state != Race.State.FINISHED and time < 200.0:
 				race._gas = true
 				race._target = 0.0
 				if not careful:
-					for cone in race._cones:
-						cone.set_meta("side", race._side)  # bate em todos: tem que perder
+					for obstacle in race._obstacles:
+						obstacle.side = race._side  # bate em todos: tem que perder
 				race.advance(STEP)
 				time += STEP
 			if time >= 200.0:
@@ -43,6 +43,15 @@ func _run_tests() -> void:
 			if (wins[0] > before) != careful:
 				failures.append("%s: pista livre %s, vitória %s" % [type, careful, not careful])
 			print("%s %s: %.0f s, %s" % [type, careful, time, race.get_node("%Place").text])
+		race.start()
+		for obstacle in race._obstacles:
+			race.distance = obstacle.along
+			race._side = obstacle.side
+			race._speed = 10.0
+			race._skid = 0.0
+			race._hit_obstacles()
+			if race._speed == 10.0 and race._skid == 0.0:
+				failures.append(obstacle.type + " não atrapalha")
 		race.start()
 		await process_frame
 		for control: String in ["Right", "Gas"]:  # dois dedos ao mesmo tempo
