@@ -62,7 +62,7 @@ func dress(look: Dictionary) -> void:
 	_adornments = Adornments.new(_skeleton, head.mesh, model.skin)
 	_adornments.jewelry(look.jewelry)
 	_adornments.accessory(look.accessory)
-	_adornments.costume(look.costume)
+	_adornments.costume(look.costume, _gender)
 	if look.costume == "none":
 		_forget_unused()
 

@@ -56,7 +56,7 @@ func accessory(type: String) -> void:
 	_merge_parts()
 
 
-func costume(type: String) -> void:
+func costume(type: String, gender: String) -> void:
 	match type:
 		"fairy":
 			_fairy()
@@ -68,6 +68,8 @@ func costume(type: String) -> void:
 			_bee()
 		"cow":
 			_cow()
+			if gender == "female":
+				_udder()
 	_merge_parts()
 
 
@@ -464,7 +466,7 @@ func _cow() -> void:
 		_ball(bone, 0.006, _factory.metal(BLACK), muzzle + Vector3(side * 0.02, 0.004, 0.026))
 	# Sininho no pescoço.
 	var neck := _attach_to_bone("Bip01 Spine2")
-	var bell := center + Vector3(0, -0.235, 0.15)
+	var bell := center + Vector3(0, -0.225, 0.115)
 	_ball(neck, 0.028, _factory.metal(GOLD), bell)
 	_ball(neck, 0.008, _factory.metal(BLACK), bell + Vector3(0, -0.026, 0.008))
 	# Rabo fino com um tufo na ponta.
@@ -473,6 +475,21 @@ func _cow() -> void:
 	var tuft := tail + Vector3(0.03, -0.38, -0.08)
 	_rod(hips, 0.01, _factory.plush(white), tail, tuft)
 	_ball(hips, 0.032, _factory.plush(BLACK), tuft).scale = Vector3(0.8, 1.5, 0.8)
+
+
+## Úbere cor-de-rosa na barriga, com quatro tetas.
+func _udder() -> void:
+	var belly := _attach_to_bone("Bip01 Spine")
+	var pink := _factory.plush(Color(0.98, 0.68, 0.7))
+	var tip := _factory.plush(Color(0.92, 0.5, 0.55))
+	var center := _bone_point("Bip01 Spine") + Vector3(0, 0.03, 0.1)
+	_ball(belly, 0.095, pink, center).scale = Vector3(1.15, 0.85, 0.75)
+	for side: float in [-1.0, 1.0]:
+		for row: float in [0.0, 1.0]:
+			var root := center + Vector3(side * 0.045, -0.015 - 0.035 * row, 0.062 - 0.02 * row)
+			var end := root + Vector3(side * 0.012, -0.03, 0.032)
+			_rod(belly, 0.013, pink, root, end)
+			_ball(belly, 0.0145, tip, end)
 
 
 func _unicorn() -> void:
