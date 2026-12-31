@@ -1,0 +1,13 @@
+# As actions ficam presas a uma versão exata; isto avisa quando há uma nova.
+# A espera de 7 dias dá tempo de uma versão adulterada ser descoberta. Falha de segurança conhecida não espera.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

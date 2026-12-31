@@ -1,0 +1,6 @@
+# Muitos returns são o match das opções: quebrar pioraria a leitura.
+disable: [max-returns]
+excluded_directories: !!set
+  .git: null
+  .godot: null
+  android: null

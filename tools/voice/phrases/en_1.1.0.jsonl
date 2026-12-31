@@ -1,0 +1,339 @@
+{"speaker_id": 0, "text": "tudo bang", "output_file": "tr2/neg_en_000_1.1_5.wav"}
+{"speaker_id": 2, "text": "reepy, reepy!", "output_file": "tr2/pos_en_002_1.1_3.wav"}
+{"speaker_id": 5, "text": "heap, heap!", "output_file": "tr2/pos_en_005_1.1_4.wav"}
+{"speaker_id": 8, "text": "we eat pizza", "output_file": "tr2/neg_en_008_1.1_5.wav"}
+{"speaker_id": 10, "text": "reepy, reepy!", "output_file": "tr2/pos_en_010_1.1_3.wav"}
+{"speaker_id": 13, "text": "heap, heap!", "output_file": "tr2/pos_en_013_1.1_4.wav"}
+{"speaker_id": 16, "text": "happy people", "output_file": "tr2/neg_en_016_1.1_5.wav"}
+{"speaker_id": 18, "text": "reepy, reepy!", "output_file": "tr2/pos_en_018_1.1_3.wav"}
+{"speaker_id": 21, "text": "heap, heap!", "output_file": "tr2/pos_en_021_1.1_4.wav"}
+{"speaker_id": 24, "text": "a cheap pizza", "output_file": "tr2/neg_en_024_1.1_5.wav"}
+{"speaker_id": 26, "text": "reepy, reepy!", "output_file": "tr2/pos_en_026_1.1_3.wav"}
+{"speaker_id": 29, "text": "heap, heap!", "output_file": "tr2/pos_en_029_1.1_4.wav"}
+{"speaker_id": 32, "text": "deep", "output_file": "tr2/neg_en_032_1.1_5.wav"}
+{"speaker_id": 34, "text": "reepy, reepy!", "output_file": "tr2/pos_en_034_1.1_3.wav"}
+{"speaker_id": 37, "text": "heap, heap!", "output_file": "tr2/pos_en_037_1.1_4.wav"}
+{"speaker_id": 40, "text": "tudo bang", "output_file": "tr2/neg_en_040_1.1_5.wav"}
+{"speaker_id": 42, "text": "reepy, reepy!", "output_file": "tr2/pos_en_042_1.1_3.wav"}
+{"speaker_id": 45, "text": "heap, heap!", "output_file": "tr2/pos_en_045_1.1_4.wav"}
+{"speaker_id": 48, "text": "we eat pizza", "output_file": "tr2/neg_en_048_1.1_5.wav"}
+{"speaker_id": 50, "text": "reepy, reepy!", "output_file": "tr2/pos_en_050_1.1_3.wav"}
+{"speaker_id": 53, "text": "heap, heap!", "output_file": "tr2/pos_en_053_1.1_4.wav"}
+{"speaker_id": 56, "text": "happy people", "output_file": "tr2/neg_en_056_1.1_5.wav"}
+{"speaker_id": 58, "text": "reepy, reepy!", "output_file": "tr2/pos_en_058_1.1_3.wav"}
+{"speaker_id": 61, "text": "heap, heap!", "output_file": "tr2/pos_en_061_1.1_4.wav"}
+{"speaker_id": 64, "text": "a cheap pizza", "output_file": "tr2/neg_en_064_1.1_5.wav"}
+{"speaker_id": 66, "text": "reepy, reepy!", "output_file": "tr2/pos_en_066_1.1_3.wav"}
+{"speaker_id": 69, "text": "heap, heap!", "output_file": "tr2/pos_en_069_1.1_4.wav"}
+{"speaker_id": 72, "text": "deep", "output_file": "tr2/neg_en_072_1.1_5.wav"}
+{"speaker_id": 74, "text": "reepy, reepy!", "output_file": "tr2/pos_en_074_1.1_3.wav"}
+{"speaker_id": 77, "text": "heap, heap!", "output_file": "tr2/pos_en_077_1.1_4.wav"}
+{"speaker_id": 80, "text": "tudo bang", "output_file": "tr2/neg_en_080_1.1_5.wav"}
+{"speaker_id": 82, "text": "reepy, reepy!", "output_file": "tr2/pos_en_082_1.1_3.wav"}
+{"speaker_id": 85, "text": "heap, heap!", "output_file": "tr2/pos_en_085_1.1_4.wav"}
+{"speaker_id": 88, "text": "we eat pizza", "output_file": "tr2/neg_en_088_1.1_5.wav"}
+{"speaker_id": 90, "text": "reepy, reepy!", "output_file": "tr2/pos_en_090_1.1_3.wav"}
+{"speaker_id": 93, "text": "heap, heap!", "output_file": "tr2/pos_en_093_1.1_4.wav"}
+{"speaker_id": 96, "text": "happy people", "output_file": "tr2/neg_en_096_1.1_5.wav"}
+{"speaker_id": 98, "text": "reepy, reepy!", "output_file": "tr2/pos_en_098_1.1_3.wav"}
+{"speaker_id": 101, "text": "heap, heap!", "output_file": "tr2/pos_en_101_1.1_4.wav"}
+{"speaker_id": 104, "text": "a cheap pizza", "output_file": "tr2/neg_en_104_1.1_5.wav"}
+{"speaker_id": 106, "text": "reepy, reepy!", "output_file": "tr2/pos_en_106_1.1_3.wav"}
+{"speaker_id": 109, "text": "heap, heap!", "output_file": "tr2/pos_en_109_1.1_4.wav"}
+{"speaker_id": 112, "text": "deep", "output_file": "tr2/neg_en_112_1.1_5.wav"}
+{"speaker_id": 114, "text": "reepy, reepy!", "output_file": "tr2/pos_en_114_1.1_3.wav"}
+{"speaker_id": 117, "text": "heap, heap!", "output_file": "tr2/pos_en_117_1.1_4.wav"}
+{"speaker_id": 120, "text": "tudo bang", "output_file": "tr2/neg_en_120_1.1_5.wav"}
+{"speaker_id": 122, "text": "reepy, reepy!", "output_file": "tr2/pos_en_122_1.1_3.wav"}
+{"speaker_id": 125, "text": "heap, heap!", "output_file": "tr2/pos_en_125_1.1_4.wav"}
+{"speaker_id": 128, "text": "we eat pizza", "output_file": "tr2/neg_en_128_1.1_5.wav"}
+{"speaker_id": 130, "text": "reepy, reepy!", "output_file": "tr2/pos_en_130_1.1_3.wav"}
+{"speaker_id": 133, "text": "heap, heap!", "output_file": "tr2/pos_en_133_1.1_4.wav"}
+{"speaker_id": 136, "text": "happy people", "output_file": "tr2/neg_en_136_1.1_5.wav"}
+{"speaker_id": 138, "text": "reepy, reepy!", "output_file": "tr2/pos_en_138_1.1_3.wav"}
+{"speaker_id": 141, "text": "heap, heap!", "output_file": "tr2/pos_en_141_1.1_4.wav"}
+{"speaker_id": 144, "text": "a cheap pizza", "output_file": "tr2/neg_en_144_1.1_5.wav"}
+{"speaker_id": 146, "text": "reepy, reepy!", "output_file": "tr2/pos_en_146_1.1_3.wav"}
+{"speaker_id": 149, "text": "heap, heap!", "output_file": "tr2/pos_en_149_1.1_4.wav"}
+{"speaker_id": 152, "text": "deep", "output_file": "tr2/neg_en_152_1.1_5.wav"}
+{"speaker_id": 154, "text": "reepy, reepy!", "output_file": "tr2/pos_en_154_1.1_3.wav"}
+{"speaker_id": 157, "text": "heap, heap!", "output_file": "tr2/pos_en_157_1.1_4.wav"}
+{"speaker_id": 160, "text": "tudo bang", "output_file": "tr2/neg_en_160_1.1_5.wav"}
+{"speaker_id": 162, "text": "reepy, reepy!", "output_file": "tr2/pos_en_162_1.1_3.wav"}
+{"speaker_id": 165, "text": "heap, heap!", "output_file": "tr2/pos_en_165_1.1_4.wav"}
+{"speaker_id": 168, "text": "we eat pizza", "output_file": "tr2/neg_en_168_1.1_5.wav"}
+{"speaker_id": 170, "text": "reepy, reepy!", "output_file": "tr2/pos_en_170_1.1_3.wav"}
+{"speaker_id": 173, "text": "heap, heap!", "output_file": "tr2/pos_en_173_1.1_4.wav"}
+{"speaker_id": 176, "text": "happy people", "output_file": "tr2/neg_en_176_1.1_5.wav"}
+{"speaker_id": 178, "text": "reepy, reepy!", "output_file": "tr2/pos_en_178_1.1_3.wav"}
+{"speaker_id": 181, "text": "heap, heap!", "output_file": "tr2/pos_en_181_1.1_4.wav"}
+{"speaker_id": 184, "text": "a cheap pizza", "output_file": "tr2/neg_en_184_1.1_5.wav"}
+{"speaker_id": 186, "text": "reepy, reepy!", "output_file": "tr2/pos_en_186_1.1_3.wav"}
+{"speaker_id": 189, "text": "heap, heap!", "output_file": "tr2/pos_en_189_1.1_4.wav"}
+{"speaker_id": 192, "text": "deep", "output_file": "tr2/neg_en_192_1.1_5.wav"}
+{"speaker_id": 194, "text": "reepy, reepy!", "output_file": "tr2/pos_en_194_1.1_3.wav"}
+{"speaker_id": 197, "text": "heap, heap!", "output_file": "tr2/pos_en_197_1.1_4.wav"}
+{"speaker_id": 200, "text": "tudo bang", "output_file": "tr2/neg_en_200_1.1_5.wav"}
+{"speaker_id": 202, "text": "reepy, reepy!", "output_file": "tr2/pos_en_202_1.1_3.wav"}
+{"speaker_id": 205, "text": "heap, heap!", "output_file": "tr2/pos_en_205_1.1_4.wav"}
+{"speaker_id": 208, "text": "we eat pizza", "output_file": "tr2/neg_en_208_1.1_5.wav"}
+{"speaker_id": 210, "text": "reepy, reepy!", "output_file": "tr2/pos_en_210_1.1_3.wav"}
+{"speaker_id": 213, "text": "heap, heap!", "output_file": "tr2/pos_en_213_1.1_4.wav"}
+{"speaker_id": 216, "text": "happy people", "output_file": "tr2/neg_en_216_1.1_5.wav"}
+{"speaker_id": 218, "text": "reepy, reepy!", "output_file": "tr2/pos_en_218_1.1_3.wav"}
+{"speaker_id": 221, "text": "heap, heap!", "output_file": "tr2/pos_en_221_1.1_4.wav"}
+{"speaker_id": 224, "text": "a cheap pizza", "output_file": "tr2/neg_en_224_1.1_5.wav"}
+{"speaker_id": 226, "text": "reepy, reepy!", "output_file": "tr2/pos_en_226_1.1_3.wav"}
+{"speaker_id": 229, "text": "heap, heap!", "output_file": "tr2/pos_en_229_1.1_4.wav"}
+{"speaker_id": 232, "text": "deep", "output_file": "tr2/neg_en_232_1.1_5.wav"}
+{"speaker_id": 234, "text": "reepy, reepy!", "output_file": "tr2/pos_en_234_1.1_3.wav"}
+{"speaker_id": 237, "text": "heap, heap!", "output_file": "tr2/pos_en_237_1.1_4.wav"}
+{"speaker_id": 240, "text": "tudo bang", "output_file": "tr2/neg_en_240_1.1_5.wav"}
+{"speaker_id": 242, "text": "reepy, reepy!", "output_file": "tr2/pos_en_242_1.1_3.wav"}
+{"speaker_id": 245, "text": "heap, heap!", "output_file": "tr2/pos_en_245_1.1_4.wav"}
+{"speaker_id": 248, "text": "we eat pizza", "output_file": "tr2/neg_en_248_1.1_5.wav"}
+{"speaker_id": 250, "text": "reepy, reepy!", "output_file": "tr2/pos_en_250_1.1_3.wav"}
+{"speaker_id": 253, "text": "heap, heap!", "output_file": "tr2/pos_en_253_1.1_4.wav"}
+{"speaker_id": 256, "text": "happy people", "output_file": "tr2/neg_en_256_1.1_5.wav"}
+{"speaker_id": 258, "text": "reepy, reepy!", "output_file": "tr2/pos_en_258_1.1_3.wav"}
+{"speaker_id": 261, "text": "heap, heap!", "output_file": "tr2/pos_en_261_1.1_4.wav"}
+{"speaker_id": 264, "text": "a cheap pizza", "output_file": "tr2/neg_en_264_1.1_5.wav"}
+{"speaker_id": 266, "text": "reepy, reepy!", "output_file": "tr2/pos_en_266_1.1_3.wav"}
+{"speaker_id": 269, "text": "heap, heap!", "output_file": "tr2/pos_en_269_1.1_4.wav"}
+{"speaker_id": 272, "text": "deep", "output_file": "tr2/neg_en_272_1.1_5.wav"}
+{"speaker_id": 274, "text": "reepy, reepy!", "output_file": "tr2/pos_en_274_1.1_3.wav"}
+{"speaker_id": 277, "text": "heap, heap!", "output_file": "tr2/pos_en_277_1.1_4.wav"}
+{"speaker_id": 280, "text": "tudo bang", "output_file": "tr2/neg_en_280_1.1_5.wav"}
+{"speaker_id": 282, "text": "reepy, reepy!", "output_file": "tr2/pos_en_282_1.1_3.wav"}
+{"speaker_id": 285, "text": "heap, heap!", "output_file": "tr2/pos_en_285_1.1_4.wav"}
+{"speaker_id": 288, "text": "we eat pizza", "output_file": "tr2/neg_en_288_1.1_5.wav"}
+{"speaker_id": 290, "text": "reepy, reepy!", "output_file": "tr2/pos_en_290_1.1_3.wav"}
+{"speaker_id": 293, "text": "heap, heap!", "output_file": "tr2/pos_en_293_1.1_4.wav"}
+{"speaker_id": 296, "text": "happy people", "output_file": "tr2/neg_en_296_1.1_5.wav"}
+{"speaker_id": 298, "text": "reepy, reepy!", "output_file": "tr2/pos_en_298_1.1_3.wav"}
+{"speaker_id": 301, "text": "heap, heap!", "output_file": "tr2/pos_en_301_1.1_4.wav"}
+{"speaker_id": 304, "text": "a cheap pizza", "output_file": "tr2/neg_en_304_1.1_5.wav"}
+{"speaker_id": 306, "text": "reepy, reepy!", "output_file": "tr2/pos_en_306_1.1_3.wav"}
+{"speaker_id": 309, "text": "heap, heap!", "output_file": "tr2/pos_en_309_1.1_4.wav"}
+{"speaker_id": 312, "text": "deep", "output_file": "tr2/neg_en_312_1.1_5.wav"}
+{"speaker_id": 314, "text": "reepy, reepy!", "output_file": "tr2/pos_en_314_1.1_3.wav"}
+{"speaker_id": 317, "text": "heap, heap!", "output_file": "tr2/pos_en_317_1.1_4.wav"}
+{"speaker_id": 320, "text": "tudo bang", "output_file": "tr2/neg_en_320_1.1_5.wav"}
+{"speaker_id": 322, "text": "reepy, reepy!", "output_file": "tr2/pos_en_322_1.1_3.wav"}
+{"speaker_id": 325, "text": "heap, heap!", "output_file": "tr2/pos_en_325_1.1_4.wav"}
+{"speaker_id": 328, "text": "we eat pizza", "output_file": "tr2/neg_en_328_1.1_5.wav"}
+{"speaker_id": 330, "text": "reepy, reepy!", "output_file": "tr2/pos_en_330_1.1_3.wav"}
+{"speaker_id": 333, "text": "heap, heap!", "output_file": "tr2/pos_en_333_1.1_4.wav"}
+{"speaker_id": 336, "text": "happy people", "output_file": "tr2/neg_en_336_1.1_5.wav"}
+{"speaker_id": 338, "text": "reepy, reepy!", "output_file": "tr2/pos_en_338_1.1_3.wav"}
+{"speaker_id": 341, "text": "heap, heap!", "output_file": "tr2/pos_en_341_1.1_4.wav"}
+{"speaker_id": 344, "text": "a cheap pizza", "output_file": "tr2/neg_en_344_1.1_5.wav"}
+{"speaker_id": 346, "text": "reepy, reepy!", "output_file": "tr2/pos_en_346_1.1_3.wav"}
+{"speaker_id": 349, "text": "heap, heap!", "output_file": "tr2/pos_en_349_1.1_4.wav"}
+{"speaker_id": 352, "text": "deep", "output_file": "tr2/neg_en_352_1.1_5.wav"}
+{"speaker_id": 354, "text": "reepy, reepy!", "output_file": "tr2/pos_en_354_1.1_3.wav"}
+{"speaker_id": 357, "text": "heap, heap!", "output_file": "tr2/pos_en_357_1.1_4.wav"}
+{"speaker_id": 360, "text": "tudo bang", "output_file": "tr2/neg_en_360_1.1_5.wav"}
+{"speaker_id": 362, "text": "reepy, reepy!", "output_file": "tr2/pos_en_362_1.1_3.wav"}
+{"speaker_id": 365, "text": "heap, heap!", "output_file": "tr2/pos_en_365_1.1_4.wav"}
+{"speaker_id": 368, "text": "we eat pizza", "output_file": "tr2/neg_en_368_1.1_5.wav"}
+{"speaker_id": 370, "text": "reepy, reepy!", "output_file": "tr2/pos_en_370_1.1_3.wav"}
+{"speaker_id": 373, "text": "heap, heap!", "output_file": "tr2/pos_en_373_1.1_4.wav"}
+{"speaker_id": 376, "text": "happy people", "output_file": "tr2/neg_en_376_1.1_5.wav"}
+{"speaker_id": 378, "text": "reepy, reepy!", "output_file": "tr2/pos_en_378_1.1_3.wav"}
+{"speaker_id": 381, "text": "heap, heap!", "output_file": "tr2/pos_en_381_1.1_4.wav"}
+{"speaker_id": 384, "text": "a cheap pizza", "output_file": "tr2/neg_en_384_1.1_5.wav"}
+{"speaker_id": 386, "text": "reepy, reepy!", "output_file": "tr2/pos_en_386_1.1_3.wav"}
+{"speaker_id": 389, "text": "heap, heap!", "output_file": "tr2/pos_en_389_1.1_4.wav"}
+{"speaker_id": 392, "text": "deep", "output_file": "tr2/neg_en_392_1.1_5.wav"}
+{"speaker_id": 394, "text": "reepy, reepy!", "output_file": "tr2/pos_en_394_1.1_3.wav"}
+{"speaker_id": 397, "text": "heap, heap!", "output_file": "tr2/pos_en_397_1.1_4.wav"}
+{"speaker_id": 400, "text": "tudo bang", "output_file": "tr2/neg_en_400_1.1_5.wav"}
+{"speaker_id": 402, "text": "reepy, reepy!", "output_file": "tr2/pos_en_402_1.1_3.wav"}
+{"speaker_id": 405, "text": "heap, heap!", "output_file": "tr2/pos_en_405_1.1_4.wav"}
+{"speaker_id": 408, "text": "we eat pizza", "output_file": "tr2/neg_en_408_1.1_5.wav"}
+{"speaker_id": 410, "text": "reepy, reepy!", "output_file": "tr2/pos_en_410_1.1_3.wav"}
+{"speaker_id": 413, "text": "heap, heap!", "output_file": "tr2/pos_en_413_1.1_4.wav"}
+{"speaker_id": 416, "text": "happy people", "output_file": "tr2/neg_en_416_1.1_5.wav"}
+{"speaker_id": 418, "text": "reepy, reepy!", "output_file": "tr2/pos_en_418_1.1_3.wav"}
+{"speaker_id": 421, "text": "heap, heap!", "output_file": "tr2/pos_en_421_1.1_4.wav"}
+{"speaker_id": 424, "text": "a cheap pizza", "output_file": "tr2/neg_en_424_1.1_5.wav"}
+{"speaker_id": 426, "text": "reepy, reepy!", "output_file": "tr2/pos_en_426_1.1_3.wav"}
+{"speaker_id": 429, "text": "heap, heap!", "output_file": "tr2/pos_en_429_1.1_4.wav"}
+{"speaker_id": 432, "text": "deep", "output_file": "tr2/neg_en_432_1.1_5.wav"}
+{"speaker_id": 434, "text": "reepy, reepy!", "output_file": "tr2/pos_en_434_1.1_3.wav"}
+{"speaker_id": 437, "text": "heap, heap!", "output_file": "tr2/pos_en_437_1.1_4.wav"}
+{"speaker_id": 440, "text": "tudo bang", "output_file": "tr2/neg_en_440_1.1_5.wav"}
+{"speaker_id": 442, "text": "reepy, reepy!", "output_file": "tr2/pos_en_442_1.1_3.wav"}
+{"speaker_id": 445, "text": "heap, heap!", "output_file": "tr2/pos_en_445_1.1_4.wav"}
+{"speaker_id": 448, "text": "we eat pizza", "output_file": "tr2/neg_en_448_1.1_5.wav"}
+{"speaker_id": 450, "text": "reepy, reepy!", "output_file": "tr2/pos_en_450_1.1_3.wav"}
+{"speaker_id": 453, "text": "heap, heap!", "output_file": "tr2/pos_en_453_1.1_4.wav"}
+{"speaker_id": 456, "text": "happy people", "output_file": "tr2/neg_en_456_1.1_5.wav"}
+{"speaker_id": 458, "text": "reepy, reepy!", "output_file": "tr2/pos_en_458_1.1_3.wav"}
+{"speaker_id": 461, "text": "heap, heap!", "output_file": "tr2/pos_en_461_1.1_4.wav"}
+{"speaker_id": 464, "text": "a cheap pizza", "output_file": "tr2/neg_en_464_1.1_5.wav"}
+{"speaker_id": 466, "text": "reepy, reepy!", "output_file": "tr2/pos_en_466_1.1_3.wav"}
+{"speaker_id": 469, "text": "heap, heap!", "output_file": "tr2/pos_en_469_1.1_4.wav"}
+{"speaker_id": 472, "text": "deep", "output_file": "tr2/neg_en_472_1.1_5.wav"}
+{"speaker_id": 474, "text": "reepy, reepy!", "output_file": "tr2/pos_en_474_1.1_3.wav"}
+{"speaker_id": 477, "text": "heap, heap!", "output_file": "tr2/pos_en_477_1.1_4.wav"}
+{"speaker_id": 480, "text": "tudo bang", "output_file": "tr2/neg_en_480_1.1_5.wav"}
+{"speaker_id": 482, "text": "reepy, reepy!", "output_file": "tr2/pos_en_482_1.1_3.wav"}
+{"speaker_id": 485, "text": "heap, heap!", "output_file": "tr2/pos_en_485_1.1_4.wav"}
+{"speaker_id": 488, "text": "we eat pizza", "output_file": "tr2/neg_en_488_1.1_5.wav"}
+{"speaker_id": 490, "text": "reepy, reepy!", "output_file": "tr2/pos_en_490_1.1_3.wav"}
+{"speaker_id": 493, "text": "heap, heap!", "output_file": "tr2/pos_en_493_1.1_4.wav"}
+{"speaker_id": 496, "text": "happy people", "output_file": "tr2/neg_en_496_1.1_5.wav"}
+{"speaker_id": 498, "text": "reepy, reepy!", "output_file": "tr2/pos_en_498_1.1_3.wav"}
+{"speaker_id": 501, "text": "heap, heap!", "output_file": "tr2/pos_en_501_1.1_4.wav"}
+{"speaker_id": 504, "text": "a cheap pizza", "output_file": "tr2/neg_en_504_1.1_5.wav"}
+{"speaker_id": 506, "text": "reepy, reepy!", "output_file": "tr2/pos_en_506_1.1_3.wav"}
+{"speaker_id": 509, "text": "heap, heap!", "output_file": "tr2/pos_en_509_1.1_4.wav"}
+{"speaker_id": 512, "text": "deep", "output_file": "tr2/neg_en_512_1.1_5.wav"}
+{"speaker_id": 514, "text": "reepy, reepy!", "output_file": "tr2/pos_en_514_1.1_3.wav"}
+{"speaker_id": 517, "text": "heap, heap!", "output_file": "tr2/pos_en_517_1.1_4.wav"}
+{"speaker_id": 520, "text": "tudo bang", "output_file": "tr2/neg_en_520_1.1_5.wav"}
+{"speaker_id": 522, "text": "reepy, reepy!", "output_file": "tr2/pos_en_522_1.1_3.wav"}
+{"speaker_id": 525, "text": "heap, heap!", "output_file": "tr2/pos_en_525_1.1_4.wav"}
+{"speaker_id": 528, "text": "we eat pizza", "output_file": "tr2/neg_en_528_1.1_5.wav"}
+{"speaker_id": 530, "text": "reepy, reepy!", "output_file": "tr2/pos_en_530_1.1_3.wav"}
+{"speaker_id": 533, "text": "heap, heap!", "output_file": "tr2/pos_en_533_1.1_4.wav"}
+{"speaker_id": 536, "text": "happy people", "output_file": "tr2/neg_en_536_1.1_5.wav"}
+{"speaker_id": 538, "text": "reepy, reepy!", "output_file": "tr2/pos_en_538_1.1_3.wav"}
+{"speaker_id": 541, "text": "heap, heap!", "output_file": "tr2/pos_en_541_1.1_4.wav"}
+{"speaker_id": 544, "text": "a cheap pizza", "output_file": "tr2/neg_en_544_1.1_5.wav"}
+{"speaker_id": 546, "text": "reepy, reepy!", "output_file": "tr2/pos_en_546_1.1_3.wav"}
+{"speaker_id": 549, "text": "heap, heap!", "output_file": "tr2/pos_en_549_1.1_4.wav"}
+{"speaker_id": 552, "text": "deep", "output_file": "tr2/neg_en_552_1.1_5.wav"}
+{"speaker_id": 554, "text": "reepy, reepy!", "output_file": "tr2/pos_en_554_1.1_3.wav"}
+{"speaker_id": 557, "text": "heap, heap!", "output_file": "tr2/pos_en_557_1.1_4.wav"}
+{"speaker_id": 560, "text": "tudo bang", "output_file": "tr2/neg_en_560_1.1_5.wav"}
+{"speaker_id": 562, "text": "reepy, reepy!", "output_file": "tr2/pos_en_562_1.1_3.wav"}
+{"speaker_id": 565, "text": "heap, heap!", "output_file": "tr2/pos_en_565_1.1_4.wav"}
+{"speaker_id": 568, "text": "we eat pizza", "output_file": "tr2/neg_en_568_1.1_5.wav"}
+{"speaker_id": 570, "text": "reepy, reepy!", "output_file": "tr2/pos_en_570_1.1_3.wav"}
+{"speaker_id": 573, "text": "heap, heap!", "output_file": "tr2/pos_en_573_1.1_4.wav"}
+{"speaker_id": 576, "text": "happy people", "output_file": "tr2/neg_en_576_1.1_5.wav"}
+{"speaker_id": 578, "text": "reepy, reepy!", "output_file": "tr2/pos_en_578_1.1_3.wav"}
+{"speaker_id": 581, "text": "heap, heap!", "output_file": "tr2/pos_en_581_1.1_4.wav"}
+{"speaker_id": 584, "text": "a cheap pizza", "output_file": "tr2/neg_en_584_1.1_5.wav"}
+{"speaker_id": 586, "text": "reepy, reepy!", "output_file": "tr2/pos_en_586_1.1_3.wav"}
+{"speaker_id": 589, "text": "heap, heap!", "output_file": "tr2/pos_en_589_1.1_4.wav"}
+{"speaker_id": 592, "text": "deep", "output_file": "tr2/neg_en_592_1.1_5.wav"}
+{"speaker_id": 594, "text": "reepy, reepy!", "output_file": "tr2/pos_en_594_1.1_3.wav"}
+{"speaker_id": 597, "text": "heap, heap!", "output_file": "tr2/pos_en_597_1.1_4.wav"}
+{"speaker_id": 600, "text": "tudo bang", "output_file": "tr2/neg_en_600_1.1_5.wav"}
+{"speaker_id": 602, "text": "reepy, reepy!", "output_file": "tr2/pos_en_602_1.1_3.wav"}
+{"speaker_id": 605, "text": "heap, heap!", "output_file": "tr2/pos_en_605_1.1_4.wav"}
+{"speaker_id": 608, "text": "we eat pizza", "output_file": "tr2/neg_en_608_1.1_5.wav"}
+{"speaker_id": 610, "text": "reepy, reepy!", "output_file": "tr2/pos_en_610_1.1_3.wav"}
+{"speaker_id": 613, "text": "heap, heap!", "output_file": "tr2/pos_en_613_1.1_4.wav"}
+{"speaker_id": 616, "text": "happy people", "output_file": "tr2/neg_en_616_1.1_5.wav"}
+{"speaker_id": 618, "text": "reepy, reepy!", "output_file": "tr2/pos_en_618_1.1_3.wav"}
+{"speaker_id": 621, "text": "heap, heap!", "output_file": "tr2/pos_en_621_1.1_4.wav"}
+{"speaker_id": 624, "text": "a cheap pizza", "output_file": "tr2/neg_en_624_1.1_5.wav"}
+{"speaker_id": 626, "text": "reepy, reepy!", "output_file": "tr2/pos_en_626_1.1_3.wav"}
+{"speaker_id": 629, "text": "heap, heap!", "output_file": "tr2/pos_en_629_1.1_4.wav"}
+{"speaker_id": 632, "text": "deep", "output_file": "tr2/neg_en_632_1.1_5.wav"}
+{"speaker_id": 634, "text": "reepy, reepy!", "output_file": "tr2/pos_en_634_1.1_3.wav"}
+{"speaker_id": 637, "text": "heap, heap!", "output_file": "tr2/pos_en_637_1.1_4.wav"}
+{"speaker_id": 640, "text": "tudo bang", "output_file": "tr2/neg_en_640_1.1_5.wav"}
+{"speaker_id": 642, "text": "reepy, reepy!", "output_file": "tr2/pos_en_642_1.1_3.wav"}
+{"speaker_id": 645, "text": "heap, heap!", "output_file": "tr2/pos_en_645_1.1_4.wav"}
+{"speaker_id": 648, "text": "we eat pizza", "output_file": "tr2/neg_en_648_1.1_5.wav"}
+{"speaker_id": 650, "text": "reepy, reepy!", "output_file": "tr2/pos_en_650_1.1_3.wav"}
+{"speaker_id": 653, "text": "heap, heap!", "output_file": "tr2/pos_en_653_1.1_4.wav"}
+{"speaker_id": 656, "text": "happy people", "output_file": "tr2/neg_en_656_1.1_5.wav"}
+{"speaker_id": 658, "text": "reepy, reepy!", "output_file": "tr2/pos_en_658_1.1_3.wav"}
+{"speaker_id": 661, "text": "heap, heap!", "output_file": "tr2/pos_en_661_1.1_4.wav"}
+{"speaker_id": 664, "text": "a cheap pizza", "output_file": "tr2/neg_en_664_1.1_5.wav"}
+{"speaker_id": 666, "text": "reepy, reepy!", "output_file": "tr2/pos_en_666_1.1_3.wav"}
+{"speaker_id": 669, "text": "heap, heap!", "output_file": "tr2/pos_en_669_1.1_4.wav"}
+{"speaker_id": 672, "text": "deep", "output_file": "tr2/neg_en_672_1.1_5.wav"}
+{"speaker_id": 674, "text": "reepy, reepy!", "output_file": "tr2/pos_en_674_1.1_3.wav"}
+{"speaker_id": 677, "text": "heap, heap!", "output_file": "tr2/pos_en_677_1.1_4.wav"}
+{"speaker_id": 680, "text": "tudo bang", "output_file": "tr2/neg_en_680_1.1_5.wav"}
+{"speaker_id": 682, "text": "reepy, reepy!", "output_file": "tr2/pos_en_682_1.1_3.wav"}
+{"speaker_id": 685, "text": "heap, heap!", "output_file": "tr2/pos_en_685_1.1_4.wav"}
+{"speaker_id": 688, "text": "we eat pizza", "output_file": "tr2/neg_en_688_1.1_5.wav"}
+{"speaker_id": 690, "text": "reepy, reepy!", "output_file": "tr2/pos_en_690_1.1_3.wav"}
+{"speaker_id": 693, "text": "heap, heap!", "output_file": "tr2/pos_en_693_1.1_4.wav"}
+{"speaker_id": 696, "text": "happy people", "output_file": "tr2/neg_en_696_1.1_5.wav"}
+{"speaker_id": 698, "text": "reepy, reepy!", "output_file": "tr2/pos_en_698_1.1_3.wav"}
+{"speaker_id": 701, "text": "heap, heap!", "output_file": "tr2/pos_en_701_1.1_4.wav"}
+{"speaker_id": 704, "text": "a cheap pizza", "output_file": "tr2/neg_en_704_1.1_5.wav"}
+{"speaker_id": 706, "text": "reepy, reepy!", "output_file": "tr2/pos_en_706_1.1_3.wav"}
+{"speaker_id": 709, "text": "heap, heap!", "output_file": "tr2/pos_en_709_1.1_4.wav"}
+{"speaker_id": 712, "text": "deep", "output_file": "tr2/neg_en_712_1.1_5.wav"}
+{"speaker_id": 714, "text": "reepy, reepy!", "output_file": "tr2/pos_en_714_1.1_3.wav"}
+{"speaker_id": 717, "text": "heap, heap!", "output_file": "tr2/pos_en_717_1.1_4.wav"}
+{"speaker_id": 720, "text": "tudo bang", "output_file": "tr2/neg_en_720_1.1_5.wav"}
+{"speaker_id": 722, "text": "reepy, reepy!", "output_file": "tr2/pos_en_722_1.1_3.wav"}
+{"speaker_id": 725, "text": "heap, heap!", "output_file": "tr2/pos_en_725_1.1_4.wav"}
+{"speaker_id": 728, "text": "we eat pizza", "output_file": "tr2/neg_en_728_1.1_5.wav"}
+{"speaker_id": 730, "text": "reepy, reepy!", "output_file": "tr2/pos_en_730_1.1_3.wav"}
+{"speaker_id": 733, "text": "heap, heap!", "output_file": "tr2/pos_en_733_1.1_4.wav"}
+{"speaker_id": 736, "text": "happy people", "output_file": "tr2/neg_en_736_1.1_5.wav"}
+{"speaker_id": 738, "text": "reepy, reepy!", "output_file": "tr2/pos_en_738_1.1_3.wav"}
+{"speaker_id": 741, "text": "heap, heap!", "output_file": "tr2/pos_en_741_1.1_4.wav"}
+{"speaker_id": 744, "text": "a cheap pizza", "output_file": "tr2/neg_en_744_1.1_5.wav"}
+{"speaker_id": 746, "text": "reepy, reepy!", "output_file": "tr2/pos_en_746_1.1_3.wav"}
+{"speaker_id": 749, "text": "heap, heap!", "output_file": "tr2/pos_en_749_1.1_4.wav"}
+{"speaker_id": 752, "text": "deep", "output_file": "tr2/neg_en_752_1.1_5.wav"}
+{"speaker_id": 754, "text": "reepy, reepy!", "output_file": "tr2/pos_en_754_1.1_3.wav"}
+{"speaker_id": 757, "text": "heap, heap!", "output_file": "tr2/pos_en_757_1.1_4.wav"}
+{"speaker_id": 760, "text": "tudo bang", "output_file": "tr2/neg_en_760_1.1_5.wav"}
+{"speaker_id": 762, "text": "reepy, reepy!", "output_file": "tr2/pos_en_762_1.1_3.wav"}
+{"speaker_id": 765, "text": "heap, heap!", "output_file": "tr2/pos_en_765_1.1_4.wav"}
+{"speaker_id": 768, "text": "we eat pizza", "output_file": "tr2/neg_en_768_1.1_5.wav"}
+{"speaker_id": 770, "text": "reepy, reepy!", "output_file": "tr2/pos_en_770_1.1_3.wav"}
+{"speaker_id": 773, "text": "heap, heap!", "output_file": "tr2/pos_en_773_1.1_4.wav"}
+{"speaker_id": 776, "text": "happy people", "output_file": "tr2/neg_en_776_1.1_5.wav"}
+{"speaker_id": 778, "text": "reepy, reepy!", "output_file": "tr2/pos_en_778_1.1_3.wav"}
+{"speaker_id": 781, "text": "heap, heap!", "output_file": "tr2/pos_en_781_1.1_4.wav"}
+{"speaker_id": 784, "text": "a cheap pizza", "output_file": "tr2/neg_en_784_1.1_5.wav"}
+{"speaker_id": 786, "text": "reepy, reepy!", "output_file": "tr2/pos_en_786_1.1_3.wav"}
+{"speaker_id": 789, "text": "heap, heap!", "output_file": "tr2/pos_en_789_1.1_4.wav"}
+{"speaker_id": 792, "text": "deep", "output_file": "tr2/neg_en_792_1.1_5.wav"}
+{"speaker_id": 794, "text": "reepy, reepy!", "output_file": "tr2/pos_en_794_1.1_3.wav"}
+{"speaker_id": 797, "text": "heap, heap!", "output_file": "tr2/pos_en_797_1.1_4.wav"}
+{"speaker_id": 800, "text": "tudo bang", "output_file": "tr2/neg_en_800_1.1_5.wav"}
+{"speaker_id": 802, "text": "reepy, reepy!", "output_file": "tr2/pos_en_802_1.1_3.wav"}
+{"speaker_id": 805, "text": "heap, heap!", "output_file": "tr2/pos_en_805_1.1_4.wav"}
+{"speaker_id": 808, "text": "we eat pizza", "output_file": "tr2/neg_en_808_1.1_5.wav"}
+{"speaker_id": 810, "text": "reepy, reepy!", "output_file": "tr2/pos_en_810_1.1_3.wav"}
+{"speaker_id": 813, "text": "heap, heap!", "output_file": "tr2/pos_en_813_1.1_4.wav"}
+{"speaker_id": 816, "text": "happy people", "output_file": "tr2/neg_en_816_1.1_5.wav"}
+{"speaker_id": 818, "text": "reepy, reepy!", "output_file": "tr2/pos_en_818_1.1_3.wav"}
+{"speaker_id": 821, "text": "heap, heap!", "output_file": "tr2/pos_en_821_1.1_4.wav"}
+{"speaker_id": 824, "text": "a cheap pizza", "output_file": "tr2/neg_en_824_1.1_5.wav"}
+{"speaker_id": 826, "text": "reepy, reepy!", "output_file": "tr2/pos_en_826_1.1_3.wav"}
+{"speaker_id": 829, "text": "heap, heap!", "output_file": "tr2/pos_en_829_1.1_4.wav"}
+{"speaker_id": 832, "text": "deep", "output_file": "tr2/neg_en_832_1.1_5.wav"}
+{"speaker_id": 834, "text": "reepy, reepy!", "output_file": "tr2/pos_en_834_1.1_3.wav"}
+{"speaker_id": 837, "text": "heap, heap!", "output_file": "tr2/pos_en_837_1.1_4.wav"}
+{"speaker_id": 840, "text": "tudo bang", "output_file": "tr2/neg_en_840_1.1_5.wav"}
+{"speaker_id": 842, "text": "reepy, reepy!", "output_file": "tr2/pos_en_842_1.1_3.wav"}
+{"speaker_id": 845, "text": "heap, heap!", "output_file": "tr2/pos_en_845_1.1_4.wav"}
+{"speaker_id": 848, "text": "we eat pizza", "output_file": "tr2/neg_en_848_1.1_5.wav"}
+{"speaker_id": 850, "text": "reepy, reepy!", "output_file": "tr2/pos_en_850_1.1_3.wav"}
+{"speaker_id": 853, "text": "heap, heap!", "output_file": "tr2/pos_en_853_1.1_4.wav"}
+{"speaker_id": 856, "text": "happy people", "output_file": "tr2/neg_en_856_1.1_5.wav"}
+{"speaker_id": 858, "text": "reepy, reepy!", "output_file": "tr2/pos_en_858_1.1_3.wav"}
+{"speaker_id": 861, "text": "heap, heap!", "output_file": "tr2/pos_en_861_1.1_4.wav"}
+{"speaker_id": 864, "text": "a cheap pizza", "output_file": "tr2/neg_en_864_1.1_5.wav"}
+{"speaker_id": 866, "text": "reepy, reepy!", "output_file": "tr2/pos_en_866_1.1_3.wav"}
+{"speaker_id": 869, "text": "heap, heap!", "output_file": "tr2/pos_en_869_1.1_4.wav"}
+{"speaker_id": 872, "text": "deep", "output_file": "tr2/neg_en_872_1.1_5.wav"}
+{"speaker_id": 874, "text": "reepy, reepy!", "output_file": "tr2/pos_en_874_1.1_3.wav"}
+{"speaker_id": 877, "text": "heap, heap!", "output_file": "tr2/pos_en_877_1.1_4.wav"}
+{"speaker_id": 880, "text": "tudo bang", "output_file": "tr2/neg_en_880_1.1_5.wav"}
+{"speaker_id": 882, "text": "reepy, reepy!", "output_file": "tr2/pos_en_882_1.1_3.wav"}
+{"speaker_id": 885, "text": "heap, heap!", "output_file": "tr2/pos_en_885_1.1_4.wav"}
+{"speaker_id": 888, "text": "we eat pizza", "output_file": "tr2/neg_en_888_1.1_5.wav"}
+{"speaker_id": 890, "text": "reepy, reepy!", "output_file": "tr2/pos_en_890_1.1_3.wav"}
+{"speaker_id": 893, "text": "heap, heap!", "output_file": "tr2/pos_en_893_1.1_4.wav"}
+{"speaker_id": 896, "text": "happy people", "output_file": "tr2/neg_en_896_1.1_5.wav"}
+{"speaker_id": 898, "text": "reepy, reepy!", "output_file": "tr2/pos_en_898_1.1_3.wav"}
+{"speaker_id": 901, "text": "heap, heap!", "output_file": "tr2/pos_en_901_1.1_4.wav"}

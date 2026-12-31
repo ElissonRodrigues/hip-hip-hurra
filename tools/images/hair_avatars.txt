@@ -1,0 +1,10 @@
+female bob Female_Adult_05
+female long Female_Adult_08
+female wavy Female_Adult_15
+female coily Female_Party_02
+female curly Female_Party_01
+male afro Male_Adult_04
+male straight Male_Adult_01
+male dreads Sports_Male_03
+male short Business_Male_03
+male shaved Business_Male_07

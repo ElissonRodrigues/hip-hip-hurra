@@ -1,0 +1,339 @@
+{"speaker_id": 0, "text": "eep eep!", "output_file": "tr2/pos_en_000_0.8_3.wav"}
+{"speaker_id": 3, "text": "hippy, hippy!", "output_file": "tr2/pos_en_003_0.8_4.wav"}
+{"speaker_id": 6, "text": "people think", "output_file": "tr2/neg_en_006_0.8_5.wav"}
+{"speaker_id": 8, "text": "eep eep!", "output_file": "tr2/pos_en_008_0.8_3.wav"}
+{"speaker_id": 11, "text": "hippy, hippy!", "output_file": "tr2/pos_en_011_0.8_4.wav"}
+{"speaker_id": 14, "text": "eat it", "output_file": "tr2/neg_en_014_0.8_5.wav"}
+{"speaker_id": 16, "text": "eep eep!", "output_file": "tr2/pos_en_016_0.8_3.wav"}
+{"speaker_id": 19, "text": "hippy, hippy!", "output_file": "tr2/pos_en_019_0.8_4.wav"}
+{"speaker_id": 22, "text": "keep on going", "output_file": "tr2/neg_en_022_0.8_5.wav"}
+{"speaker_id": 24, "text": "eep eep!", "output_file": "tr2/pos_en_024_0.8_3.wav"}
+{"speaker_id": 27, "text": "hippy, hippy!", "output_file": "tr2/pos_en_027_0.8_4.wav"}
+{"speaker_id": 30, "text": "peek a boo", "output_file": "tr2/neg_en_030_0.8_5.wav"}
+{"speaker_id": 32, "text": "eep eep!", "output_file": "tr2/pos_en_032_0.8_3.wav"}
+{"speaker_id": 35, "text": "hippy, hippy!", "output_file": "tr2/pos_en_035_0.8_4.wav"}
+{"speaker_id": 38, "text": "bee bee", "output_file": "tr2/neg_en_038_0.8_5.wav"}
+{"speaker_id": 40, "text": "eep eep!", "output_file": "tr2/pos_en_040_0.8_3.wav"}
+{"speaker_id": 43, "text": "hippy, hippy!", "output_file": "tr2/pos_en_043_0.8_4.wav"}
+{"speaker_id": 46, "text": "people think", "output_file": "tr2/neg_en_046_0.8_5.wav"}
+{"speaker_id": 48, "text": "eep eep!", "output_file": "tr2/pos_en_048_0.8_3.wav"}
+{"speaker_id": 51, "text": "hippy, hippy!", "output_file": "tr2/pos_en_051_0.8_4.wav"}
+{"speaker_id": 54, "text": "eat it", "output_file": "tr2/neg_en_054_0.8_5.wav"}
+{"speaker_id": 56, "text": "eep eep!", "output_file": "tr2/pos_en_056_0.8_3.wav"}
+{"speaker_id": 59, "text": "hippy, hippy!", "output_file": "tr2/pos_en_059_0.8_4.wav"}
+{"speaker_id": 62, "text": "keep on going", "output_file": "tr2/neg_en_062_0.8_5.wav"}
+{"speaker_id": 64, "text": "eep eep!", "output_file": "tr2/pos_en_064_0.8_3.wav"}
+{"speaker_id": 67, "text": "hippy, hippy!", "output_file": "tr2/pos_en_067_0.8_4.wav"}
+{"speaker_id": 70, "text": "peek a boo", "output_file": "tr2/neg_en_070_0.8_5.wav"}
+{"speaker_id": 72, "text": "eep eep!", "output_file": "tr2/pos_en_072_0.8_3.wav"}
+{"speaker_id": 75, "text": "hippy, hippy!", "output_file": "tr2/pos_en_075_0.8_4.wav"}
+{"speaker_id": 78, "text": "bee bee", "output_file": "tr2/neg_en_078_0.8_5.wav"}
+{"speaker_id": 80, "text": "eep eep!", "output_file": "tr2/pos_en_080_0.8_3.wav"}
+{"speaker_id": 83, "text": "hippy, hippy!", "output_file": "tr2/pos_en_083_0.8_4.wav"}
+{"speaker_id": 86, "text": "people think", "output_file": "tr2/neg_en_086_0.8_5.wav"}
+{"speaker_id": 88, "text": "eep eep!", "output_file": "tr2/pos_en_088_0.8_3.wav"}
+{"speaker_id": 91, "text": "hippy, hippy!", "output_file": "tr2/pos_en_091_0.8_4.wav"}
+{"speaker_id": 94, "text": "eat it", "output_file": "tr2/neg_en_094_0.8_5.wav"}
+{"speaker_id": 96, "text": "eep eep!", "output_file": "tr2/pos_en_096_0.8_3.wav"}
+{"speaker_id": 99, "text": "hippy, hippy!", "output_file": "tr2/pos_en_099_0.8_4.wav"}
+{"speaker_id": 102, "text": "keep on going", "output_file": "tr2/neg_en_102_0.8_5.wav"}
+{"speaker_id": 104, "text": "eep eep!", "output_file": "tr2/pos_en_104_0.8_3.wav"}
+{"speaker_id": 107, "text": "hippy, hippy!", "output_file": "tr2/pos_en_107_0.8_4.wav"}
+{"speaker_id": 110, "text": "peek a boo", "output_file": "tr2/neg_en_110_0.8_5.wav"}
+{"speaker_id": 112, "text": "eep eep!", "output_file": "tr2/pos_en_112_0.8_3.wav"}
+{"speaker_id": 115, "text": "hippy, hippy!", "output_file": "tr2/pos_en_115_0.8_4.wav"}
+{"speaker_id": 118, "text": "bee bee", "output_file": "tr2/neg_en_118_0.8_5.wav"}
+{"speaker_id": 120, "text": "eep eep!", "output_file": "tr2/pos_en_120_0.8_3.wav"}
+{"speaker_id": 123, "text": "hippy, hippy!", "output_file": "tr2/pos_en_123_0.8_4.wav"}
+{"speaker_id": 126, "text": "people think", "output_file": "tr2/neg_en_126_0.8_5.wav"}
+{"speaker_id": 128, "text": "eep eep!", "output_file": "tr2/pos_en_128_0.8_3.wav"}
+{"speaker_id": 131, "text": "hippy, hippy!", "output_file": "tr2/pos_en_131_0.8_4.wav"}
+{"speaker_id": 134, "text": "eat it", "output_file": "tr2/neg_en_134_0.8_5.wav"}
+{"speaker_id": 136, "text": "eep eep!", "output_file": "tr2/pos_en_136_0.8_3.wav"}
+{"speaker_id": 139, "text": "hippy, hippy!", "output_file": "tr2/pos_en_139_0.8_4.wav"}
+{"speaker_id": 142, "text": "keep on going", "output_file": "tr2/neg_en_142_0.8_5.wav"}
+{"speaker_id": 144, "text": "eep eep!", "output_file": "tr2/pos_en_144_0.8_3.wav"}
+{"speaker_id": 147, "text": "hippy, hippy!", "output_file": "tr2/pos_en_147_0.8_4.wav"}
+{"speaker_id": 150, "text": "peek a boo", "output_file": "tr2/neg_en_150_0.8_5.wav"}
+{"speaker_id": 152, "text": "eep eep!", "output_file": "tr2/pos_en_152_0.8_3.wav"}
+{"speaker_id": 155, "text": "hippy, hippy!", "output_file": "tr2/pos_en_155_0.8_4.wav"}
+{"speaker_id": 158, "text": "bee bee", "output_file": "tr2/neg_en_158_0.8_5.wav"}
+{"speaker_id": 160, "text": "eep eep!", "output_file": "tr2/pos_en_160_0.8_3.wav"}
+{"speaker_id": 163, "text": "hippy, hippy!", "output_file": "tr2/pos_en_163_0.8_4.wav"}
+{"speaker_id": 166, "text": "people think", "output_file": "tr2/neg_en_166_0.8_5.wav"}
+{"speaker_id": 168, "text": "eep eep!", "output_file": "tr2/pos_en_168_0.8_3.wav"}
+{"speaker_id": 171, "text": "hippy, hippy!", "output_file": "tr2/pos_en_171_0.8_4.wav"}
+{"speaker_id": 174, "text": "eat it", "output_file": "tr2/neg_en_174_0.8_5.wav"}
+{"speaker_id": 176, "text": "eep eep!", "output_file": "tr2/pos_en_176_0.8_3.wav"}
+{"speaker_id": 179, "text": "hippy, hippy!", "output_file": "tr2/pos_en_179_0.8_4.wav"}
+{"speaker_id": 182, "text": "keep on going", "output_file": "tr2/neg_en_182_0.8_5.wav"}
+{"speaker_id": 184, "text": "eep eep!", "output_file": "tr2/pos_en_184_0.8_3.wav"}
+{"speaker_id": 187, "text": "hippy, hippy!", "output_file": "tr2/pos_en_187_0.8_4.wav"}
+{"speaker_id": 190, "text": "peek a boo", "output_file": "tr2/neg_en_190_0.8_5.wav"}
+{"speaker_id": 192, "text": "eep eep!", "output_file": "tr2/pos_en_192_0.8_3.wav"}
+{"speaker_id": 195, "text": "hippy, hippy!", "output_file": "tr2/pos_en_195_0.8_4.wav"}
+{"speaker_id": 198, "text": "bee bee", "output_file": "tr2/neg_en_198_0.8_5.wav"}
+{"speaker_id": 200, "text": "eep eep!", "output_file": "tr2/pos_en_200_0.8_3.wav"}
+{"speaker_id": 203, "text": "hippy, hippy!", "output_file": "tr2/pos_en_203_0.8_4.wav"}
+{"speaker_id": 206, "text": "people think", "output_file": "tr2/neg_en_206_0.8_5.wav"}
+{"speaker_id": 208, "text": "eep eep!", "output_file": "tr2/pos_en_208_0.8_3.wav"}
+{"speaker_id": 211, "text": "hippy, hippy!", "output_file": "tr2/pos_en_211_0.8_4.wav"}
+{"speaker_id": 214, "text": "eat it", "output_file": "tr2/neg_en_214_0.8_5.wav"}
+{"speaker_id": 216, "text": "eep eep!", "output_file": "tr2/pos_en_216_0.8_3.wav"}
+{"speaker_id": 219, "text": "hippy, hippy!", "output_file": "tr2/pos_en_219_0.8_4.wav"}
+{"speaker_id": 222, "text": "keep on going", "output_file": "tr2/neg_en_222_0.8_5.wav"}
+{"speaker_id": 224, "text": "eep eep!", "output_file": "tr2/pos_en_224_0.8_3.wav"}
+{"speaker_id": 227, "text": "hippy, hippy!", "output_file": "tr2/pos_en_227_0.8_4.wav"}
+{"speaker_id": 230, "text": "peek a boo", "output_file": "tr2/neg_en_230_0.8_5.wav"}
+{"speaker_id": 232, "text": "eep eep!", "output_file": "tr2/pos_en_232_0.8_3.wav"}
+{"speaker_id": 235, "text": "hippy, hippy!", "output_file": "tr2/pos_en_235_0.8_4.wav"}
+{"speaker_id": 238, "text": "bee bee", "output_file": "tr2/neg_en_238_0.8_5.wav"}
+{"speaker_id": 240, "text": "eep eep!", "output_file": "tr2/pos_en_240_0.8_3.wav"}
+{"speaker_id": 243, "text": "hippy, hippy!", "output_file": "tr2/pos_en_243_0.8_4.wav"}
+{"speaker_id": 246, "text": "people think", "output_file": "tr2/neg_en_246_0.8_5.wav"}
+{"speaker_id": 248, "text": "eep eep!", "output_file": "tr2/pos_en_248_0.8_3.wav"}
+{"speaker_id": 251, "text": "hippy, hippy!", "output_file": "tr2/pos_en_251_0.8_4.wav"}
+{"speaker_id": 254, "text": "eat it", "output_file": "tr2/neg_en_254_0.8_5.wav"}
+{"speaker_id": 256, "text": "eep eep!", "output_file": "tr2/pos_en_256_0.8_3.wav"}
+{"speaker_id": 259, "text": "hippy, hippy!", "output_file": "tr2/pos_en_259_0.8_4.wav"}
+{"speaker_id": 262, "text": "keep on going", "output_file": "tr2/neg_en_262_0.8_5.wav"}
+{"speaker_id": 264, "text": "eep eep!", "output_file": "tr2/pos_en_264_0.8_3.wav"}
+{"speaker_id": 267, "text": "hippy, hippy!", "output_file": "tr2/pos_en_267_0.8_4.wav"}
+{"speaker_id": 270, "text": "peek a boo", "output_file": "tr2/neg_en_270_0.8_5.wav"}
+{"speaker_id": 272, "text": "eep eep!", "output_file": "tr2/pos_en_272_0.8_3.wav"}
+{"speaker_id": 275, "text": "hippy, hippy!", "output_file": "tr2/pos_en_275_0.8_4.wav"}
+{"speaker_id": 278, "text": "bee bee", "output_file": "tr2/neg_en_278_0.8_5.wav"}
+{"speaker_id": 280, "text": "eep eep!", "output_file": "tr2/pos_en_280_0.8_3.wav"}
+{"speaker_id": 283, "text": "hippy, hippy!", "output_file": "tr2/pos_en_283_0.8_4.wav"}
+{"speaker_id": 286, "text": "people think", "output_file": "tr2/neg_en_286_0.8_5.wav"}
+{"speaker_id": 288, "text": "eep eep!", "output_file": "tr2/pos_en_288_0.8_3.wav"}
+{"speaker_id": 291, "text": "hippy, hippy!", "output_file": "tr2/pos_en_291_0.8_4.wav"}
+{"speaker_id": 294, "text": "eat it", "output_file": "tr2/neg_en_294_0.8_5.wav"}
+{"speaker_id": 296, "text": "eep eep!", "output_file": "tr2/pos_en_296_0.8_3.wav"}
+{"speaker_id": 299, "text": "hippy, hippy!", "output_file": "tr2/pos_en_299_0.8_4.wav"}
+{"speaker_id": 302, "text": "keep on going", "output_file": "tr2/neg_en_302_0.8_5.wav"}
+{"speaker_id": 304, "text": "eep eep!", "output_file": "tr2/pos_en_304_0.8_3.wav"}
+{"speaker_id": 307, "text": "hippy, hippy!", "output_file": "tr2/pos_en_307_0.8_4.wav"}
+{"speaker_id": 310, "text": "peek a boo", "output_file": "tr2/neg_en_310_0.8_5.wav"}
+{"speaker_id": 312, "text": "eep eep!", "output_file": "tr2/pos_en_312_0.8_3.wav"}
+{"speaker_id": 315, "text": "hippy, hippy!", "output_file": "tr2/pos_en_315_0.8_4.wav"}
+{"speaker_id": 318, "text": "bee bee", "output_file": "tr2/neg_en_318_0.8_5.wav"}
+{"speaker_id": 320, "text": "eep eep!", "output_file": "tr2/pos_en_320_0.8_3.wav"}
+{"speaker_id": 323, "text": "hippy, hippy!", "output_file": "tr2/pos_en_323_0.8_4.wav"}
+{"speaker_id": 326, "text": "people think", "output_file": "tr2/neg_en_326_0.8_5.wav"}
+{"speaker_id": 328, "text": "eep eep!", "output_file": "tr2/pos_en_328_0.8_3.wav"}
+{"speaker_id": 331, "text": "hippy, hippy!", "output_file": "tr2/pos_en_331_0.8_4.wav"}
+{"speaker_id": 334, "text": "eat it", "output_file": "tr2/neg_en_334_0.8_5.wav"}
+{"speaker_id": 336, "text": "eep eep!", "output_file": "tr2/pos_en_336_0.8_3.wav"}
+{"speaker_id": 339, "text": "hippy, hippy!", "output_file": "tr2/pos_en_339_0.8_4.wav"}
+{"speaker_id": 342, "text": "keep on going", "output_file": "tr2/neg_en_342_0.8_5.wav"}
+{"speaker_id": 344, "text": "eep eep!", "output_file": "tr2/pos_en_344_0.8_3.wav"}
+{"speaker_id": 347, "text": "hippy, hippy!", "output_file": "tr2/pos_en_347_0.8_4.wav"}
+{"speaker_id": 350, "text": "peek a boo", "output_file": "tr2/neg_en_350_0.8_5.wav"}
+{"speaker_id": 352, "text": "eep eep!", "output_file": "tr2/pos_en_352_0.8_3.wav"}
+{"speaker_id": 355, "text": "hippy, hippy!", "output_file": "tr2/pos_en_355_0.8_4.wav"}
+{"speaker_id": 358, "text": "bee bee", "output_file": "tr2/neg_en_358_0.8_5.wav"}
+{"speaker_id": 360, "text": "eep eep!", "output_file": "tr2/pos_en_360_0.8_3.wav"}
+{"speaker_id": 363, "text": "hippy, hippy!", "output_file": "tr2/pos_en_363_0.8_4.wav"}
+{"speaker_id": 366, "text": "people think", "output_file": "tr2/neg_en_366_0.8_5.wav"}
+{"speaker_id": 368, "text": "eep eep!", "output_file": "tr2/pos_en_368_0.8_3.wav"}
+{"speaker_id": 371, "text": "hippy, hippy!", "output_file": "tr2/pos_en_371_0.8_4.wav"}
+{"speaker_id": 374, "text": "eat it", "output_file": "tr2/neg_en_374_0.8_5.wav"}
+{"speaker_id": 376, "text": "eep eep!", "output_file": "tr2/pos_en_376_0.8_3.wav"}
+{"speaker_id": 379, "text": "hippy, hippy!", "output_file": "tr2/pos_en_379_0.8_4.wav"}
+{"speaker_id": 382, "text": "keep on going", "output_file": "tr2/neg_en_382_0.8_5.wav"}
+{"speaker_id": 384, "text": "eep eep!", "output_file": "tr2/pos_en_384_0.8_3.wav"}
+{"speaker_id": 387, "text": "hippy, hippy!", "output_file": "tr2/pos_en_387_0.8_4.wav"}
+{"speaker_id": 390, "text": "peek a boo", "output_file": "tr2/neg_en_390_0.8_5.wav"}
+{"speaker_id": 392, "text": "eep eep!", "output_file": "tr2/pos_en_392_0.8_3.wav"}
+{"speaker_id": 395, "text": "hippy, hippy!", "output_file": "tr2/pos_en_395_0.8_4.wav"}
+{"speaker_id": 398, "text": "bee bee", "output_file": "tr2/neg_en_398_0.8_5.wav"}
+{"speaker_id": 400, "text": "eep eep!", "output_file": "tr2/pos_en_400_0.8_3.wav"}
+{"speaker_id": 403, "text": "hippy, hippy!", "output_file": "tr2/pos_en_403_0.8_4.wav"}
+{"speaker_id": 406, "text": "people think", "output_file": "tr2/neg_en_406_0.8_5.wav"}
+{"speaker_id": 408, "text": "eep eep!", "output_file": "tr2/pos_en_408_0.8_3.wav"}
+{"speaker_id": 411, "text": "hippy, hippy!", "output_file": "tr2/pos_en_411_0.8_4.wav"}
+{"speaker_id": 414, "text": "eat it", "output_file": "tr2/neg_en_414_0.8_5.wav"}
+{"speaker_id": 416, "text": "eep eep!", "output_file": "tr2/pos_en_416_0.8_3.wav"}
+{"speaker_id": 419, "text": "hippy, hippy!", "output_file": "tr2/pos_en_419_0.8_4.wav"}
+{"speaker_id": 422, "text": "keep on going", "output_file": "tr2/neg_en_422_0.8_5.wav"}
+{"speaker_id": 424, "text": "eep eep!", "output_file": "tr2/pos_en_424_0.8_3.wav"}
+{"speaker_id": 427, "text": "hippy, hippy!", "output_file": "tr2/pos_en_427_0.8_4.wav"}
+{"speaker_id": 430, "text": "peek a boo", "output_file": "tr2/neg_en_430_0.8_5.wav"}
+{"speaker_id": 432, "text": "eep eep!", "output_file": "tr2/pos_en_432_0.8_3.wav"}
+{"speaker_id": 435, "text": "hippy, hippy!", "output_file": "tr2/pos_en_435_0.8_4.wav"}
+{"speaker_id": 438, "text": "bee bee", "output_file": "tr2/neg_en_438_0.8_5.wav"}
+{"speaker_id": 440, "text": "eep eep!", "output_file": "tr2/pos_en_440_0.8_3.wav"}
+{"speaker_id": 443, "text": "hippy, hippy!", "output_file": "tr2/pos_en_443_0.8_4.wav"}
+{"speaker_id": 446, "text": "people think", "output_file": "tr2/neg_en_446_0.8_5.wav"}
+{"speaker_id": 448, "text": "eep eep!", "output_file": "tr2/pos_en_448_0.8_3.wav"}
+{"speaker_id": 451, "text": "hippy, hippy!", "output_file": "tr2/pos_en_451_0.8_4.wav"}
+{"speaker_id": 454, "text": "eat it", "output_file": "tr2/neg_en_454_0.8_5.wav"}
+{"speaker_id": 456, "text": "eep eep!", "output_file": "tr2/pos_en_456_0.8_3.wav"}
+{"speaker_id": 459, "text": "hippy, hippy!", "output_file": "tr2/pos_en_459_0.8_4.wav"}
+{"speaker_id": 462, "text": "keep on going", "output_file": "tr2/neg_en_462_0.8_5.wav"}
+{"speaker_id": 464, "text": "eep eep!", "output_file": "tr2/pos_en_464_0.8_3.wav"}
+{"speaker_id": 467, "text": "hippy, hippy!", "output_file": "tr2/pos_en_467_0.8_4.wav"}
+{"speaker_id": 470, "text": "peek a boo", "output_file": "tr2/neg_en_470_0.8_5.wav"}
+{"speaker_id": 472, "text": "eep eep!", "output_file": "tr2/pos_en_472_0.8_3.wav"}
+{"speaker_id": 475, "text": "hippy, hippy!", "output_file": "tr2/pos_en_475_0.8_4.wav"}
+{"speaker_id": 478, "text": "bee bee", "output_file": "tr2/neg_en_478_0.8_5.wav"}
+{"speaker_id": 480, "text": "eep eep!", "output_file": "tr2/pos_en_480_0.8_3.wav"}
+{"speaker_id": 483, "text": "hippy, hippy!", "output_file": "tr2/pos_en_483_0.8_4.wav"}
+{"speaker_id": 486, "text": "people think", "output_file": "tr2/neg_en_486_0.8_5.wav"}
+{"speaker_id": 488, "text": "eep eep!", "output_file": "tr2/pos_en_488_0.8_3.wav"}
+{"speaker_id": 491, "text": "hippy, hippy!", "output_file": "tr2/pos_en_491_0.8_4.wav"}
+{"speaker_id": 494, "text": "eat it", "output_file": "tr2/neg_en_494_0.8_5.wav"}
+{"speaker_id": 496, "text": "eep eep!", "output_file": "tr2/pos_en_496_0.8_3.wav"}
+{"speaker_id": 499, "text": "hippy, hippy!", "output_file": "tr2/pos_en_499_0.8_4.wav"}
+{"speaker_id": 502, "text": "keep on going", "output_file": "tr2/neg_en_502_0.8_5.wav"}
+{"speaker_id": 504, "text": "eep eep!", "output_file": "tr2/pos_en_504_0.8_3.wav"}
+{"speaker_id": 507, "text": "hippy, hippy!", "output_file": "tr2/pos_en_507_0.8_4.wav"}
+{"speaker_id": 510, "text": "peek a boo", "output_file": "tr2/neg_en_510_0.8_5.wav"}
+{"speaker_id": 512, "text": "eep eep!", "output_file": "tr2/pos_en_512_0.8_3.wav"}
+{"speaker_id": 515, "text": "hippy, hippy!", "output_file": "tr2/pos_en_515_0.8_4.wav"}
+{"speaker_id": 518, "text": "bee bee", "output_file": "tr2/neg_en_518_0.8_5.wav"}
+{"speaker_id": 520, "text": "eep eep!", "output_file": "tr2/pos_en_520_0.8_3.wav"}
+{"speaker_id": 523, "text": "hippy, hippy!", "output_file": "tr2/pos_en_523_0.8_4.wav"}
+{"speaker_id": 526, "text": "people think", "output_file": "tr2/neg_en_526_0.8_5.wav"}
+{"speaker_id": 528, "text": "eep eep!", "output_file": "tr2/pos_en_528_0.8_3.wav"}
+{"speaker_id": 531, "text": "hippy, hippy!", "output_file": "tr2/pos_en_531_0.8_4.wav"}
+{"speaker_id": 534, "text": "eat it", "output_file": "tr2/neg_en_534_0.8_5.wav"}
+{"speaker_id": 536, "text": "eep eep!", "output_file": "tr2/pos_en_536_0.8_3.wav"}
+{"speaker_id": 539, "text": "hippy, hippy!", "output_file": "tr2/pos_en_539_0.8_4.wav"}
+{"speaker_id": 542, "text": "keep on going", "output_file": "tr2/neg_en_542_0.8_5.wav"}
+{"speaker_id": 544, "text": "eep eep!", "output_file": "tr2/pos_en_544_0.8_3.wav"}
+{"speaker_id": 547, "text": "hippy, hippy!", "output_file": "tr2/pos_en_547_0.8_4.wav"}
+{"speaker_id": 550, "text": "peek a boo", "output_file": "tr2/neg_en_550_0.8_5.wav"}
+{"speaker_id": 552, "text": "eep eep!", "output_file": "tr2/pos_en_552_0.8_3.wav"}
+{"speaker_id": 555, "text": "hippy, hippy!", "output_file": "tr2/pos_en_555_0.8_4.wav"}
+{"speaker_id": 558, "text": "bee bee", "output_file": "tr2/neg_en_558_0.8_5.wav"}
+{"speaker_id": 560, "text": "eep eep!", "output_file": "tr2/pos_en_560_0.8_3.wav"}
+{"speaker_id": 563, "text": "hippy, hippy!", "output_file": "tr2/pos_en_563_0.8_4.wav"}
+{"speaker_id": 566, "text": "people think", "output_file": "tr2/neg_en_566_0.8_5.wav"}
+{"speaker_id": 568, "text": "eep eep!", "output_file": "tr2/pos_en_568_0.8_3.wav"}
+{"speaker_id": 571, "text": "hippy, hippy!", "output_file": "tr2/pos_en_571_0.8_4.wav"}
+{"speaker_id": 574, "text": "eat it", "output_file": "tr2/neg_en_574_0.8_5.wav"}
+{"speaker_id": 576, "text": "eep eep!", "output_file": "tr2/pos_en_576_0.8_3.wav"}
+{"speaker_id": 579, "text": "hippy, hippy!", "output_file": "tr2/pos_en_579_0.8_4.wav"}
+{"speaker_id": 582, "text": "keep on going", "output_file": "tr2/neg_en_582_0.8_5.wav"}
+{"speaker_id": 584, "text": "eep eep!", "output_file": "tr2/pos_en_584_0.8_3.wav"}
+{"speaker_id": 587, "text": "hippy, hippy!", "output_file": "tr2/pos_en_587_0.8_4.wav"}
+{"speaker_id": 590, "text": "peek a boo", "output_file": "tr2/neg_en_590_0.8_5.wav"}
+{"speaker_id": 592, "text": "eep eep!", "output_file": "tr2/pos_en_592_0.8_3.wav"}
+{"speaker_id": 595, "text": "hippy, hippy!", "output_file": "tr2/pos_en_595_0.8_4.wav"}
+{"speaker_id": 598, "text": "bee bee", "output_file": "tr2/neg_en_598_0.8_5.wav"}
+{"speaker_id": 600, "text": "eep eep!", "output_file": "tr2/pos_en_600_0.8_3.wav"}
+{"speaker_id": 603, "text": "hippy, hippy!", "output_file": "tr2/pos_en_603_0.8_4.wav"}
+{"speaker_id": 606, "text": "people think", "output_file": "tr2/neg_en_606_0.8_5.wav"}
+{"speaker_id": 608, "text": "eep eep!", "output_file": "tr2/pos_en_608_0.8_3.wav"}
+{"speaker_id": 611, "text": "hippy, hippy!", "output_file": "tr2/pos_en_611_0.8_4.wav"}
+{"speaker_id": 614, "text": "eat it", "output_file": "tr2/neg_en_614_0.8_5.wav"}
+{"speaker_id": 616, "text": "eep eep!", "output_file": "tr2/pos_en_616_0.8_3.wav"}
+{"speaker_id": 619, "text": "hippy, hippy!", "output_file": "tr2/pos_en_619_0.8_4.wav"}
+{"speaker_id": 622, "text": "keep on going", "output_file": "tr2/neg_en_622_0.8_5.wav"}
+{"speaker_id": 624, "text": "eep eep!", "output_file": "tr2/pos_en_624_0.8_3.wav"}
+{"speaker_id": 627, "text": "hippy, hippy!", "output_file": "tr2/pos_en_627_0.8_4.wav"}
+{"speaker_id": 630, "text": "peek a boo", "output_file": "tr2/neg_en_630_0.8_5.wav"}
+{"speaker_id": 632, "text": "eep eep!", "output_file": "tr2/pos_en_632_0.8_3.wav"}
+{"speaker_id": 635, "text": "hippy, hippy!", "output_file": "tr2/pos_en_635_0.8_4.wav"}
+{"speaker_id": 638, "text": "bee bee", "output_file": "tr2/neg_en_638_0.8_5.wav"}
+{"speaker_id": 640, "text": "eep eep!", "output_file": "tr2/pos_en_640_0.8_3.wav"}
+{"speaker_id": 643, "text": "hippy, hippy!", "output_file": "tr2/pos_en_643_0.8_4.wav"}
+{"speaker_id": 646, "text": "people think", "output_file": "tr2/neg_en_646_0.8_5.wav"}
+{"speaker_id": 648, "text": "eep eep!", "output_file": "tr2/pos_en_648_0.8_3.wav"}
+{"speaker_id": 651, "text": "hippy, hippy!", "output_file": "tr2/pos_en_651_0.8_4.wav"}
+{"speaker_id": 654, "text": "eat it", "output_file": "tr2/neg_en_654_0.8_5.wav"}
+{"speaker_id": 656, "text": "eep eep!", "output_file": "tr2/pos_en_656_0.8_3.wav"}
+{"speaker_id": 659, "text": "hippy, hippy!", "output_file": "tr2/pos_en_659_0.8_4.wav"}
+{"speaker_id": 662, "text": "keep on going", "output_file": "tr2/neg_en_662_0.8_5.wav"}
+{"speaker_id": 664, "text": "eep eep!", "output_file": "tr2/pos_en_664_0.8_3.wav"}
+{"speaker_id": 667, "text": "hippy, hippy!", "output_file": "tr2/pos_en_667_0.8_4.wav"}
+{"speaker_id": 670, "text": "peek a boo", "output_file": "tr2/neg_en_670_0.8_5.wav"}
+{"speaker_id": 672, "text": "eep eep!", "output_file": "tr2/pos_en_672_0.8_3.wav"}
+{"speaker_id": 675, "text": "hippy, hippy!", "output_file": "tr2/pos_en_675_0.8_4.wav"}
+{"speaker_id": 678, "text": "bee bee", "output_file": "tr2/neg_en_678_0.8_5.wav"}
+{"speaker_id": 680, "text": "eep eep!", "output_file": "tr2/pos_en_680_0.8_3.wav"}
+{"speaker_id": 683, "text": "hippy, hippy!", "output_file": "tr2/pos_en_683_0.8_4.wav"}
+{"speaker_id": 686, "text": "people think", "output_file": "tr2/neg_en_686_0.8_5.wav"}
+{"speaker_id": 688, "text": "eep eep!", "output_file": "tr2/pos_en_688_0.8_3.wav"}
+{"speaker_id": 691, "text": "hippy, hippy!", "output_file": "tr2/pos_en_691_0.8_4.wav"}
+{"speaker_id": 694, "text": "eat it", "output_file": "tr2/neg_en_694_0.8_5.wav"}
+{"speaker_id": 696, "text": "eep eep!", "output_file": "tr2/pos_en_696_0.8_3.wav"}
+{"speaker_id": 699, "text": "hippy, hippy!", "output_file": "tr2/pos_en_699_0.8_4.wav"}
+{"speaker_id": 702, "text": "keep on going", "output_file": "tr2/neg_en_702_0.8_5.wav"}
+{"speaker_id": 704, "text": "eep eep!", "output_file": "tr2/pos_en_704_0.8_3.wav"}
+{"speaker_id": 707, "text": "hippy, hippy!", "output_file": "tr2/pos_en_707_0.8_4.wav"}
+{"speaker_id": 710, "text": "peek a boo", "output_file": "tr2/neg_en_710_0.8_5.wav"}
+{"speaker_id": 712, "text": "eep eep!", "output_file": "tr2/pos_en_712_0.8_3.wav"}
+{"speaker_id": 715, "text": "hippy, hippy!", "output_file": "tr2/pos_en_715_0.8_4.wav"}
+{"speaker_id": 718, "text": "bee bee", "output_file": "tr2/neg_en_718_0.8_5.wav"}
+{"speaker_id": 720, "text": "eep eep!", "output_file": "tr2/pos_en_720_0.8_3.wav"}
+{"speaker_id": 723, "text": "hippy, hippy!", "output_file": "tr2/pos_en_723_0.8_4.wav"}
+{"speaker_id": 726, "text": "people think", "output_file": "tr2/neg_en_726_0.8_5.wav"}
+{"speaker_id": 728, "text": "eep eep!", "output_file": "tr2/pos_en_728_0.8_3.wav"}
+{"speaker_id": 731, "text": "hippy, hippy!", "output_file": "tr2/pos_en_731_0.8_4.wav"}
+{"speaker_id": 734, "text": "eat it", "output_file": "tr2/neg_en_734_0.8_5.wav"}
+{"speaker_id": 736, "text": "eep eep!", "output_file": "tr2/pos_en_736_0.8_3.wav"}
+{"speaker_id": 739, "text": "hippy, hippy!", "output_file": "tr2/pos_en_739_0.8_4.wav"}
+{"speaker_id": 742, "text": "keep on going", "output_file": "tr2/neg_en_742_0.8_5.wav"}
+{"speaker_id": 744, "text": "eep eep!", "output_file": "tr2/pos_en_744_0.8_3.wav"}
+{"speaker_id": 747, "text": "hippy, hippy!", "output_file": "tr2/pos_en_747_0.8_4.wav"}
+{"speaker_id": 750, "text": "peek a boo", "output_file": "tr2/neg_en_750_0.8_5.wav"}
+{"speaker_id": 752, "text": "eep eep!", "output_file": "tr2/pos_en_752_0.8_3.wav"}
+{"speaker_id": 755, "text": "hippy, hippy!", "output_file": "tr2/pos_en_755_0.8_4.wav"}
+{"speaker_id": 758, "text": "bee bee", "output_file": "tr2/neg_en_758_0.8_5.wav"}
+{"speaker_id": 760, "text": "eep eep!", "output_file": "tr2/pos_en_760_0.8_3.wav"}
+{"speaker_id": 763, "text": "hippy, hippy!", "output_file": "tr2/pos_en_763_0.8_4.wav"}
+{"speaker_id": 766, "text": "people think", "output_file": "tr2/neg_en_766_0.8_5.wav"}
+{"speaker_id": 768, "text": "eep eep!", "output_file": "tr2/pos_en_768_0.8_3.wav"}
+{"speaker_id": 771, "text": "hippy, hippy!", "output_file": "tr2/pos_en_771_0.8_4.wav"}
+{"speaker_id": 774, "text": "eat it", "output_file": "tr2/neg_en_774_0.8_5.wav"}
+{"speaker_id": 776, "text": "eep eep!", "output_file": "tr2/pos_en_776_0.8_3.wav"}
+{"speaker_id": 779, "text": "hippy, hippy!", "output_file": "tr2/pos_en_779_0.8_4.wav"}
+{"speaker_id": 782, "text": "keep on going", "output_file": "tr2/neg_en_782_0.8_5.wav"}
+{"speaker_id": 784, "text": "eep eep!", "output_file": "tr2/pos_en_784_0.8_3.wav"}
+{"speaker_id": 787, "text": "hippy, hippy!", "output_file": "tr2/pos_en_787_0.8_4.wav"}
+{"speaker_id": 790, "text": "peek a boo", "output_file": "tr2/neg_en_790_0.8_5.wav"}
+{"speaker_id": 792, "text": "eep eep!", "output_file": "tr2/pos_en_792_0.8_3.wav"}
+{"speaker_id": 795, "text": "hippy, hippy!", "output_file": "tr2/pos_en_795_0.8_4.wav"}
+{"speaker_id": 798, "text": "bee bee", "output_file": "tr2/neg_en_798_0.8_5.wav"}
+{"speaker_id": 800, "text": "eep eep!", "output_file": "tr2/pos_en_800_0.8_3.wav"}
+{"speaker_id": 803, "text": "hippy, hippy!", "output_file": "tr2/pos_en_803_0.8_4.wav"}
+{"speaker_id": 806, "text": "people think", "output_file": "tr2/neg_en_806_0.8_5.wav"}
+{"speaker_id": 808, "text": "eep eep!", "output_file": "tr2/pos_en_808_0.8_3.wav"}
+{"speaker_id": 811, "text": "hippy, hippy!", "output_file": "tr2/pos_en_811_0.8_4.wav"}
+{"speaker_id": 814, "text": "eat it", "output_file": "tr2/neg_en_814_0.8_5.wav"}
+{"speaker_id": 816, "text": "eep eep!", "output_file": "tr2/pos_en_816_0.8_3.wav"}
+{"speaker_id": 819, "text": "hippy, hippy!", "output_file": "tr2/pos_en_819_0.8_4.wav"}
+{"speaker_id": 822, "text": "keep on going", "output_file": "tr2/neg_en_822_0.8_5.wav"}
+{"speaker_id": 824, "text": "eep eep!", "output_file": "tr2/pos_en_824_0.8_3.wav"}
+{"speaker_id": 827, "text": "hippy, hippy!", "output_file": "tr2/pos_en_827_0.8_4.wav"}
+{"speaker_id": 830, "text": "peek a boo", "output_file": "tr2/neg_en_830_0.8_5.wav"}
+{"speaker_id": 832, "text": "eep eep!", "output_file": "tr2/pos_en_832_0.8_3.wav"}
+{"speaker_id": 835, "text": "hippy, hippy!", "output_file": "tr2/pos_en_835_0.8_4.wav"}
+{"speaker_id": 838, "text": "bee bee", "output_file": "tr2/neg_en_838_0.8_5.wav"}
+{"speaker_id": 840, "text": "eep eep!", "output_file": "tr2/pos_en_840_0.8_3.wav"}
+{"speaker_id": 843, "text": "hippy, hippy!", "output_file": "tr2/pos_en_843_0.8_4.wav"}
+{"speaker_id": 846, "text": "people think", "output_file": "tr2/neg_en_846_0.8_5.wav"}
+{"speaker_id": 848, "text": "eep eep!", "output_file": "tr2/pos_en_848_0.8_3.wav"}
+{"speaker_id": 851, "text": "hippy, hippy!", "output_file": "tr2/pos_en_851_0.8_4.wav"}
+{"speaker_id": 854, "text": "eat it", "output_file": "tr2/neg_en_854_0.8_5.wav"}
+{"speaker_id": 856, "text": "eep eep!", "output_file": "tr2/pos_en_856_0.8_3.wav"}
+{"speaker_id": 859, "text": "hippy, hippy!", "output_file": "tr2/pos_en_859_0.8_4.wav"}
+{"speaker_id": 862, "text": "keep on going", "output_file": "tr2/neg_en_862_0.8_5.wav"}
+{"speaker_id": 864, "text": "eep eep!", "output_file": "tr2/pos_en_864_0.8_3.wav"}
+{"speaker_id": 867, "text": "hippy, hippy!", "output_file": "tr2/pos_en_867_0.8_4.wav"}
+{"speaker_id": 870, "text": "peek a boo", "output_file": "tr2/neg_en_870_0.8_5.wav"}
+{"speaker_id": 872, "text": "eep eep!", "output_file": "tr2/pos_en_872_0.8_3.wav"}
+{"speaker_id": 875, "text": "hippy, hippy!", "output_file": "tr2/pos_en_875_0.8_4.wav"}
+{"speaker_id": 878, "text": "bee bee", "output_file": "tr2/neg_en_878_0.8_5.wav"}
+{"speaker_id": 880, "text": "eep eep!", "output_file": "tr2/pos_en_880_0.8_3.wav"}
+{"speaker_id": 883, "text": "hippy, hippy!", "output_file": "tr2/pos_en_883_0.8_4.wav"}
+{"speaker_id": 886, "text": "people think", "output_file": "tr2/neg_en_886_0.8_5.wav"}
+{"speaker_id": 888, "text": "eep eep!", "output_file": "tr2/pos_en_888_0.8_3.wav"}
+{"speaker_id": 891, "text": "hippy, hippy!", "output_file": "tr2/pos_en_891_0.8_4.wav"}
+{"speaker_id": 894, "text": "eat it", "output_file": "tr2/neg_en_894_0.8_5.wav"}
+{"speaker_id": 896, "text": "eep eep!", "output_file": "tr2/pos_en_896_0.8_3.wav"}
+{"speaker_id": 899, "text": "hippy, hippy!", "output_file": "tr2/pos_en_899_0.8_4.wav"}
+{"speaker_id": 902, "text": "keep on going", "output_file": "tr2/neg_en_902_0.8_5.wav"}

@@ -1,0 +1,6 @@
+# Mesmo fim de linha em qualquer sistema.
+* text=auto eol=lf
+*.fbx binary
+*.tga binary
+*.res binary
+*.bin binary

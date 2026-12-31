@@ -1,0 +1,261 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://ui/fonts/fredoka.ttf" id="1"]
+[ext_resource type="Texture2D" path="res://ui/microphone.svg" id="2"]
+
+[sub_resource type="FontVariation" id="font"]
+base_font = ExtResource("1")
+variation_opentype = {
+2003265652: 600
+}
+
+[sub_resource type="StyleBoxFlat" id="input"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 66
+corner_radius_top_right = 66
+corner_radius_bottom_left = 66
+corner_radius_bottom_right = 66
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 0.78, 0.16, 1)
+shadow_color = Color(0.05, 0.1, 0.3, 0.28)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="input_focus"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 66
+corner_radius_top_right = 66
+corner_radius_bottom_left = 66
+corner_radius_bottom_right = 66
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.93, 0.2, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="talk"]
+bg_color = Color(0.93, 0.2, 0.42, 1)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_left = 80
+corner_radius_bottom_right = 80
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+border_width_bottom = 14
+border_color = Color(0.7, 0.08, 0.28, 1)
+shadow_color = Color(0.05, 0.1, 0.3, 0.28)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="talk_pressed"]
+bg_color = Color(0.8, 0.12, 0.34, 1)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_left = 80
+corner_radius_bottom_right = 80
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+
+[sub_resource type="StyleBoxFlat" id="listening"]
+bg_color = Color(0.12, 0.62, 0.38, 1)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_left = 80
+corner_radius_bottom_right = 80
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+border_width_bottom = 14
+border_color = Color(0.06, 0.44, 0.26, 1)
+shadow_color = Color(0.05, 0.1, 0.3, 0.28)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="disabled"]
+bg_color = Color(0.35, 0.4, 0.55, 0.85)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_left = 80
+corner_radius_bottom_right = 80
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+
+[sub_resource type="StyleBoxFlat" id="chip"]
+bg_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_left = 44
+corner_radius_bottom_right = 44
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+
+[sub_resource type="StyleBoxFlat" id="chip_on"]
+bg_color = Color(1, 0.78, 0.16, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_left = 44
+corner_radius_bottom_right = 44
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+shadow_color = Color(0.05, 0.1, 0.3, 0.28)
+shadow_size = 8
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+corner_radius_bottom_left = 80
+corner_radius_bottom_right = 80
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="badge"]
+bg_color = Color(0.09, 0.14, 0.38, 0.82)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_left = 40
+corner_radius_bottom_right = 40
+content_margin_left = 40.0
+content_margin_right = 40.0
+anti_aliasing_size = 1.5
+
+[sub_resource type="StyleBoxFlat" id="side"]
+bg_color = Color(1, 1, 1, 0.92)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_left = 48
+corner_radius_bottom_right = 48
+content_margin_left = 8.0
+content_margin_top = 22.0
+content_margin_bottom = 14.0
+content_margin_right = 8.0
+anti_aliasing_size = 1.5
+shadow_color = Color(0.05, 0.1, 0.3, 0.28)
+shadow_size = 8
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="side_pressed"]
+bg_color = Color(1, 0.78, 0.16, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_left = 48
+corner_radius_bottom_right = 48
+content_margin_left = 8.0
+content_margin_top = 22.0
+content_margin_bottom = 14.0
+content_margin_right = 8.0
+anti_aliasing_size = 1.5
+shadow_color = Color(0.05, 0.1, 0.3, 0.28)
+shadow_size = 8
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.09, 0.14, 0.38, 0.92)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+content_margin_left = 44.0
+content_margin_top = 28.0
+content_margin_right = 44.0
+content_margin_bottom = 56.0
+anti_aliasing_size = 1.5
+
+[resource]
+default_font = SubResource("font")
+default_font_size = 46
+LineEdit/colors/font_color = Color(0.09, 0.14, 0.38, 1)
+LineEdit/colors/caret_color = Color(0.93, 0.2, 0.42, 1)
+LineEdit/colors/font_placeholder_color = Color(0.09, 0.14, 0.38, 0.6)
+LineEdit/constants/caret_width = 5
+LineEdit/font_sizes/font_size = 56
+LineEdit/styles/normal = SubResource("input")
+LineEdit/styles/focus = SubResource("input_focus")
+TalkButton/base_type = &"Button"
+TalkButton/font_sizes/font_size = 68
+TalkButton/constants/h_separation = 24
+TalkButton/icons/icon = ExtResource("2")
+TalkButton/styles/normal = SubResource("talk")
+TalkButton/styles/hover = SubResource("talk")
+TalkButton/styles/pressed = SubResource("talk_pressed")
+TalkButton/styles/disabled = SubResource("disabled")
+TalkButton/styles/focus = SubResource("focus")
+TalkButton/colors/font_color = Color(1, 1, 1, 1)
+TalkButton/colors/font_hover_color = Color(1, 1, 1, 1)
+TalkButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+TalkButton/colors/font_focus_color = Color(1, 1, 1, 1)
+TalkButton/colors/font_disabled_color = Color(1, 1, 1, 1)
+ListeningButton/base_type = &"Button"
+ListeningButton/font_sizes/font_size = 68
+ListeningButton/constants/h_separation = 24
+ListeningButton/icons/icon = ExtResource("2")
+ListeningButton/styles/normal = SubResource("listening")
+ListeningButton/styles/hover = SubResource("listening")
+ListeningButton/styles/pressed = SubResource("talk_pressed")
+ListeningButton/styles/disabled = SubResource("disabled")
+ListeningButton/styles/focus = SubResource("focus")
+ListeningButton/colors/font_color = Color(1, 1, 1, 1)
+ListeningButton/colors/font_hover_color = Color(1, 1, 1, 1)
+ListeningButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+ListeningButton/colors/font_focus_color = Color(1, 1, 1, 1)
+ListeningButton/colors/font_disabled_color = Color(1, 1, 1, 1)
+GenderButton/base_type = &"Button"
+GenderButton/font_sizes/font_size = 42
+GenderButton/styles/normal = SubResource("chip")
+GenderButton/styles/hover = SubResource("chip")
+GenderButton/styles/pressed = SubResource("chip_on")
+GenderButton/styles/hover_pressed = SubResource("chip_on")
+GenderButton/styles/focus = SubResource("focus")
+GenderButton/colors/font_color = Color(0.09, 0.14, 0.38, 1)
+GenderButton/colors/font_hover_color = Color(0.09, 0.14, 0.38, 1)
+GenderButton/colors/font_pressed_color = Color(0.09, 0.14, 0.38, 1)
+GenderButton/colors/font_hover_pressed_color = Color(0.09, 0.14, 0.38, 1)
+GenderButton/colors/font_focus_color = Color(0.09, 0.14, 0.38, 1)
+Title/base_type = &"Label"
+Title/font_sizes/font_size = 168
+Title/colors/font_color = Color(1, 1, 1, 1)
+Title/colors/font_outline_color = Color(0.09, 0.14, 0.38, 1)
+Title/constants/outline_size = 40
+Badge/base_type = &"Label"
+Badge/colors/font_color = Color(1, 1, 1, 1)
+Badge/styles/normal = SubResource("badge")
+SideButton/base_type = &"Button"
+SideButton/font_sizes/font_size = 40
+SideButton/styles/normal = SubResource("side")
+SideButton/styles/hover = SubResource("side")
+SideButton/styles/pressed = SubResource("side_pressed")
+SideButton/styles/focus = SubResource("focus")
+SideButton/colors/font_color = Color(0.09, 0.14, 0.38, 1)
+SideButton/colors/font_hover_color = Color(0.09, 0.14, 0.38, 1)
+SideButton/colors/font_pressed_color = Color(0.09, 0.14, 0.38, 1)
+SideButton/colors/font_focus_color = Color(0.09, 0.14, 0.38, 1)
+PanelContainer/styles/panel = SubResource("panel")
+ArrowButton/base_type = &"Button"
+ArrowButton/font_sizes/font_size = 52
+ArrowButton/styles/normal = SubResource("chip_on")
+ArrowButton/styles/hover = SubResource("chip_on")
+ArrowButton/styles/pressed = SubResource("chip")
+ArrowButton/styles/focus = SubResource("focus")
+ArrowButton/colors/font_color = Color(0.09, 0.14, 0.38, 1)
+ArrowButton/colors/font_hover_color = Color(0.09, 0.14, 0.38, 1)
+ArrowButton/colors/font_pressed_color = Color(0.09, 0.14, 0.38, 1)
+ArrowButton/colors/font_focus_color = Color(0.09, 0.14, 0.38, 1)

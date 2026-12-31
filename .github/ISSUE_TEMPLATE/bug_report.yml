@@ -1,0 +1,36 @@
+name: Defeito
+description: Algo no jogo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: O que aconteceu?
+      description: Conte também o que você esperava. Imagem ou vídeo ajuda.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como repetir
+      placeholder: |
+        1. Abrir o jogo
+        2. Tocar em Estilo
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão do jogo
+      description: Aparece nas informações do app, nas configurações do Android.
+      placeholder: "1.9"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Celular e versão do Android
+      placeholder: Galaxy A54, Android 15
+    validations:
+      required: true

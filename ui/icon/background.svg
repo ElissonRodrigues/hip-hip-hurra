@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+<defs><radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="216" cy="220" r="250"><stop offset="0" stop-color="#ffd84a"/><stop offset="0.55" stop-color="#ff9d2e"/><stop offset="1" stop-color="#f2603c"/></radialGradient></defs>
+<rect width="432" height="432" fill="url(#sky)"/>
+<path d="M216 236L636 236L622 345zM216 236L580 446L513 533zM216 236L426 600L325 642zM216 236L216 656L107 642zM216 236L6 600L-81 533zM216 236L-148 446L-190 345zM216 236L-204 236L-190 127zM216 236L-148 26L-81 -61zM216 236L6 -128L107 -170zM216 236L216 -184L325 -170zM216 236L426 -128L513 -61zM216 236L580 26L622 127z" fill="#fff3b0" fill-opacity="0.32"/>
+</svg>

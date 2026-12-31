@@ -1,0 +1,6 @@
+# Só os scripts de tools/. Regras que apontam erro de verdade; a formatação cuida do resto.
+[lint]
+select = ["E9", "F"]
+# base.py existe para ser importado inteiro pelos outros.
+ignore = ["F403", "F405"]
+per-file-ignores = { "tools/voice/base.py" = ["F401"] }

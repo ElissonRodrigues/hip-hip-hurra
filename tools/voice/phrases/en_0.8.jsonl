@@ -1,0 +1,563 @@
+{"speaker_id": 0, "text": "hip hip!", "output_file": "tr/pos_en_000_0.8_0.wav"}
+{"speaker_id": 1, "text": "up up", "output_file": "tr/neg_en_001_0.8_2.wav"}
+{"speaker_id": 4, "text": "hip, hip!", "output_file": "tr/pos_en_004_0.8_0.wav"}
+{"speaker_id": 8, "text": "Hip! Hip!", "output_file": "tr/pos_en_008_0.8_0.wav"}
+{"speaker_id": 9, "text": "tip top", "output_file": "tr/neg_en_009_0.8_2.wav"}
+{"speaker_id": 12, "text": "hip hip!", "output_file": "tr/pos_en_012_0.8_0.wav"}
+{"speaker_id": 12, "text": "keep", "output_file": "tr/neg_en_012_0.8_1.wav"}
+{"speaker_id": 13, "text": "he did", "output_file": "tr/neg_en_013_0.8_1.wav"}
+{"speaker_id": 14, "text": "if it is", "output_file": "tr/neg_en_014_0.8_1.wav"}
+{"speaker_id": 15, "text": "cheap", "output_file": "tr/neg_en_015_0.8_1.wav"}
+{"speaker_id": 16, "text": "hip, hip!", "output_file": "tr/pos_en_016_0.8_0.wav"}
+{"speaker_id": 17, "text": "hi", "output_file": "tr/neg_en_017_0.8_2.wav"}
+{"speaker_id": 20, "text": "Hip! Hip!", "output_file": "tr/pos_en_020_0.8_0.wav"}
+{"speaker_id": 24, "text": "hip hip!", "output_file": "tr/pos_en_024_0.8_0.wav"}
+{"speaker_id": 25, "text": "oh no", "output_file": "tr/neg_en_025_0.8_2.wav"}
+{"speaker_id": 28, "text": "hip, hip!", "output_file": "tr/pos_en_028_0.8_0.wav"}
+{"speaker_id": 28, "text": "oh no", "output_file": "tr/neg_en_028_0.8_1.wav"}
+{"speaker_id": 29, "text": "cha cha", "output_file": "tr/neg_en_029_0.8_1.wav"}
+{"speaker_id": 30, "text": "hip", "output_file": "tr/neg_en_030_0.8_1.wav"}
+{"speaker_id": 31, "text": "hip hop", "output_file": "tr/neg_en_031_0.8_1.wav"}
+{"speaker_id": 32, "text": "Hip! Hip!", "output_file": "tr/pos_en_032_0.8_0.wav"}
+{"speaker_id": 33, "text": "hippo", "output_file": "tr/neg_en_033_0.8_2.wav"}
+{"speaker_id": 36, "text": "hip hip!", "output_file": "tr/pos_en_036_0.8_0.wav"}
+{"speaker_id": 40, "text": "hip, hip!", "output_file": "tr/pos_en_040_0.8_0.wav"}
+{"speaker_id": 41, "text": "deep sleep", "output_file": "tr/neg_en_041_0.8_2.wav"}
+{"speaker_id": 44, "text": "Hip! Hip!", "output_file": "tr/pos_en_044_0.8_0.wav"}
+{"speaker_id": 44, "text": "if it is", "output_file": "tr/neg_en_044_0.8_1.wav"}
+{"speaker_id": 45, "text": "cheap", "output_file": "tr/neg_en_045_0.8_1.wav"}
+{"speaker_id": 46, "text": "sit down", "output_file": "tr/neg_en_046_0.8_1.wav"}
+{"speaker_id": 47, "text": "bye bye", "output_file": "tr/neg_en_047_0.8_1.wav"}
+{"speaker_id": 48, "text": "hip hip!", "output_file": "tr/pos_en_048_0.8_0.wav"}
+{"speaker_id": 49, "text": "sit down", "output_file": "tr/neg_en_049_0.8_2.wav"}
+{"speaker_id": 52, "text": "hip, hip!", "output_file": "tr/pos_en_052_0.8_0.wav"}
+{"speaker_id": 56, "text": "Hip! Hip!", "output_file": "tr/pos_en_056_0.8_0.wav"}
+{"speaker_id": 57, "text": "keep", "output_file": "tr/neg_en_057_0.8_2.wav"}
+{"speaker_id": 60, "text": "hip hip!", "output_file": "tr/pos_en_060_0.8_0.wav"}
+{"speaker_id": 60, "text": "hip", "output_file": "tr/neg_en_060_0.8_1.wav"}
+{"speaker_id": 61, "text": "hip hop", "output_file": "tr/neg_en_061_0.8_1.wav"}
+{"speaker_id": 62, "text": "hi", "output_file": "tr/neg_en_062_0.8_1.wav"}
+{"speaker_id": 63, "text": "ship", "output_file": "tr/neg_en_063_0.8_1.wav"}
+{"speaker_id": 64, "text": "hip, hip!", "output_file": "tr/pos_en_064_0.8_0.wav"}
+{"speaker_id": 65, "text": "ha ha", "output_file": "tr/neg_en_065_0.8_2.wav"}
+{"speaker_id": 68, "text": "Hip! Hip!", "output_file": "tr/pos_en_068_0.8_0.wav"}
+{"speaker_id": 72, "text": "hip hip!", "output_file": "tr/pos_en_072_0.8_0.wav"}
+{"speaker_id": 73, "text": "pipe", "output_file": "tr/neg_en_073_0.8_2.wav"}
+{"speaker_id": 76, "text": "hip, hip!", "output_file": "tr/pos_en_076_0.8_0.wav"}
+{"speaker_id": 76, "text": "sit down", "output_file": "tr/neg_en_076_0.8_1.wav"}
+{"speaker_id": 77, "text": "bye bye", "output_file": "tr/neg_en_077_0.8_1.wav"}
+{"speaker_id": 78, "text": "tick tock", "output_file": "tr/neg_en_078_0.8_1.wav"}
+{"speaker_id": 79, "text": "we", "output_file": "tr/neg_en_079_0.8_1.wav"}
+{"speaker_id": 80, "text": "Hip! Hip!", "output_file": "tr/pos_en_080_0.8_0.wav"}
+{"speaker_id": 81, "text": "hip", "output_file": "tr/neg_en_081_0.8_2.wav"}
+{"speaker_id": 84, "text": "hip hip!", "output_file": "tr/pos_en_084_0.8_0.wav"}
+{"speaker_id": 88, "text": "hip, hip!", "output_file": "tr/pos_en_088_0.8_0.wav"}
+{"speaker_id": 89, "text": "kiki", "output_file": "tr/neg_en_089_0.8_2.wav"}
+{"speaker_id": 92, "text": "Hip! Hip!", "output_file": "tr/pos_en_092_0.8_0.wav"}
+{"speaker_id": 92, "text": "hi", "output_file": "tr/neg_en_092_0.8_1.wav"}
+{"speaker_id": 93, "text": "ship", "output_file": "tr/neg_en_093_0.8_1.wav"}
+{"speaker_id": 94, "text": "pipe", "output_file": "tr/neg_en_094_0.8_1.wav"}
+{"speaker_id": 95, "text": "people", "output_file": "tr/neg_en_095_0.8_1.wav"}
+{"speaker_id": 96, "text": "hip hip!", "output_file": "tr/pos_en_096_0.8_0.wav"}
+{"speaker_id": 97, "text": "see you", "output_file": "tr/neg_en_097_0.8_2.wav"}
+{"speaker_id": 100, "text": "hip, hip!", "output_file": "tr/pos_en_100_0.8_0.wav"}
+{"speaker_id": 104, "text": "Hip! Hip!", "output_file": "tr/pos_en_104_0.8_0.wav"}
+{"speaker_id": 105, "text": "tick tock", "output_file": "tr/neg_en_105_0.8_2.wav"}
+{"speaker_id": 108, "text": "hip hip!", "output_file": "tr/pos_en_108_0.8_0.wav"}
+{"speaker_id": 108, "text": "tick tock", "output_file": "tr/neg_en_108_0.8_1.wav"}
+{"speaker_id": 109, "text": "we", "output_file": "tr/neg_en_109_0.8_1.wav"}
+{"speaker_id": 110, "text": "deep sleep", "output_file": "tr/neg_en_110_0.8_1.wav"}
+{"speaker_id": 111, "text": "pick it", "output_file": "tr/neg_en_111_0.8_1.wav"}
+{"speaker_id": 112, "text": "hip, hip!", "output_file": "tr/pos_en_112_0.8_0.wav"}
+{"speaker_id": 113, "text": "if it is", "output_file": "tr/neg_en_113_0.8_2.wav"}
+{"speaker_id": 116, "text": "Hip! Hip!", "output_file": "tr/pos_en_116_0.8_0.wav"}
+{"speaker_id": 120, "text": "hip hip!", "output_file": "tr/pos_en_120_0.8_0.wav"}
+{"speaker_id": 121, "text": "up up", "output_file": "tr/neg_en_121_0.8_2.wav"}
+{"speaker_id": 124, "text": "hip, hip!", "output_file": "tr/pos_en_124_0.8_0.wav"}
+{"speaker_id": 124, "text": "pipe", "output_file": "tr/neg_en_124_0.8_1.wav"}
+{"speaker_id": 125, "text": "people", "output_file": "tr/neg_en_125_0.8_1.wav"}
+{"speaker_id": 126, "text": "tip top", "output_file": "tr/neg_en_126_0.8_1.wav"}
+{"speaker_id": 127, "text": "hey hey", "output_file": "tr/neg_en_127_0.8_1.wav"}
+{"speaker_id": 128, "text": "Hip! Hip!", "output_file": "tr/pos_en_128_0.8_0.wav"}
+{"speaker_id": 129, "text": "tip top", "output_file": "tr/neg_en_129_0.8_2.wav"}
+{"speaker_id": 132, "text": "hip hip!", "output_file": "tr/pos_en_132_0.8_0.wav"}
+{"speaker_id": 136, "text": "hip, hip!", "output_file": "tr/pos_en_136_0.8_0.wav"}
+{"speaker_id": 137, "text": "hi", "output_file": "tr/neg_en_137_0.8_2.wav"}
+{"speaker_id": 140, "text": "Hip! Hip!", "output_file": "tr/pos_en_140_0.8_0.wav"}
+{"speaker_id": 140, "text": "deep sleep", "output_file": "tr/neg_en_140_0.8_1.wav"}
+{"speaker_id": 141, "text": "pick it", "output_file": "tr/neg_en_141_0.8_1.wav"}
+{"speaker_id": 142, "text": "see you", "output_file": "tr/neg_en_142_0.8_1.wav"}
+{"speaker_id": 143, "text": "pizza please", "output_file": "tr/neg_en_143_0.8_1.wav"}
+{"speaker_id": 144, "text": "hip hip!", "output_file": "tr/pos_en_144_0.8_0.wav"}
+{"speaker_id": 145, "text": "oh no", "output_file": "tr/neg_en_145_0.8_2.wav"}
+{"speaker_id": 148, "text": "hip, hip!", "output_file": "tr/pos_en_148_0.8_0.wav"}
+{"speaker_id": 152, "text": "Hip! Hip!", "output_file": "tr/pos_en_152_0.8_0.wav"}
+{"speaker_id": 153, "text": "hippo", "output_file": "tr/neg_en_153_0.8_2.wav"}
+{"speaker_id": 156, "text": "hip hip!", "output_file": "tr/pos_en_156_0.8_0.wav"}
+{"speaker_id": 156, "text": "tip top", "output_file": "tr/neg_en_156_0.8_1.wav"}
+{"speaker_id": 157, "text": "hey hey", "output_file": "tr/neg_en_157_0.8_1.wav"}
+{"speaker_id": 158, "text": "ha ha", "output_file": "tr/neg_en_158_0.8_1.wav"}
+{"speaker_id": 159, "text": "papa", "output_file": "tr/neg_en_159_0.8_1.wav"}
+{"speaker_id": 160, "text": "hip, hip!", "output_file": "tr/pos_en_160_0.8_0.wav"}
+{"speaker_id": 161, "text": "deep sleep", "output_file": "tr/neg_en_161_0.8_2.wav"}
+{"speaker_id": 164, "text": "Hip! Hip!", "output_file": "tr/pos_en_164_0.8_0.wav"}
+{"speaker_id": 168, "text": "hip hip!", "output_file": "tr/pos_en_168_0.8_0.wav"}
+{"speaker_id": 169, "text": "sit down", "output_file": "tr/neg_en_169_0.8_2.wav"}
+{"speaker_id": 172, "text": "hip, hip!", "output_file": "tr/pos_en_172_0.8_0.wav"}
+{"speaker_id": 172, "text": "see you", "output_file": "tr/neg_en_172_0.8_1.wav"}
+{"speaker_id": 173, "text": "pizza please", "output_file": "tr/neg_en_173_0.8_1.wav"}
+{"speaker_id": 174, "text": "hippo", "output_file": "tr/neg_en_174_0.8_1.wav"}
+{"speaker_id": 175, "text": "happy", "output_file": "tr/neg_en_175_0.8_1.wav"}
+{"speaker_id": 176, "text": "Hip! Hip!", "output_file": "tr/pos_en_176_0.8_0.wav"}
+{"speaker_id": 177, "text": "keep", "output_file": "tr/neg_en_177_0.8_2.wav"}
+{"speaker_id": 180, "text": "hip hip!", "output_file": "tr/pos_en_180_0.8_0.wav"}
+{"speaker_id": 184, "text": "hip, hip!", "output_file": "tr/pos_en_184_0.8_0.wav"}
+{"speaker_id": 185, "text": "ha ha", "output_file": "tr/neg_en_185_0.8_2.wav"}
+{"speaker_id": 188, "text": "Hip! Hip!", "output_file": "tr/pos_en_188_0.8_0.wav"}
+{"speaker_id": 188, "text": "ha ha", "output_file": "tr/neg_en_188_0.8_1.wav"}
+{"speaker_id": 189, "text": "papa", "output_file": "tr/neg_en_189_0.8_1.wav"}
+{"speaker_id": 190, "text": "up up", "output_file": "tr/neg_en_190_0.8_1.wav"}
+{"speaker_id": 191, "text": "big deal", "output_file": "tr/neg_en_191_0.8_1.wav"}
+{"speaker_id": 192, "text": "hip hip!", "output_file": "tr/pos_en_192_0.8_0.wav"}
+{"speaker_id": 193, "text": "pipe", "output_file": "tr/neg_en_193_0.8_2.wav"}
+{"speaker_id": 196, "text": "hip, hip!", "output_file": "tr/pos_en_196_0.8_0.wav"}
+{"speaker_id": 200, "text": "Hip! Hip!", "output_file": "tr/pos_en_200_0.8_0.wav"}
+{"speaker_id": 201, "text": "hip", "output_file": "tr/neg_en_201_0.8_2.wav"}
+{"speaker_id": 204, "text": "hip hip!", "output_file": "tr/pos_en_204_0.8_0.wav"}
+{"speaker_id": 204, "text": "hippo", "output_file": "tr/neg_en_204_0.8_1.wav"}
+{"speaker_id": 205, "text": "happy", "output_file": "tr/neg_en_205_0.8_1.wav"}
+{"speaker_id": 206, "text": "kiki", "output_file": "tr/neg_en_206_0.8_1.wav"}
+{"speaker_id": 207, "text": "zip it", "output_file": "tr/neg_en_207_0.8_1.wav"}
+{"speaker_id": 208, "text": "hip, hip!", "output_file": "tr/pos_en_208_0.8_0.wav"}
+{"speaker_id": 209, "text": "kiki", "output_file": "tr/neg_en_209_0.8_2.wav"}
+{"speaker_id": 212, "text": "Hip! Hip!", "output_file": "tr/pos_en_212_0.8_0.wav"}
+{"speaker_id": 216, "text": "hip hip!", "output_file": "tr/pos_en_216_0.8_0.wav"}
+{"speaker_id": 217, "text": "see you", "output_file": "tr/neg_en_217_0.8_2.wav"}
+{"speaker_id": 220, "text": "hip, hip!", "output_file": "tr/pos_en_220_0.8_0.wav"}
+{"speaker_id": 220, "text": "up up", "output_file": "tr/neg_en_220_0.8_1.wav"}
+{"speaker_id": 221, "text": "big deal", "output_file": "tr/neg_en_221_0.8_1.wav"}
+{"speaker_id": 222, "text": "keep", "output_file": "tr/neg_en_222_0.8_1.wav"}
+{"speaker_id": 223, "text": "he did", "output_file": "tr/neg_en_223_0.8_1.wav"}
+{"speaker_id": 224, "text": "Hip! Hip!", "output_file": "tr/pos_en_224_0.8_0.wav"}
+{"speaker_id": 225, "text": "tick tock", "output_file": "tr/neg_en_225_0.8_2.wav"}
+{"speaker_id": 228, "text": "hip hip!", "output_file": "tr/pos_en_228_0.8_0.wav"}
+{"speaker_id": 232, "text": "hip, hip!", "output_file": "tr/pos_en_232_0.8_0.wav"}
+{"speaker_id": 233, "text": "if it is", "output_file": "tr/neg_en_233_0.8_2.wav"}
+{"speaker_id": 236, "text": "Hip! Hip!", "output_file": "tr/pos_en_236_0.8_0.wav"}
+{"speaker_id": 236, "text": "kiki", "output_file": "tr/neg_en_236_0.8_1.wav"}
+{"speaker_id": 237, "text": "zip it", "output_file": "tr/neg_en_237_0.8_1.wav"}
+{"speaker_id": 238, "text": "oh no", "output_file": "tr/neg_en_238_0.8_1.wav"}
+{"speaker_id": 239, "text": "cha cha", "output_file": "tr/neg_en_239_0.8_1.wav"}
+{"speaker_id": 240, "text": "hip hip!", "output_file": "tr/pos_en_240_0.8_0.wav"}
+{"speaker_id": 241, "text": "up up", "output_file": "tr/neg_en_241_0.8_2.wav"}
+{"speaker_id": 244, "text": "hip, hip!", "output_file": "tr/pos_en_244_0.8_0.wav"}
+{"speaker_id": 248, "text": "Hip! Hip!", "output_file": "tr/pos_en_248_0.8_0.wav"}
+{"speaker_id": 249, "text": "tip top", "output_file": "tr/neg_en_249_0.8_2.wav"}
+{"speaker_id": 252, "text": "hip hip!", "output_file": "tr/pos_en_252_0.8_0.wav"}
+{"speaker_id": 252, "text": "keep", "output_file": "tr/neg_en_252_0.8_1.wav"}
+{"speaker_id": 253, "text": "he did", "output_file": "tr/neg_en_253_0.8_1.wav"}
+{"speaker_id": 254, "text": "if it is", "output_file": "tr/neg_en_254_0.8_1.wav"}
+{"speaker_id": 255, "text": "cheap", "output_file": "tr/neg_en_255_0.8_1.wav"}
+{"speaker_id": 256, "text": "hip, hip!", "output_file": "tr/pos_en_256_0.8_0.wav"}
+{"speaker_id": 257, "text": "hi", "output_file": "tr/neg_en_257_0.8_2.wav"}
+{"speaker_id": 260, "text": "Hip! Hip!", "output_file": "tr/pos_en_260_0.8_0.wav"}
+{"speaker_id": 264, "text": "hip hip!", "output_file": "tr/pos_en_264_0.8_0.wav"}
+{"speaker_id": 265, "text": "oh no", "output_file": "tr/neg_en_265_0.8_2.wav"}
+{"speaker_id": 268, "text": "hip, hip!", "output_file": "tr/pos_en_268_0.8_0.wav"}
+{"speaker_id": 268, "text": "oh no", "output_file": "tr/neg_en_268_0.8_1.wav"}
+{"speaker_id": 269, "text": "cha cha", "output_file": "tr/neg_en_269_0.8_1.wav"}
+{"speaker_id": 270, "text": "hip", "output_file": "tr/neg_en_270_0.8_1.wav"}
+{"speaker_id": 271, "text": "hip hop", "output_file": "tr/neg_en_271_0.8_1.wav"}
+{"speaker_id": 272, "text": "Hip! Hip!", "output_file": "tr/pos_en_272_0.8_0.wav"}
+{"speaker_id": 273, "text": "hippo", "output_file": "tr/neg_en_273_0.8_2.wav"}
+{"speaker_id": 276, "text": "hip hip!", "output_file": "tr/pos_en_276_0.8_0.wav"}
+{"speaker_id": 280, "text": "hip, hip!", "output_file": "tr/pos_en_280_0.8_0.wav"}
+{"speaker_id": 281, "text": "deep sleep", "output_file": "tr/neg_en_281_0.8_2.wav"}
+{"speaker_id": 284, "text": "Hip! Hip!", "output_file": "tr/pos_en_284_0.8_0.wav"}
+{"speaker_id": 284, "text": "if it is", "output_file": "tr/neg_en_284_0.8_1.wav"}
+{"speaker_id": 285, "text": "cheap", "output_file": "tr/neg_en_285_0.8_1.wav"}
+{"speaker_id": 286, "text": "sit down", "output_file": "tr/neg_en_286_0.8_1.wav"}
+{"speaker_id": 287, "text": "bye bye", "output_file": "tr/neg_en_287_0.8_1.wav"}
+{"speaker_id": 288, "text": "hip hip!", "output_file": "tr/pos_en_288_0.8_0.wav"}
+{"speaker_id": 289, "text": "sit down", "output_file": "tr/neg_en_289_0.8_2.wav"}
+{"speaker_id": 292, "text": "hip, hip!", "output_file": "tr/pos_en_292_0.8_0.wav"}
+{"speaker_id": 296, "text": "Hip! Hip!", "output_file": "tr/pos_en_296_0.8_0.wav"}
+{"speaker_id": 297, "text": "keep", "output_file": "tr/neg_en_297_0.8_2.wav"}
+{"speaker_id": 300, "text": "hip hip!", "output_file": "tr/pos_en_300_0.8_0.wav"}
+{"speaker_id": 300, "text": "hip", "output_file": "tr/neg_en_300_0.8_1.wav"}
+{"speaker_id": 301, "text": "hip hop", "output_file": "tr/neg_en_301_0.8_1.wav"}
+{"speaker_id": 302, "text": "hi", "output_file": "tr/neg_en_302_0.8_1.wav"}
+{"speaker_id": 303, "text": "ship", "output_file": "tr/neg_en_303_0.8_1.wav"}
+{"speaker_id": 304, "text": "hip, hip!", "output_file": "tr/pos_en_304_0.8_0.wav"}
+{"speaker_id": 305, "text": "ha ha", "output_file": "tr/neg_en_305_0.8_2.wav"}
+{"speaker_id": 308, "text": "Hip! Hip!", "output_file": "tr/pos_en_308_0.8_0.wav"}
+{"speaker_id": 312, "text": "hip hip!", "output_file": "tr/pos_en_312_0.8_0.wav"}
+{"speaker_id": 313, "text": "pipe", "output_file": "tr/neg_en_313_0.8_2.wav"}
+{"speaker_id": 316, "text": "hip, hip!", "output_file": "tr/pos_en_316_0.8_0.wav"}
+{"speaker_id": 316, "text": "sit down", "output_file": "tr/neg_en_316_0.8_1.wav"}
+{"speaker_id": 317, "text": "bye bye", "output_file": "tr/neg_en_317_0.8_1.wav"}
+{"speaker_id": 318, "text": "tick tock", "output_file": "tr/neg_en_318_0.8_1.wav"}
+{"speaker_id": 319, "text": "we", "output_file": "tr/neg_en_319_0.8_1.wav"}
+{"speaker_id": 320, "text": "Hip! Hip!", "output_file": "tr/pos_en_320_0.8_0.wav"}
+{"speaker_id": 321, "text": "hip", "output_file": "tr/neg_en_321_0.8_2.wav"}
+{"speaker_id": 324, "text": "hip hip!", "output_file": "tr/pos_en_324_0.8_0.wav"}
+{"speaker_id": 328, "text": "hip, hip!", "output_file": "tr/pos_en_328_0.8_0.wav"}
+{"speaker_id": 329, "text": "kiki", "output_file": "tr/neg_en_329_0.8_2.wav"}
+{"speaker_id": 332, "text": "Hip! Hip!", "output_file": "tr/pos_en_332_0.8_0.wav"}
+{"speaker_id": 332, "text": "hi", "output_file": "tr/neg_en_332_0.8_1.wav"}
+{"speaker_id": 333, "text": "ship", "output_file": "tr/neg_en_333_0.8_1.wav"}
+{"speaker_id": 334, "text": "pipe", "output_file": "tr/neg_en_334_0.8_1.wav"}
+{"speaker_id": 335, "text": "people", "output_file": "tr/neg_en_335_0.8_1.wav"}
+{"speaker_id": 336, "text": "hip hip!", "output_file": "tr/pos_en_336_0.8_0.wav"}
+{"speaker_id": 337, "text": "see you", "output_file": "tr/neg_en_337_0.8_2.wav"}
+{"speaker_id": 340, "text": "hip, hip!", "output_file": "tr/pos_en_340_0.8_0.wav"}
+{"speaker_id": 344, "text": "Hip! Hip!", "output_file": "tr/pos_en_344_0.8_0.wav"}
+{"speaker_id": 345, "text": "tick tock", "output_file": "tr/neg_en_345_0.8_2.wav"}
+{"speaker_id": 348, "text": "hip hip!", "output_file": "tr/pos_en_348_0.8_0.wav"}
+{"speaker_id": 348, "text": "tick tock", "output_file": "tr/neg_en_348_0.8_1.wav"}
+{"speaker_id": 349, "text": "we", "output_file": "tr/neg_en_349_0.8_1.wav"}
+{"speaker_id": 350, "text": "deep sleep", "output_file": "tr/neg_en_350_0.8_1.wav"}
+{"speaker_id": 351, "text": "pick it", "output_file": "tr/neg_en_351_0.8_1.wav"}
+{"speaker_id": 352, "text": "hip, hip!", "output_file": "tr/pos_en_352_0.8_0.wav"}
+{"speaker_id": 353, "text": "if it is", "output_file": "tr/neg_en_353_0.8_2.wav"}
+{"speaker_id": 356, "text": "Hip! Hip!", "output_file": "tr/pos_en_356_0.8_0.wav"}
+{"speaker_id": 360, "text": "hip hip!", "output_file": "tr/pos_en_360_0.8_0.wav"}
+{"speaker_id": 361, "text": "up up", "output_file": "tr/neg_en_361_0.8_2.wav"}
+{"speaker_id": 364, "text": "hip, hip!", "output_file": "tr/pos_en_364_0.8_0.wav"}
+{"speaker_id": 364, "text": "pipe", "output_file": "tr/neg_en_364_0.8_1.wav"}
+{"speaker_id": 365, "text": "people", "output_file": "tr/neg_en_365_0.8_1.wav"}
+{"speaker_id": 366, "text": "tip top", "output_file": "tr/neg_en_366_0.8_1.wav"}
+{"speaker_id": 367, "text": "hey hey", "output_file": "tr/neg_en_367_0.8_1.wav"}
+{"speaker_id": 368, "text": "Hip! Hip!", "output_file": "tr/pos_en_368_0.8_0.wav"}
+{"speaker_id": 369, "text": "tip top", "output_file": "tr/neg_en_369_0.8_2.wav"}
+{"speaker_id": 372, "text": "hip hip!", "output_file": "tr/pos_en_372_0.8_0.wav"}
+{"speaker_id": 376, "text": "hip, hip!", "output_file": "tr/pos_en_376_0.8_0.wav"}
+{"speaker_id": 377, "text": "hi", "output_file": "tr/neg_en_377_0.8_2.wav"}
+{"speaker_id": 380, "text": "Hip! Hip!", "output_file": "tr/pos_en_380_0.8_0.wav"}
+{"speaker_id": 380, "text": "deep sleep", "output_file": "tr/neg_en_380_0.8_1.wav"}
+{"speaker_id": 381, "text": "pick it", "output_file": "tr/neg_en_381_0.8_1.wav"}
+{"speaker_id": 382, "text": "see you", "output_file": "tr/neg_en_382_0.8_1.wav"}
+{"speaker_id": 383, "text": "pizza please", "output_file": "tr/neg_en_383_0.8_1.wav"}
+{"speaker_id": 384, "text": "hip hip!", "output_file": "tr/pos_en_384_0.8_0.wav"}
+{"speaker_id": 385, "text": "oh no", "output_file": "tr/neg_en_385_0.8_2.wav"}
+{"speaker_id": 388, "text": "hip, hip!", "output_file": "tr/pos_en_388_0.8_0.wav"}
+{"speaker_id": 392, "text": "Hip! Hip!", "output_file": "tr/pos_en_392_0.8_0.wav"}
+{"speaker_id": 393, "text": "hippo", "output_file": "tr/neg_en_393_0.8_2.wav"}
+{"speaker_id": 396, "text": "hip hip!", "output_file": "tr/pos_en_396_0.8_0.wav"}
+{"speaker_id": 396, "text": "tip top", "output_file": "tr/neg_en_396_0.8_1.wav"}
+{"speaker_id": 397, "text": "hey hey", "output_file": "tr/neg_en_397_0.8_1.wav"}
+{"speaker_id": 398, "text": "ha ha", "output_file": "tr/neg_en_398_0.8_1.wav"}
+{"speaker_id": 399, "text": "papa", "output_file": "tr/neg_en_399_0.8_1.wav"}
+{"speaker_id": 400, "text": "hip, hip!", "output_file": "tr/pos_en_400_0.8_0.wav"}
+{"speaker_id": 401, "text": "deep sleep", "output_file": "tr/neg_en_401_0.8_2.wav"}
+{"speaker_id": 404, "text": "Hip! Hip!", "output_file": "tr/pos_en_404_0.8_0.wav"}
+{"speaker_id": 408, "text": "hip hip!", "output_file": "tr/pos_en_408_0.8_0.wav"}
+{"speaker_id": 409, "text": "sit down", "output_file": "tr/neg_en_409_0.8_2.wav"}
+{"speaker_id": 412, "text": "hip, hip!", "output_file": "tr/pos_en_412_0.8_0.wav"}
+{"speaker_id": 412, "text": "see you", "output_file": "tr/neg_en_412_0.8_1.wav"}
+{"speaker_id": 413, "text": "pizza please", "output_file": "tr/neg_en_413_0.8_1.wav"}
+{"speaker_id": 414, "text": "hippo", "output_file": "tr/neg_en_414_0.8_1.wav"}
+{"speaker_id": 415, "text": "happy", "output_file": "tr/neg_en_415_0.8_1.wav"}
+{"speaker_id": 416, "text": "Hip! Hip!", "output_file": "tr/pos_en_416_0.8_0.wav"}
+{"speaker_id": 417, "text": "keep", "output_file": "tr/neg_en_417_0.8_2.wav"}
+{"speaker_id": 420, "text": "hip hip!", "output_file": "tr/pos_en_420_0.8_0.wav"}
+{"speaker_id": 424, "text": "hip, hip!", "output_file": "tr/pos_en_424_0.8_0.wav"}
+{"speaker_id": 425, "text": "ha ha", "output_file": "tr/neg_en_425_0.8_2.wav"}
+{"speaker_id": 428, "text": "Hip! Hip!", "output_file": "tr/pos_en_428_0.8_0.wav"}
+{"speaker_id": 428, "text": "ha ha", "output_file": "tr/neg_en_428_0.8_1.wav"}
+{"speaker_id": 429, "text": "papa", "output_file": "tr/neg_en_429_0.8_1.wav"}
+{"speaker_id": 430, "text": "up up", "output_file": "tr/neg_en_430_0.8_1.wav"}
+{"speaker_id": 431, "text": "big deal", "output_file": "tr/neg_en_431_0.8_1.wav"}
+{"speaker_id": 432, "text": "hip hip!", "output_file": "tr/pos_en_432_0.8_0.wav"}
+{"speaker_id": 433, "text": "pipe", "output_file": "tr/neg_en_433_0.8_2.wav"}
+{"speaker_id": 436, "text": "hip, hip!", "output_file": "tr/pos_en_436_0.8_0.wav"}
+{"speaker_id": 440, "text": "Hip! Hip!", "output_file": "tr/pos_en_440_0.8_0.wav"}
+{"speaker_id": 441, "text": "hip", "output_file": "tr/neg_en_441_0.8_2.wav"}
+{"speaker_id": 444, "text": "hip hip!", "output_file": "tr/pos_en_444_0.8_0.wav"}
+{"speaker_id": 444, "text": "hippo", "output_file": "tr/neg_en_444_0.8_1.wav"}
+{"speaker_id": 445, "text": "happy", "output_file": "tr/neg_en_445_0.8_1.wav"}
+{"speaker_id": 446, "text": "kiki", "output_file": "tr/neg_en_446_0.8_1.wav"}
+{"speaker_id": 447, "text": "zip it", "output_file": "tr/neg_en_447_0.8_1.wav"}
+{"speaker_id": 448, "text": "hip, hip!", "output_file": "tr/pos_en_448_0.8_0.wav"}
+{"speaker_id": 449, "text": "kiki", "output_file": "tr/neg_en_449_0.8_2.wav"}
+{"speaker_id": 452, "text": "Hip! Hip!", "output_file": "tr/pos_en_452_0.8_0.wav"}
+{"speaker_id": 456, "text": "hip hip!", "output_file": "tr/pos_en_456_0.8_0.wav"}
+{"speaker_id": 457, "text": "see you", "output_file": "tr/neg_en_457_0.8_2.wav"}
+{"speaker_id": 460, "text": "hip, hip!", "output_file": "tr/pos_en_460_0.8_0.wav"}
+{"speaker_id": 460, "text": "up up", "output_file": "tr/neg_en_460_0.8_1.wav"}
+{"speaker_id": 461, "text": "big deal", "output_file": "tr/neg_en_461_0.8_1.wav"}
+{"speaker_id": 462, "text": "keep", "output_file": "tr/neg_en_462_0.8_1.wav"}
+{"speaker_id": 463, "text": "he did", "output_file": "tr/neg_en_463_0.8_1.wav"}
+{"speaker_id": 464, "text": "Hip! Hip!", "output_file": "tr/pos_en_464_0.8_0.wav"}
+{"speaker_id": 465, "text": "tick tock", "output_file": "tr/neg_en_465_0.8_2.wav"}
+{"speaker_id": 468, "text": "hip hip!", "output_file": "tr/pos_en_468_0.8_0.wav"}
+{"speaker_id": 472, "text": "hip, hip!", "output_file": "tr/pos_en_472_0.8_0.wav"}
+{"speaker_id": 473, "text": "if it is", "output_file": "tr/neg_en_473_0.8_2.wav"}
+{"speaker_id": 476, "text": "Hip! Hip!", "output_file": "tr/pos_en_476_0.8_0.wav"}
+{"speaker_id": 476, "text": "kiki", "output_file": "tr/neg_en_476_0.8_1.wav"}
+{"speaker_id": 477, "text": "zip it", "output_file": "tr/neg_en_477_0.8_1.wav"}
+{"speaker_id": 478, "text": "oh no", "output_file": "tr/neg_en_478_0.8_1.wav"}
+{"speaker_id": 479, "text": "cha cha", "output_file": "tr/neg_en_479_0.8_1.wav"}
+{"speaker_id": 480, "text": "hip hip!", "output_file": "tr/pos_en_480_0.8_0.wav"}
+{"speaker_id": 481, "text": "up up", "output_file": "tr/neg_en_481_0.8_2.wav"}
+{"speaker_id": 484, "text": "hip, hip!", "output_file": "tr/pos_en_484_0.8_0.wav"}
+{"speaker_id": 488, "text": "Hip! Hip!", "output_file": "tr/pos_en_488_0.8_0.wav"}
+{"speaker_id": 489, "text": "tip top", "output_file": "tr/neg_en_489_0.8_2.wav"}
+{"speaker_id": 492, "text": "hip hip!", "output_file": "tr/pos_en_492_0.8_0.wav"}
+{"speaker_id": 492, "text": "keep", "output_file": "tr/neg_en_492_0.8_1.wav"}
+{"speaker_id": 493, "text": "he did", "output_file": "tr/neg_en_493_0.8_1.wav"}
+{"speaker_id": 494, "text": "if it is", "output_file": "tr/neg_en_494_0.8_1.wav"}
+{"speaker_id": 495, "text": "cheap", "output_file": "tr/neg_en_495_0.8_1.wav"}
+{"speaker_id": 496, "text": "hip, hip!", "output_file": "tr/pos_en_496_0.8_0.wav"}
+{"speaker_id": 497, "text": "hi", "output_file": "tr/neg_en_497_0.8_2.wav"}
+{"speaker_id": 500, "text": "Hip! Hip!", "output_file": "tr/pos_en_500_0.8_0.wav"}
+{"speaker_id": 504, "text": "hip hip!", "output_file": "tr/pos_en_504_0.8_0.wav"}
+{"speaker_id": 505, "text": "oh no", "output_file": "tr/neg_en_505_0.8_2.wav"}
+{"speaker_id": 508, "text": "hip, hip!", "output_file": "tr/pos_en_508_0.8_0.wav"}
+{"speaker_id": 508, "text": "oh no", "output_file": "tr/neg_en_508_0.8_1.wav"}
+{"speaker_id": 509, "text": "cha cha", "output_file": "tr/neg_en_509_0.8_1.wav"}
+{"speaker_id": 510, "text": "hip", "output_file": "tr/neg_en_510_0.8_1.wav"}
+{"speaker_id": 511, "text": "hip hop", "output_file": "tr/neg_en_511_0.8_1.wav"}
+{"speaker_id": 512, "text": "Hip! Hip!", "output_file": "tr/pos_en_512_0.8_0.wav"}
+{"speaker_id": 513, "text": "hippo", "output_file": "tr/neg_en_513_0.8_2.wav"}
+{"speaker_id": 516, "text": "hip hip!", "output_file": "tr/pos_en_516_0.8_0.wav"}
+{"speaker_id": 520, "text": "hip, hip!", "output_file": "tr/pos_en_520_0.8_0.wav"}
+{"speaker_id": 521, "text": "deep sleep", "output_file": "tr/neg_en_521_0.8_2.wav"}
+{"speaker_id": 524, "text": "Hip! Hip!", "output_file": "tr/pos_en_524_0.8_0.wav"}
+{"speaker_id": 524, "text": "if it is", "output_file": "tr/neg_en_524_0.8_1.wav"}
+{"speaker_id": 525, "text": "cheap", "output_file": "tr/neg_en_525_0.8_1.wav"}
+{"speaker_id": 526, "text": "sit down", "output_file": "tr/neg_en_526_0.8_1.wav"}
+{"speaker_id": 527, "text": "bye bye", "output_file": "tr/neg_en_527_0.8_1.wav"}
+{"speaker_id": 528, "text": "hip hip!", "output_file": "tr/pos_en_528_0.8_0.wav"}
+{"speaker_id": 529, "text": "sit down", "output_file": "tr/neg_en_529_0.8_2.wav"}
+{"speaker_id": 532, "text": "hip, hip!", "output_file": "tr/pos_en_532_0.8_0.wav"}
+{"speaker_id": 536, "text": "Hip! Hip!", "output_file": "tr/pos_en_536_0.8_0.wav"}
+{"speaker_id": 537, "text": "keep", "output_file": "tr/neg_en_537_0.8_2.wav"}
+{"speaker_id": 540, "text": "hip hip!", "output_file": "tr/pos_en_540_0.8_0.wav"}
+{"speaker_id": 540, "text": "hip", "output_file": "tr/neg_en_540_0.8_1.wav"}
+{"speaker_id": 541, "text": "hip hop", "output_file": "tr/neg_en_541_0.8_1.wav"}
+{"speaker_id": 542, "text": "hi", "output_file": "tr/neg_en_542_0.8_1.wav"}
+{"speaker_id": 543, "text": "ship", "output_file": "tr/neg_en_543_0.8_1.wav"}
+{"speaker_id": 544, "text": "hip, hip!", "output_file": "tr/pos_en_544_0.8_0.wav"}
+{"speaker_id": 545, "text": "ha ha", "output_file": "tr/neg_en_545_0.8_2.wav"}
+{"speaker_id": 548, "text": "Hip! Hip!", "output_file": "tr/pos_en_548_0.8_0.wav"}
+{"speaker_id": 552, "text": "hip hip!", "output_file": "tr/pos_en_552_0.8_0.wav"}
+{"speaker_id": 553, "text": "pipe", "output_file": "tr/neg_en_553_0.8_2.wav"}
+{"speaker_id": 556, "text": "hip, hip!", "output_file": "tr/pos_en_556_0.8_0.wav"}
+{"speaker_id": 556, "text": "sit down", "output_file": "tr/neg_en_556_0.8_1.wav"}
+{"speaker_id": 557, "text": "bye bye", "output_file": "tr/neg_en_557_0.8_1.wav"}
+{"speaker_id": 558, "text": "tick tock", "output_file": "tr/neg_en_558_0.8_1.wav"}
+{"speaker_id": 559, "text": "we", "output_file": "tr/neg_en_559_0.8_1.wav"}
+{"speaker_id": 560, "text": "Hip! Hip!", "output_file": "tr/pos_en_560_0.8_0.wav"}
+{"speaker_id": 561, "text": "hip", "output_file": "tr/neg_en_561_0.8_2.wav"}
+{"speaker_id": 564, "text": "hip hip!", "output_file": "tr/pos_en_564_0.8_0.wav"}
+{"speaker_id": 568, "text": "hip, hip!", "output_file": "tr/pos_en_568_0.8_0.wav"}
+{"speaker_id": 569, "text": "kiki", "output_file": "tr/neg_en_569_0.8_2.wav"}
+{"speaker_id": 572, "text": "Hip! Hip!", "output_file": "tr/pos_en_572_0.8_0.wav"}
+{"speaker_id": 572, "text": "hi", "output_file": "tr/neg_en_572_0.8_1.wav"}
+{"speaker_id": 573, "text": "ship", "output_file": "tr/neg_en_573_0.8_1.wav"}
+{"speaker_id": 574, "text": "pipe", "output_file": "tr/neg_en_574_0.8_1.wav"}
+{"speaker_id": 575, "text": "people", "output_file": "tr/neg_en_575_0.8_1.wav"}
+{"speaker_id": 576, "text": "hip hip!", "output_file": "tr/pos_en_576_0.8_0.wav"}
+{"speaker_id": 577, "text": "see you", "output_file": "tr/neg_en_577_0.8_2.wav"}
+{"speaker_id": 580, "text": "hip, hip!", "output_file": "tr/pos_en_580_0.8_0.wav"}
+{"speaker_id": 584, "text": "Hip! Hip!", "output_file": "tr/pos_en_584_0.8_0.wav"}
+{"speaker_id": 585, "text": "tick tock", "output_file": "tr/neg_en_585_0.8_2.wav"}
+{"speaker_id": 588, "text": "hip hip!", "output_file": "tr/pos_en_588_0.8_0.wav"}
+{"speaker_id": 588, "text": "tick tock", "output_file": "tr/neg_en_588_0.8_1.wav"}
+{"speaker_id": 589, "text": "we", "output_file": "tr/neg_en_589_0.8_1.wav"}
+{"speaker_id": 590, "text": "deep sleep", "output_file": "tr/neg_en_590_0.8_1.wav"}
+{"speaker_id": 591, "text": "pick it", "output_file": "tr/neg_en_591_0.8_1.wav"}
+{"speaker_id": 592, "text": "hip, hip!", "output_file": "tr/pos_en_592_0.8_0.wav"}
+{"speaker_id": 593, "text": "if it is", "output_file": "tr/neg_en_593_0.8_2.wav"}
+{"speaker_id": 596, "text": "Hip! Hip!", "output_file": "tr/pos_en_596_0.8_0.wav"}
+{"speaker_id": 600, "text": "hip hip!", "output_file": "tr/pos_en_600_0.8_0.wav"}
+{"speaker_id": 601, "text": "up up", "output_file": "tr/neg_en_601_0.8_2.wav"}
+{"speaker_id": 604, "text": "hip, hip!", "output_file": "tr/pos_en_604_0.8_0.wav"}
+{"speaker_id": 604, "text": "pipe", "output_file": "tr/neg_en_604_0.8_1.wav"}
+{"speaker_id": 605, "text": "people", "output_file": "tr/neg_en_605_0.8_1.wav"}
+{"speaker_id": 606, "text": "tip top", "output_file": "tr/neg_en_606_0.8_1.wav"}
+{"speaker_id": 607, "text": "hey hey", "output_file": "tr/neg_en_607_0.8_1.wav"}
+{"speaker_id": 608, "text": "Hip! Hip!", "output_file": "tr/pos_en_608_0.8_0.wav"}
+{"speaker_id": 609, "text": "tip top", "output_file": "tr/neg_en_609_0.8_2.wav"}
+{"speaker_id": 612, "text": "hip hip!", "output_file": "tr/pos_en_612_0.8_0.wav"}
+{"speaker_id": 616, "text": "hip, hip!", "output_file": "tr/pos_en_616_0.8_0.wav"}
+{"speaker_id": 617, "text": "hi", "output_file": "tr/neg_en_617_0.8_2.wav"}
+{"speaker_id": 620, "text": "Hip! Hip!", "output_file": "tr/pos_en_620_0.8_0.wav"}
+{"speaker_id": 620, "text": "deep sleep", "output_file": "tr/neg_en_620_0.8_1.wav"}
+{"speaker_id": 621, "text": "pick it", "output_file": "tr/neg_en_621_0.8_1.wav"}
+{"speaker_id": 622, "text": "see you", "output_file": "tr/neg_en_622_0.8_1.wav"}
+{"speaker_id": 623, "text": "pizza please", "output_file": "tr/neg_en_623_0.8_1.wav"}
+{"speaker_id": 624, "text": "hip hip!", "output_file": "tr/pos_en_624_0.8_0.wav"}
+{"speaker_id": 625, "text": "oh no", "output_file": "tr/neg_en_625_0.8_2.wav"}
+{"speaker_id": 628, "text": "hip, hip!", "output_file": "tr/pos_en_628_0.8_0.wav"}
+{"speaker_id": 632, "text": "Hip! Hip!", "output_file": "tr/pos_en_632_0.8_0.wav"}
+{"speaker_id": 633, "text": "hippo", "output_file": "tr/neg_en_633_0.8_2.wav"}
+{"speaker_id": 636, "text": "hip hip!", "output_file": "tr/pos_en_636_0.8_0.wav"}
+{"speaker_id": 636, "text": "tip top", "output_file": "tr/neg_en_636_0.8_1.wav"}
+{"speaker_id": 637, "text": "hey hey", "output_file": "tr/neg_en_637_0.8_1.wav"}
+{"speaker_id": 638, "text": "ha ha", "output_file": "tr/neg_en_638_0.8_1.wav"}
+{"speaker_id": 639, "text": "papa", "output_file": "tr/neg_en_639_0.8_1.wav"}
+{"speaker_id": 640, "text": "hip, hip!", "output_file": "tr/pos_en_640_0.8_0.wav"}
+{"speaker_id": 641, "text": "deep sleep", "output_file": "tr/neg_en_641_0.8_2.wav"}
+{"speaker_id": 644, "text": "Hip! Hip!", "output_file": "tr/pos_en_644_0.8_0.wav"}
+{"speaker_id": 648, "text": "hip hip!", "output_file": "tr/pos_en_648_0.8_0.wav"}
+{"speaker_id": 649, "text": "sit down", "output_file": "tr/neg_en_649_0.8_2.wav"}
+{"speaker_id": 652, "text": "hip, hip!", "output_file": "tr/pos_en_652_0.8_0.wav"}
+{"speaker_id": 652, "text": "see you", "output_file": "tr/neg_en_652_0.8_1.wav"}
+{"speaker_id": 653, "text": "pizza please", "output_file": "tr/neg_en_653_0.8_1.wav"}
+{"speaker_id": 654, "text": "hippo", "output_file": "tr/neg_en_654_0.8_1.wav"}
+{"speaker_id": 655, "text": "happy", "output_file": "tr/neg_en_655_0.8_1.wav"}
+{"speaker_id": 656, "text": "Hip! Hip!", "output_file": "tr/pos_en_656_0.8_0.wav"}
+{"speaker_id": 657, "text": "keep", "output_file": "tr/neg_en_657_0.8_2.wav"}
+{"speaker_id": 660, "text": "hip hip!", "output_file": "tr/pos_en_660_0.8_0.wav"}
+{"speaker_id": 664, "text": "hip, hip!", "output_file": "tr/pos_en_664_0.8_0.wav"}
+{"speaker_id": 665, "text": "ha ha", "output_file": "tr/neg_en_665_0.8_2.wav"}
+{"speaker_id": 668, "text": "Hip! Hip!", "output_file": "tr/pos_en_668_0.8_0.wav"}
+{"speaker_id": 668, "text": "ha ha", "output_file": "tr/neg_en_668_0.8_1.wav"}
+{"speaker_id": 669, "text": "papa", "output_file": "tr/neg_en_669_0.8_1.wav"}
+{"speaker_id": 670, "text": "up up", "output_file": "tr/neg_en_670_0.8_1.wav"}
+{"speaker_id": 671, "text": "big deal", "output_file": "tr/neg_en_671_0.8_1.wav"}
+{"speaker_id": 672, "text": "hip hip!", "output_file": "tr/pos_en_672_0.8_0.wav"}
+{"speaker_id": 673, "text": "pipe", "output_file": "tr/neg_en_673_0.8_2.wav"}
+{"speaker_id": 676, "text": "hip, hip!", "output_file": "tr/pos_en_676_0.8_0.wav"}
+{"speaker_id": 680, "text": "Hip! Hip!", "output_file": "tr/pos_en_680_0.8_0.wav"}
+{"speaker_id": 681, "text": "hip", "output_file": "tr/neg_en_681_0.8_2.wav"}
+{"speaker_id": 684, "text": "hip hip!", "output_file": "tr/pos_en_684_0.8_0.wav"}
+{"speaker_id": 684, "text": "hippo", "output_file": "tr/neg_en_684_0.8_1.wav"}
+{"speaker_id": 685, "text": "happy", "output_file": "tr/neg_en_685_0.8_1.wav"}
+{"speaker_id": 686, "text": "kiki", "output_file": "tr/neg_en_686_0.8_1.wav"}
+{"speaker_id": 687, "text": "zip it", "output_file": "tr/neg_en_687_0.8_1.wav"}
+{"speaker_id": 688, "text": "hip, hip!", "output_file": "tr/pos_en_688_0.8_0.wav"}
+{"speaker_id": 689, "text": "kiki", "output_file": "tr/neg_en_689_0.8_2.wav"}
+{"speaker_id": 692, "text": "Hip! Hip!", "output_file": "tr/pos_en_692_0.8_0.wav"}
+{"speaker_id": 696, "text": "hip hip!", "output_file": "tr/pos_en_696_0.8_0.wav"}
+{"speaker_id": 697, "text": "see you", "output_file": "tr/neg_en_697_0.8_2.wav"}
+{"speaker_id": 700, "text": "hip, hip!", "output_file": "tr/pos_en_700_0.8_0.wav"}
+{"speaker_id": 700, "text": "up up", "output_file": "tr/neg_en_700_0.8_1.wav"}
+{"speaker_id": 701, "text": "big deal", "output_file": "tr/neg_en_701_0.8_1.wav"}
+{"speaker_id": 702, "text": "keep", "output_file": "tr/neg_en_702_0.8_1.wav"}
+{"speaker_id": 703, "text": "he did", "output_file": "tr/neg_en_703_0.8_1.wav"}
+{"speaker_id": 704, "text": "Hip! Hip!", "output_file": "tr/pos_en_704_0.8_0.wav"}
+{"speaker_id": 705, "text": "tick tock", "output_file": "tr/neg_en_705_0.8_2.wav"}
+{"speaker_id": 708, "text": "hip hip!", "output_file": "tr/pos_en_708_0.8_0.wav"}
+{"speaker_id": 712, "text": "hip, hip!", "output_file": "tr/pos_en_712_0.8_0.wav"}
+{"speaker_id": 713, "text": "if it is", "output_file": "tr/neg_en_713_0.8_2.wav"}
+{"speaker_id": 716, "text": "Hip! Hip!", "output_file": "tr/pos_en_716_0.8_0.wav"}
+{"speaker_id": 716, "text": "kiki", "output_file": "tr/neg_en_716_0.8_1.wav"}
+{"speaker_id": 717, "text": "zip it", "output_file": "tr/neg_en_717_0.8_1.wav"}
+{"speaker_id": 718, "text": "oh no", "output_file": "tr/neg_en_718_0.8_1.wav"}
+{"speaker_id": 719, "text": "cha cha", "output_file": "tr/neg_en_719_0.8_1.wav"}
+{"speaker_id": 720, "text": "hip hip!", "output_file": "tr/pos_en_720_0.8_0.wav"}
+{"speaker_id": 721, "text": "up up", "output_file": "tr/neg_en_721_0.8_2.wav"}
+{"speaker_id": 724, "text": "hip, hip!", "output_file": "tr/pos_en_724_0.8_0.wav"}
+{"speaker_id": 728, "text": "Hip! Hip!", "output_file": "tr/pos_en_728_0.8_0.wav"}
+{"speaker_id": 729, "text": "tip top", "output_file": "tr/neg_en_729_0.8_2.wav"}
+{"speaker_id": 732, "text": "hip hip!", "output_file": "tr/pos_en_732_0.8_0.wav"}
+{"speaker_id": 732, "text": "keep", "output_file": "tr/neg_en_732_0.8_1.wav"}
+{"speaker_id": 733, "text": "he did", "output_file": "tr/neg_en_733_0.8_1.wav"}
+{"speaker_id": 734, "text": "if it is", "output_file": "tr/neg_en_734_0.8_1.wav"}
+{"speaker_id": 735, "text": "cheap", "output_file": "tr/neg_en_735_0.8_1.wav"}
+{"speaker_id": 736, "text": "hip, hip!", "output_file": "tr/pos_en_736_0.8_0.wav"}
+{"speaker_id": 737, "text": "hi", "output_file": "tr/neg_en_737_0.8_2.wav"}
+{"speaker_id": 740, "text": "Hip! Hip!", "output_file": "tr/pos_en_740_0.8_0.wav"}
+{"speaker_id": 744, "text": "hip hip!", "output_file": "tr/pos_en_744_0.8_0.wav"}
+{"speaker_id": 745, "text": "oh no", "output_file": "tr/neg_en_745_0.8_2.wav"}
+{"speaker_id": 748, "text": "hip, hip!", "output_file": "tr/pos_en_748_0.8_0.wav"}
+{"speaker_id": 748, "text": "oh no", "output_file": "tr/neg_en_748_0.8_1.wav"}
+{"speaker_id": 749, "text": "cha cha", "output_file": "tr/neg_en_749_0.8_1.wav"}
+{"speaker_id": 750, "text": "hip", "output_file": "tr/neg_en_750_0.8_1.wav"}
+{"speaker_id": 751, "text": "hip hop", "output_file": "tr/neg_en_751_0.8_1.wav"}
+{"speaker_id": 752, "text": "Hip! Hip!", "output_file": "tr/pos_en_752_0.8_0.wav"}
+{"speaker_id": 753, "text": "hippo", "output_file": "tr/neg_en_753_0.8_2.wav"}
+{"speaker_id": 756, "text": "hip hip!", "output_file": "tr/pos_en_756_0.8_0.wav"}
+{"speaker_id": 760, "text": "hip, hip!", "output_file": "tr/pos_en_760_0.8_0.wav"}
+{"speaker_id": 761, "text": "deep sleep", "output_file": "tr/neg_en_761_0.8_2.wav"}
+{"speaker_id": 764, "text": "Hip! Hip!", "output_file": "tr/pos_en_764_0.8_0.wav"}
+{"speaker_id": 764, "text": "if it is", "output_file": "tr/neg_en_764_0.8_1.wav"}
+{"speaker_id": 765, "text": "cheap", "output_file": "tr/neg_en_765_0.8_1.wav"}
+{"speaker_id": 766, "text": "sit down", "output_file": "tr/neg_en_766_0.8_1.wav"}
+{"speaker_id": 767, "text": "bye bye", "output_file": "tr/neg_en_767_0.8_1.wav"}
+{"speaker_id": 768, "text": "hip hip!", "output_file": "tr/pos_en_768_0.8_0.wav"}
+{"speaker_id": 769, "text": "sit down", "output_file": "tr/neg_en_769_0.8_2.wav"}
+{"speaker_id": 772, "text": "hip, hip!", "output_file": "tr/pos_en_772_0.8_0.wav"}
+{"speaker_id": 776, "text": "Hip! Hip!", "output_file": "tr/pos_en_776_0.8_0.wav"}
+{"speaker_id": 777, "text": "keep", "output_file": "tr/neg_en_777_0.8_2.wav"}
+{"speaker_id": 780, "text": "hip hip!", "output_file": "tr/pos_en_780_0.8_0.wav"}
+{"speaker_id": 780, "text": "hip", "output_file": "tr/neg_en_780_0.8_1.wav"}
+{"speaker_id": 781, "text": "hip hop", "output_file": "tr/neg_en_781_0.8_1.wav"}
+{"speaker_id": 782, "text": "hi", "output_file": "tr/neg_en_782_0.8_1.wav"}
+{"speaker_id": 783, "text": "ship", "output_file": "tr/neg_en_783_0.8_1.wav"}
+{"speaker_id": 784, "text": "hip, hip!", "output_file": "tr/pos_en_784_0.8_0.wav"}
+{"speaker_id": 785, "text": "ha ha", "output_file": "tr/neg_en_785_0.8_2.wav"}
+{"speaker_id": 788, "text": "Hip! Hip!", "output_file": "tr/pos_en_788_0.8_0.wav"}
+{"speaker_id": 792, "text": "hip hip!", "output_file": "tr/pos_en_792_0.8_0.wav"}
+{"speaker_id": 793, "text": "pipe", "output_file": "tr/neg_en_793_0.8_2.wav"}
+{"speaker_id": 796, "text": "hip, hip!", "output_file": "tr/pos_en_796_0.8_0.wav"}
+{"speaker_id": 796, "text": "sit down", "output_file": "tr/neg_en_796_0.8_1.wav"}
+{"speaker_id": 797, "text": "bye bye", "output_file": "tr/neg_en_797_0.8_1.wav"}
+{"speaker_id": 798, "text": "tick tock", "output_file": "tr/neg_en_798_0.8_1.wav"}
+{"speaker_id": 799, "text": "we", "output_file": "tr/neg_en_799_0.8_1.wav"}
+{"speaker_id": 800, "text": "Hip! Hip!", "output_file": "tr/pos_en_800_0.8_0.wav"}
+{"speaker_id": 801, "text": "hip", "output_file": "tr/neg_en_801_0.8_2.wav"}
+{"speaker_id": 804, "text": "hip hip!", "output_file": "tr/pos_en_804_0.8_0.wav"}
+{"speaker_id": 808, "text": "hip, hip!", "output_file": "tr/pos_en_808_0.8_0.wav"}
+{"speaker_id": 809, "text": "kiki", "output_file": "tr/neg_en_809_0.8_2.wav"}
+{"speaker_id": 812, "text": "Hip! Hip!", "output_file": "tr/pos_en_812_0.8_0.wav"}
+{"speaker_id": 812, "text": "hi", "output_file": "tr/neg_en_812_0.8_1.wav"}
+{"speaker_id": 813, "text": "ship", "output_file": "tr/neg_en_813_0.8_1.wav"}
+{"speaker_id": 814, "text": "pipe", "output_file": "tr/neg_en_814_0.8_1.wav"}
+{"speaker_id": 815, "text": "people", "output_file": "tr/neg_en_815_0.8_1.wav"}
+{"speaker_id": 816, "text": "hip hip!", "output_file": "tr/pos_en_816_0.8_0.wav"}
+{"speaker_id": 817, "text": "see you", "output_file": "tr/neg_en_817_0.8_2.wav"}
+{"speaker_id": 820, "text": "hip, hip!", "output_file": "tr/pos_en_820_0.8_0.wav"}
+{"speaker_id": 824, "text": "Hip! Hip!", "output_file": "tr/pos_en_824_0.8_0.wav"}
+{"speaker_id": 825, "text": "tick tock", "output_file": "tr/neg_en_825_0.8_2.wav"}
+{"speaker_id": 828, "text": "hip hip!", "output_file": "tr/pos_en_828_0.8_0.wav"}
+{"speaker_id": 828, "text": "tick tock", "output_file": "tr/neg_en_828_0.8_1.wav"}
+{"speaker_id": 829, "text": "we", "output_file": "tr/neg_en_829_0.8_1.wav"}
+{"speaker_id": 830, "text": "deep sleep", "output_file": "tr/neg_en_830_0.8_1.wav"}
+{"speaker_id": 831, "text": "pick it", "output_file": "tr/neg_en_831_0.8_1.wav"}
+{"speaker_id": 832, "text": "hip, hip!", "output_file": "tr/pos_en_832_0.8_0.wav"}
+{"speaker_id": 833, "text": "if it is", "output_file": "tr/neg_en_833_0.8_2.wav"}
+{"speaker_id": 836, "text": "Hip! Hip!", "output_file": "tr/pos_en_836_0.8_0.wav"}
+{"speaker_id": 840, "text": "hip hip!", "output_file": "tr/pos_en_840_0.8_0.wav"}
+{"speaker_id": 841, "text": "up up", "output_file": "tr/neg_en_841_0.8_2.wav"}
+{"speaker_id": 844, "text": "hip, hip!", "output_file": "tr/pos_en_844_0.8_0.wav"}
+{"speaker_id": 844, "text": "pipe", "output_file": "tr/neg_en_844_0.8_1.wav"}
+{"speaker_id": 845, "text": "people", "output_file": "tr/neg_en_845_0.8_1.wav"}
+{"speaker_id": 846, "text": "tip top", "output_file": "tr/neg_en_846_0.8_1.wav"}
+{"speaker_id": 847, "text": "hey hey", "output_file": "tr/neg_en_847_0.8_1.wav"}
+{"speaker_id": 848, "text": "Hip! Hip!", "output_file": "tr/pos_en_848_0.8_0.wav"}
+{"speaker_id": 849, "text": "tip top", "output_file": "tr/neg_en_849_0.8_2.wav"}
+{"speaker_id": 852, "text": "hip hip!", "output_file": "tr/pos_en_852_0.8_0.wav"}
+{"speaker_id": 856, "text": "hip, hip!", "output_file": "tr/pos_en_856_0.8_0.wav"}
+{"speaker_id": 857, "text": "hi", "output_file": "tr/neg_en_857_0.8_2.wav"}
+{"speaker_id": 860, "text": "Hip! Hip!", "output_file": "tr/pos_en_860_0.8_0.wav"}
+{"speaker_id": 860, "text": "deep sleep", "output_file": "tr/neg_en_860_0.8_1.wav"}
+{"speaker_id": 861, "text": "pick it", "output_file": "tr/neg_en_861_0.8_1.wav"}
+{"speaker_id": 862, "text": "see you", "output_file": "tr/neg_en_862_0.8_1.wav"}
+{"speaker_id": 863, "text": "pizza please", "output_file": "tr/neg_en_863_0.8_1.wav"}
+{"speaker_id": 864, "text": "hip hip!", "output_file": "tr/pos_en_864_0.8_0.wav"}
+{"speaker_id": 865, "text": "oh no", "output_file": "tr/neg_en_865_0.8_2.wav"}
+{"speaker_id": 868, "text": "hip, hip!", "output_file": "tr/pos_en_868_0.8_0.wav"}
+{"speaker_id": 872, "text": "Hip! Hip!", "output_file": "tr/pos_en_872_0.8_0.wav"}
+{"speaker_id": 873, "text": "hippo", "output_file": "tr/neg_en_873_0.8_2.wav"}
+{"speaker_id": 876, "text": "hip hip!", "output_file": "tr/pos_en_876_0.8_0.wav"}
+{"speaker_id": 876, "text": "tip top", "output_file": "tr/neg_en_876_0.8_1.wav"}
+{"speaker_id": 877, "text": "hey hey", "output_file": "tr/neg_en_877_0.8_1.wav"}
+{"speaker_id": 878, "text": "ha ha", "output_file": "tr/neg_en_878_0.8_1.wav"}
+{"speaker_id": 879, "text": "papa", "output_file": "tr/neg_en_879_0.8_1.wav"}
+{"speaker_id": 880, "text": "hip, hip!", "output_file": "tr/pos_en_880_0.8_0.wav"}
+{"speaker_id": 881, "text": "deep sleep", "output_file": "tr/neg_en_881_0.8_2.wav"}
+{"speaker_id": 884, "text": "Hip! Hip!", "output_file": "tr/pos_en_884_0.8_0.wav"}
+{"speaker_id": 888, "text": "hip hip!", "output_file": "tr/pos_en_888_0.8_0.wav"}
+{"speaker_id": 889, "text": "sit down", "output_file": "tr/neg_en_889_0.8_2.wav"}
+{"speaker_id": 892, "text": "hip, hip!", "output_file": "tr/pos_en_892_0.8_0.wav"}
+{"speaker_id": 892, "text": "see you", "output_file": "tr/neg_en_892_0.8_1.wav"}
+{"speaker_id": 893, "text": "pizza please", "output_file": "tr/neg_en_893_0.8_1.wav"}
+{"speaker_id": 894, "text": "hippo", "output_file": "tr/neg_en_894_0.8_1.wav"}
+{"speaker_id": 895, "text": "happy", "output_file": "tr/neg_en_895_0.8_1.wav"}
+{"speaker_id": 896, "text": "Hip! Hip!", "output_file": "tr/pos_en_896_0.8_0.wav"}
+{"speaker_id": 897, "text": "keep", "output_file": "tr/neg_en_897_0.8_2.wav"}
+{"speaker_id": 900, "text": "hip hip!", "output_file": "tr/pos_en_900_0.8_0.wav"}
