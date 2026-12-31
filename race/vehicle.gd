@@ -129,6 +129,21 @@ const KINDS := {
 		hands = Vector3(0.24, 1.02, 0.3),
 		feet = Vector3(0.5, 0.42, 0.3),
 	},
+	"human":
+	{
+		name = "Humano",
+		speed = 15.0,
+		size = Vector2(0.9, 1.3),
+		room = 1.3,
+		turn = 7.0,
+		lean = 0.2,
+		bend = 0.12,
+		cycle = 4.6,  # igual ao do chinelo, que dá a pose de quem carrega
+		hop = 0.07,
+		hips = Vector3(0, 1.17, -0.27),
+		hands = Vector3(0.1, 1.38, 0.23),
+		feet = Vector3(0.3, 0.76, 0.02),
+	},
 	"football":
 	{
 		name = "Bola de futebol",
@@ -204,6 +219,8 @@ var _legs: Array[Node3D] = []  # do cavalo ou de pau
 var _wings: Array[Node3D] = []
 var _head: Node3D
 var _spring: Node3D
+var _runner: Vehicle  # quem corre levando o outro nas costas
+var _is_carrying := false
 var _doll_legs: Array[Node3D] = []
 
 
@@ -237,6 +254,8 @@ func roll(meters: float) -> void:
 				_aim(_legs[i], _stilt_tip(1.0 - i * 2.0), _stilt_top(1.0 - i * 2.0))
 		elif kind == KINDS.pogo:  # a ponta fica no chão até a mola esticar toda
 			_spring.position.y = -minf(bounce(), SPRING)
+	if _runner:
+		_runner.roll(meters)
 	_move_doll_legs()
 
 
@@ -258,6 +277,8 @@ func hand(side: float) -> Vector3:
 	if kind == KINDS.football:  # braços abertos, para se equilibrar
 		var sway := sin(_phase * 0.5) * 0.16 * _energy
 		return Vector3(side * 0.66, 2.24 + side * sway, 0.12)
+	if _is_carrying:  # segura as pernas de quem vai em cima
+		return Vector3(side * 0.27, 0.98, 0.14)
 	if kind == KINDS.flipflop:  # braço de corrida, ao contrário da perna do mesmo lado
 		var swing := -sin(_stride(side)) * _energy
 		return Vector3(side * 0.24, 1.14 + swing * 0.1, 0.24 + swing * 0.24)
@@ -302,8 +323,21 @@ func _lift(side: float) -> float:
 	return maxf(cos(_stride(side)), 0.0) * _energy
 
 
+## Põe um personagem de verdade para carregar o jogador; os adversários vão com bonecos.
+func add_carrier(gender: String) -> void:
+	if not _runner:
+		return
+	var carrier := Character.new()
+	add_child(carrier)
+	carrier.switch_to(gender)
+	carrier.dress(Catalog.PLAIN_LOOK)
+	carrier.position = carrier.ride(_runner).seat()
+
+
 ## Piloto de brinquedo, para os adversários.
 func add_doll(suit: Color, skin: Color) -> void:
+	if _runner:
+		_runner.add_doll(suit.darkened(0.45), skin.lerp(Color(0.6, 0.4, 0.3), 0.5))
 	var b := Blocks.new()
 	var hips: Vector3 = kind.hips
 	var up := Vector3(0, cos(kind.bend), sin(kind.bend))
@@ -646,6 +680,12 @@ func _build_cockroach() -> void:
 			node.position = Vector3(side * 0.28, 0.33, reach * 1.6 + 0.12)
 			add_child(node)
 			_legs.append(node)
+
+
+func _build_human() -> void:
+	_runner = Vehicle.new("flipflop", _color)
+	_runner._is_carrying = true
+	add_child(_runner)
 
 
 ## Bola clássica: doze gomos pretos nas pontas de um icosaedro, com as costuras entre eles.

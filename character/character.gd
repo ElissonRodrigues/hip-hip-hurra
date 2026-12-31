@@ -119,6 +119,10 @@ func dress(look: Dictionary) -> void:
 	_appearance.dress(look)
 
 
+func is_male() -> bool:
+	return _gender == "male"
+
+
 func is_standing() -> bool:
 	return _state == State.STANDING
 

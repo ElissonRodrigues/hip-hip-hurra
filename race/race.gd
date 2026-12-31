@@ -110,6 +110,7 @@ func _prepare() -> void:
 		_vehicle.free()
 	_vehicle = Vehicle.new(_type, Color(0.92, 0.12, 0.25))
 	add_child(_vehicle)
+	_vehicle.add_carrier("female" if _character.is_male() else "male")
 	_rider = _character.ride(_vehicle)
 	_circuit = Circuit.new(_vehicle.kind.speed * LAP_SECONDS, ROAD.duplicate())
 	add_child(_circuit)

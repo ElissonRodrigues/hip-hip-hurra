@@ -4,6 +4,16 @@ class_name Catalog
 
 const GENDERS: Array[String] = ["male", "female"]
 const DEFAULT := "default"  # a roupa que já vem no body.fbx
+# Como cada personagem vem, para quem só aparece de coadjuvante.
+const PLAIN_LOOK := {
+	outfit = DEFAULT,
+	costume = "none",
+	hairstyle = "original",
+	hair_color = "natural",
+	makeup = "none",
+	jewelry = "none",
+	accessory = "none",
+}
 # Primeira opção = a que vale quando nada foi escolhido. Roupas e cabelos têm uma pasta por opção.
 const OUTFITS := {
 	"male":

@@ -4,7 +4,7 @@ O texto de cada versão vira a página dela em Releases.
 
 ## 1.10
 
-- Botão Corrida: circuito no estilo Fórmula 1, com duas voltas, três adversários, impulsos e obstáculos: cones, fardos de feno, barreiras, pneus rolando e óleo que derrapa. Na chegada, quem vence grita "Hakuna matata!". Botões para virar, frear e acelerar. Dá para ir de Fórmula 1, bicicleta, patinete, moto, carro, cavalo, galinha, sapo, barata, bola de futebol, chinelo, pernas de pau ou pula-pula, com a roupa ou fantasia que estiver usando.
+- Botão Corrida: circuito no estilo Fórmula 1, com duas voltas, três adversários, impulsos e obstáculos: cones, fardos de feno, barreiras, pneus rolando e óleo que derrapa. Na chegada, quem vence grita "Hakuna matata!". Botões para virar, frear e acelerar. Dá para ir de Fórmula 1, bicicleta, patinete, moto, carro, cavalo, galinha, sapo, barata, bola de futebol, nas costas de outra pessoa, chinelo, pernas de pau ou pula-pula, com a roupa ou fantasia que estiver usando.
 - Botão Dançar com seis danças, cada uma com a música dela: galinha, russa, charleston, moonwalk, lambada e balada.
 - Fantasias novas: abelha, com bumbum listrado e ferrão; vaquinha, com úbere na personagem feminina; dinossauro, tubarão, panda, coelho, burro, borboleta e coxinha.
 - Fada com vestido de cetim, renda e tule; a saia acompanha as pernas e a varinha desvia do corpo.
