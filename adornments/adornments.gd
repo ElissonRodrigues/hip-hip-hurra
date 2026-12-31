@@ -415,13 +415,20 @@ func _bee() -> void:
 		_rod(bone, 0.005, _factory.matte(BLACK), root, tip)
 		_ball(bone, 0.018, _factory.plush(BLACK), tip)
 	_wings(Vector2(0.4, 0.46), 0.06)
+	# Bumbum listrado e empinado, com o ferrão na ponta.
+	var hips := _attach_to_bone("Bip01 Pelvis")
+	var rump := Node3D.new()
+	rump.position = _bone_point("Bip01 Pelvis") + Vector3(0, 0.0, -0.2)
+	rump.rotation_degrees.x = -110  # +Y passa a apontar para trás e um pouco para baixo
+	hips.add_child(rump)
+	var stripes: Dictionary = Catalog.PLUSH_PATTERNS.bee.merged({stripe_width = 0.17}, true)
+	var fluff := _factory.plush(Catalog.PLUSH_COLORS.bee, stripes)
+	_ball(rump, 0.17, fluff, Vector3.ZERO).scale = Vector3(1.0, 1.3, 0.95)
 	var sting := CylinderMesh.new()
 	sting.top_radius = 0.0
-	sting.bottom_radius = 0.045
-	sting.height = 0.15
-	var hips := _attach_to_bone("Bip01 Pelvis")
-	var place := _bone_point("Bip01 Pelvis") + Vector3(0, 0.02, -0.2)
-	_add_part(hips, sting, _factory.plush(BLACK), place, Vector3(-105, 0, 0))
+	sting.bottom_radius = 0.03
+	sting.height = 0.1
+	_add_part(rump, sting, _factory.plush(BLACK), Vector3(0, 0.255, 0), Vector3.ZERO)
 
 
 func _cow() -> void:

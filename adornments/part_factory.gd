@@ -43,14 +43,17 @@ func matte(color: Color) -> StandardMaterial3D:
 	return _smooth(color, 0.0, 0.8)
 
 
-func plush(color: Color) -> ShaderMaterial:
+## `pattern`: listras ou manchas, como em Catalog.PLUSH_PATTERNS.
+func plush(color: Color, pattern := {}) -> ShaderMaterial:
 	return _shared(
-		["plush", color],
+		["plush", color, pattern],
 		func() -> ShaderMaterial:
 			var m := ShaderMaterial.new()
 			m.shader = load("res://adornments/plush.gdshader")
 			m.set_shader_parameter("color", color)
 			m.set_shader_parameter("thickness", 0.0)
+			for parameter: String in pattern:
+				m.set_shader_parameter(parameter, pattern[parameter])
 			return m
 	)
 
