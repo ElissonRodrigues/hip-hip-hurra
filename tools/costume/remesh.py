@@ -37,6 +37,62 @@ def winding_number(triangles, low, shape):
     )
 
 
+# Contorno do pé de lado e de cima: fração do comprimento, meia largura e altura (metros).
+SOLE = [0.0, 0.15, 0.35, 0.55, 0.72, 0.88, 1.0]
+HALF_WIDTH = [0.027, 0.033, 0.032, 0.038, 0.044, 0.040, 0.026]
+INSTEP = [0.060, 0.088, 0.090, 0.068, 0.052, 0.042, 0.034]
+ANKLE = 0.045  # raio
+TROUSERS_END = 0.36  # daqui para baixo a perna afina até o tornozelo
+
+
+def with_feet(field, points, vertices):
+    """Troca a barra da calça, que virava um cone, por tornozelo e pé. Z é a altura."""
+    height = points[..., 2]
+    for side in (-1, 1):
+        ours = points[..., 0] * side > 0
+        shoe = vertices[(vertices[:, 0] * side > 0) & (vertices[:, 2] < 0.05)][:, :2]
+        middle = shoe.mean(0)
+        way = np.linalg.svd(shoe - middle, full_matrices=False)[2][0]
+        way *= -np.sign(way[1])  # a frente do corpo é -Y
+        along = (shoe - middle) @ way
+        heel, length = middle + way * along.min(), np.ptp(along)
+
+        place = points[..., :2] - heel
+        s = place @ way / length
+        t = place @ np.array([-way[1], way[0]])
+        # Pontas arredondadas: a seção encolhe perto do calcanhar e do bico.
+        end = np.sqrt(
+            np.clip(1 - np.clip((0.12 - s) / 0.12, 0, 1) ** 2, 0, 1)
+            * np.clip(1 - np.clip((s - 0.86) / 0.14, 0, 1) ** 2, 0, 1)
+        )
+        wide = np.interp(s, SOLE, HALF_WIDTH) * end + 1e-4
+        tall = np.interp(s, SOLE, INSTEP) * (0.45 + 0.55 * end) / 2
+        q = (abs(t / wide) ** 2.4 + abs((height - tall) / tall) ** 2.4) ** (1 / 2.4)
+        foot = (1 - q) * np.minimum(wide, tall)
+        foot[(s < 0) | (s > 1)] = -0.05
+
+        # A calça já fundida, na altura em que a perna nova começa.
+        layer = int((TROUSERS_END - points[0, 0, 0, 2]) / VOXEL)
+        ring = points[:, :, layer, :2][(field[:, :, layer] > LEVEL) & ours[:, :, layer]]
+        calf = (ring.min(0) + ring.max(0)) / 2
+        calf_radius = np.sqrt(len(ring) * VOXEL**2 / np.pi)
+        up = np.clip((height - 0.08) / (TROUSERS_END - 0.08), 0, 1)
+        center = heel + way * length * 0.21
+        center = center + (calf - center) * up[..., None]
+        radius = ANKLE + (calf_radius - ANKLE) * up**1.3
+        leg = radius - np.linalg.norm(points[..., :2] - center, axis=-1)
+        leg = np.minimum(leg, height - 0.045)
+
+        # União macia, para o peito do pé subir em curva até a canela.
+        soft = 0.03
+        h = np.clip(0.5 + (leg - foot) / (2 * soft), 0, 1)
+        shape = foot + (leg - foot) * h + soft * h * (1 - h)
+        blend = np.clip((height - TROUSERS_END + 0.1) / 0.1, 0, 1)
+        lower = LEVEL + shape / VOXEL * 0.3
+        field = np.where(ours, lower + (field - lower) * blend, field)
+    return field
+
+
 data = json.load(open(sys.argv[1]))
 vertices = np.array(data["vertices"], np.float32)
 indices = np.array(data["indices"], int).reshape(-1, 3)
@@ -48,6 +104,8 @@ low = vertices.min(0) - 0.08
 shape = np.ceil((vertices.max(0) + 0.08 - low) / VOXEL).astype(int)
 inside = winding_number(vertices[indices], low, shape)
 field = gaussian_filter(np.clip(inside, 0, 1), BLUR / VOXEL)
+grid = np.stack(np.meshgrid(*[np.arange(n) for n in shape], indexing="ij"), -1)
+field = with_feet(field, low + grid * VOXEL, vertices)
 new_vertices, faces, normals, _ = marching_cubes(field, LEVEL, spacing=(VOXEL,) * 3)
 new_vertices += low
 

@@ -168,12 +168,6 @@ func _test_dance(game: Node) -> void:
 		"o microfone para a dança", not music.playing and anim.current_animation == Character.IDLE
 	)
 	game._show_listening("", false)
-	for gender: String in ["male", "female"]:
-		game._select_gender(gender)
-		_check(
-			"o hurra tem a voz do personagem",
-			game.get_node("%CheerSound").stream.resource_path.ends_with("cheer_%s.ogg" % gender)
-		)
 
 
 ## Encosta o dedo, arrasta e, se `lift`, solta.

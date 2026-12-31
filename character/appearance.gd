@@ -7,6 +7,7 @@ const HEAD_SHADER := preload("res://character/head.gdshader")
 const STRANDS_SHADER := preload("res://character/strands.gdshader")
 const PLUSH_SHADER := preload("res://adornments/plush.gdshader")
 const FAIRY_SHADER := preload("res://adornments/fairy.gdshader")
+const TULLE_SHADER := preload("res://adornments/tulle.gdshader")
 
 var _gender: String
 var _skeleton: Skeleton3D
@@ -25,6 +26,7 @@ func _init(gender: String, body: Node3D) -> void:
 	mesh.mesh = null  # as partes entram em dress()
 	for file in _costume_files():  # em segundo plano, para a primeira fantasia não travar
 		ResourceLoader.load_threaded_request(file)
+	PartFactory.prepare()
 
 
 ## Chaves de `look`: outfit, hairstyle, hair_color, makeup, jewelry, accessory, costume.
@@ -67,7 +69,7 @@ func dress(look: Dictionary) -> void:
 
 ## O que toda fantasia usa. Fica na memória enquanto o personagem estiver em cena.
 func _costume_files() -> Array[String]:
-	var files: Array[String] = [_path("costume.res")]
+	var files: Array[String] = [_path("costume.res"), _path("fairy.png")]
 	for hairstyle: String in [_hood_hairstyle(), "original"]:
 		for kind: String in ["head", "normal"]:
 			files.append(_path("hairstyles/%s/%s.png" % [hairstyle, kind]))
@@ -125,7 +127,7 @@ func _add_body(outfit: String, costume: String) -> void:
 		body.material_override = _material(
 			FAIRY_SHADER,
 			{
-				satin = Catalog.FAIRY_COLOR,
+				cloth = _load(_path("fairy.png")),
 				shoulder = _place("Bip01 L UpperArm"),
 				wrist = _place("Bip01 L Hand"),
 			}

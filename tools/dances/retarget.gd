@@ -40,11 +40,17 @@ const NEXT_IN_SOURCE := {
 # Arquivo da CMU, início e fim em segundos e para que lado ele dança (0 = de frente).
 const DANCES := {
 	"dance_chicken": ["18_15", 0.0, 12.8, 0.0],
-	"dance_russian": ["90_31", 1.9, 7.3, 0.0],
+	"dance_russian": ["90_31", 2.6, 7.3, 0.0],
 	"dance_charleston": ["93_03", 0.5, 3.4, 0.0],
 	"dance_moonwalk": ["90_32", 1.9, 6.0, 65.0],
 	"dance_lambada": ["55_02", 0.5, 17.6, 0.0],
 }
+
+# Na gravação da russa o ator está apoiado em algo que não aparece: sem isso ele flutua sentado.
+# Daqui vêm só tronco e braços; as pernas são calculadas, uma apoiada e a outra chutando.
+const SQUAT_DANCE := "dance_russian"
+const KICKS := 10  # em cada repetição; par, para emendar
+const SQUAT_LEAN := 22.0  # graus para a frente, para o peso cair sobre o pé
 
 var _names: Array[String] = []
 var _parents: Array[int] = []
@@ -58,7 +64,9 @@ func _init() -> void:
 		var clip: Array = DANCES[dance]
 		_read(OS.get_environment("BVH").path_join(clip[0] + ".bvh"))
 		for gender in Catalog.GENDERS:
-			var animation := _retarget(gender, clip[1], clip[2], deg_to_rad(clip[3]))
+			var animation := _retarget(
+				gender, clip[1], clip[2], deg_to_rad(clip[3]), dance == SQUAT_DANCE
+			)
 			var file := "res://character/%s/animations/%s.res" % [gender, dance]
 			var error := ResourceSaver.save(animation, file, ResourceSaver.FLAG_COMPRESS)
 			print(file, ": ", error_string(error))
@@ -118,7 +126,7 @@ func _turns(row: PackedFloat64Array) -> Array[Basis]:
 	return turns
 
 
-func _retarget(gender: String, from: float, to: float, side: float) -> Animation:
+func _retarget(gender: String, from: float, to: float, side: float, squat: bool) -> Animation:
 	var body: Node = load("res://character/%s/body.fbx" % gender).instantiate()
 	var skeleton: Skeleton3D = body.get_node("Skeleton3D")
 	var idle_scene: Node = load("res://character/%s/animations/idle.fbx" % gender).instantiate()
@@ -173,12 +181,25 @@ func _retarget(gender: String, from: float, to: float, side: float) -> Animation
 		var row := _rows[mini(first + roundi(t / _row_seconds), last)]
 		var turns := _turns(row)
 		var place := facing * Vector3(row[0], row[1], row[2]) * size
+		var beat := KICKS * t / animation.length
+		if squat:
+			place = Vector3(0, hips_height * (0.56 + 0.1 * pow(cos(beat * PI), 4.0)), -0.06)
+		var legs := {}
 		for i in skeleton.get_bone_count():
 			var parent := skeleton.get_bone_parent(i)
 			var base := world[parent] if parent >= 0 else Transform3D(Basis(), place)
 			var pose := skeleton.get_bone_pose_rotation(i)
 			if i in driven:
 				var turn: Basis = facing * turns[driven[i][0]] * driven[i][1]
+				if squat:
+					turn = Basis(Vector3.RIGHT, deg_to_rad(SQUAT_LEAN)) * turn
+				var limb := skeleton.get_bone_name(i)
+				if squat and limb.ends_with("Thigh"):
+					var hip := (
+						(base * Transform3D(Basis(), skeleton.get_bone_pose_position(i))).origin
+					)
+					legs.merge(_squat_leg(skeleton, limb.get_slice(" ", 1) + " ", hip, beat))
+				turn = legs.get(i, turn)
 				pose = (base.basis.inverse() * turn).get_rotation_quaternion()
 			var step := skeleton.get_bone_pose_position(i) if parent >= 0 else Vector3.ZERO
 			world[i] = base * Transform3D(Basis(pose), step)
@@ -191,12 +212,53 @@ func _retarget(gender: String, from: float, to: float, side: float) -> Animation
 		places.append(place)
 	for frame in frames:
 		var place := places[frame] - _average(places, frame)
-		place.y = places[frame].y - floor_height
+		place.y = places[frame].y - (0.0 if squat else floor_height)
 		animation.position_track_insert_key(root_track, frame / FRAMES_PER_SECOND, place)
 	animation.optimize()
 	body.free()
 	idle_scene.free()
 	return animation
+
+
+## Giros de coxa, canela e pé (osso -> giro no mundo) para o quadril em `hip`.
+func _squat_leg(skeleton: Skeleton3D, side: String, hip: Vector3, beat: float) -> Dictionary:
+	var out := 1.0 if side == "L " else -1.0
+	var rest := {}
+	for bone: String in ["Thigh", "Calf", "Foot"]:
+		rest[bone] = skeleton.get_bone_global_rest(_bone(skeleton, side + bone))
+	var thigh: float = rest.Thigh.origin.distance_to(rest.Calf.origin)
+	var calf: float = rest.Calf.origin.distance_to(rest.Foot.origin)
+	var kicks := int(floor(beat)) % 2 == (0 if out > 0 else 1)
+	var kick := pow(sin(fposmod(beat, 1.0) * PI), 1.5) if kicks else 0.0
+	# Agachado, na ponta do pé; no chute, perna quase reta para a frente.
+	var support := Vector3(out * 0.09, rest.Foot.origin.y + 0.05, 0.02)
+	var kicked := hip + Vector3(out * 0.12, -0.12, 1.0).normalized() * (thigh + calf) * 0.97
+	var ankle := support.lerp(kicked, kick)
+	var reach := (ankle - hip).limit_length((thigh + calf) * 0.98)
+	var along := reach.length()
+	var way := reach / along
+	var knee_side := Vector3(out * 0.55, 0.25, 1.0).lerp(Vector3(out * 0.1, 1.0, 0.2), kick)
+	var bend := knee_side.slide(way).normalized()
+	var ahead := (thigh * thigh - calf * calf + along * along) / (2.0 * along)
+	var knee := way * ahead + bend * sqrt(maxf(thigh * thigh - ahead * ahead, 0.0))
+	var upper := _limb_turn(rest.Thigh, rest.Calf.origin, knee, bend)
+	var lower := _limb_turn(rest.Calf, rest.Foot.origin, reach - knee, bend)
+	var flat := Basis(Vector3.UP, out * 0.45) * Basis(Vector3.RIGHT, 0.45)
+	var pointed: Basis = (
+		lower * rest.Calf.basis.orthonormalized().inverse() * Basis(Vector3.RIGHT, 0.2)
+	)
+	var foot := Basis(flat.get_rotation_quaternion().slerp(pointed.get_rotation_quaternion(), kick))
+	return {
+		_bone(skeleton, side + "Thigh"): upper,
+		_bone(skeleton, side + "Calf"): lower,
+		_bone(skeleton, side + "Foot"): foot * rest.Foot.basis.orthonormalized(),
+	}
+
+
+## Giro que leva o osso do descanso para `way`, com o joelho virado para `front`.
+func _limb_turn(rest: Transform3D, next: Vector3, way: Vector3, front: Vector3) -> Basis:
+	var before := Basis.looking_at(next - rest.origin, Vector3.BACK)
+	return Basis.looking_at(way, front) * before.inverse() * rest.basis.orthonormalized()
 
 
 ## Leva a direção do membro do personagem em descanso para a da gravação em descanso.

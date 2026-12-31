@@ -6,11 +6,12 @@ O texto de cada versão vira a página dela em Releases.
 
 - Botão Dançar com seis danças, cada uma com a música dela: galinha, russa, charleston, moonwalk, lambada e balada.
 - Fantasias novas: abelha e vaquinha.
-- Fada com vestido de cetim, renda e tule.
+- Fada com vestido de cetim, renda e tule; a saia acompanha as pernas e a varinha desvia do corpo.
 - Com fantasia, a roupa não aparece mais por baixo.
 - Trocar de fantasia trava bem menos.
+- O jogo não fecha mais sozinho em celulares com placa de vídeo Adreno antiga, e roda a cerca de 60 quadros por segundo.
+- Coroa dourada e coroa de flores refeitas; pés das fantasias com forma de pé.
 - O corpo balança conforme o lado do toque e o tronco acompanha o dedo.
-- Hurra com voz de homem ou de mulher, conforme o personagem, e na frente da torcida.
 
 ## 1.9
 

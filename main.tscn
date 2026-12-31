@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://main.gd" id="1"]
 [ext_resource type="Script" path="res://character/character.gd" id="2"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="3"]
-[ext_resource type="AudioStream" path="res://audio/cheer_male.ogg" id="4"]
+[ext_resource type="AudioStream" path="res://audio/cheer.ogg" id="4"]
 [ext_resource type="AudioStream" path="res://audio/fall.ogg" id="5"]
 [ext_resource type="Script" path="res://scenery/scenery.gd" id="6"]
 [ext_resource type="Shader" path="res://scenery/panorama.gdshader" id="7"]
@@ -75,6 +75,7 @@ rotation_degrees = Vector3(-42, 35, 0)
 light_color = Color(1, 0.96, 0.88, 1)
 light_energy = 1.2
 shadow_enabled = true
+directional_shadow_mode = 0
 directional_shadow_max_distance = 12.0
 
 [node name="Ground" type="MeshInstance3D" parent="Scenery"]

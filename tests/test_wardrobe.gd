@@ -59,6 +59,13 @@ func _run_tests() -> void:
 		costumes_cover = costumes_cover and _shows_outfit(game) == (costume == "none")
 	wardrobe._save("costume_female", "none")
 	costumes_cover = costumes_cover and suit_shown and _shows_outfit(game)
+	# Cada peça solta é um desenho a mais por quadro no celular: a fada já teve mais de 100.
+	wardrobe._save("costume_female", "fairy")
+	game._character.dress(wardrobe.look())
+	await process_frame  # as peças antigas saem no fim do quadro
+	var pieces: Array[Node] = game._character.find_children("*", "MeshInstance3D", true, false)
+	var is_light: bool = pieces.size() < 35
+	wardrobe._save("costume_female", "none")
 	# Mexer no rosto de costas traz o personagem de frente.
 	game._character.rotation.y = PI
 	game._change_style("makeup", 1)
@@ -76,6 +83,7 @@ func _run_tests() -> void:
 		and hairstyle == "coily"
 		and facing_front
 		and costumes_cover
+		and is_light
 		and cheered
 		and migrated
 	):
@@ -90,6 +98,7 @@ func _run_tests() -> void:
 				hairstyle = hairstyle,
 				facing_front = facing_front,
 				costumes_cover = costumes_cover,
+				pieces = pieces.size(),
 				cheered = cheered,
 				migrated = migrated
 			}

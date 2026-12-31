@@ -2,10 +2,6 @@ extends Node3D
 ## Liga as partes do jogo: cada uma avisa por sinais e só este arquivo conhece todas.
 
 const PREFERENCES := "user://preferences.cfg"
-const CHEERS := {
-	"male": preload("res://audio/cheer_male.ogg"),
-	"female": preload("res://audio/cheer_female.ogg"),
-}
 const TAP_SLOP := 30.0  # menos que isso é toque, mais que isso é arrastar
 
 var preferences_path := PREFERENCES  # os testes usam outro arquivo
@@ -32,7 +28,6 @@ func _ready() -> void:
 	_wardrobe = Wardrobe.new(preferences_path)
 	_character.switch_to(_wardrobe.gender)
 	_character.dress(_wardrobe.look())
-	%CheerSound.stream = CHEERS[_wardrobe.gender]
 	_character.dance_stopped.connect(%Music.stop)
 	_character.gesture_finished.connect(func() -> void: _title.text = "Hip hip...")
 	_scenery.switch_to(_wardrobe.selected("background"))
@@ -135,7 +130,6 @@ func _select_gender(gender: String) -> void:
 		return
 	_character.switch_to(gender)
 	_character.dress(_wardrobe.look())
-	%CheerSound.stream = CHEERS[gender]
 	_style_panel.show_names(_wardrobe.names())
 	_title.text = "Hip hip..."
 	if not _style_panel.visible:

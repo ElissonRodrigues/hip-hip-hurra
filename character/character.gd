@@ -45,7 +45,7 @@ const RECOVERY_GESTURES: Array[String] = ["dust_off", "stretch", "angry", "head"
 # Cada uma tem animations/<dança> em cada personagem e audio/<dança>.ogg.
 const DANCES := {
 	"dance_chicken": ["Galinha", 1, 1.0],
-	"dance_russian": ["Russa", 3, 1.09],
+	"dance_russian": ["Russa", 3, 0.95],
 	"dance_charleston": ["Charleston", 5, 1.12],
 	"dance_moonwalk": ["Moonwalk", 4, 1.0],
 	"dance_lambada": ["Lambada", 1, 0.9],

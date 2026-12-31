@@ -3,7 +3,19 @@ extends RefCounted
 ## Malhas e materiais dos enfeites. Peças iguais dividem o mesmo recurso:
 ## quem quiser um material diferente pede um variant(), sem alterar o original.
 
+# Toda peça lisa sai de SOLID, só com outros valores: ligar um recurso novo no material (outra
+# transparência, textura...) compila outro shader, e isso trava o celular por meio segundo.
+const SOLID := "res://adornments/solid.tres"
+const WING := "res://adornments/wing.tres"
+
 static var _cache := {}  # dura o jogo todo: refazer material recompila o shader e trava a tela
+
+
+## Compila os materiais em segundo plano, antes de alguém vestir uma fantasia.
+static func prepare() -> void:
+	for file: String in [SOLID, WING]:
+		if file not in _cache:
+			ResourceLoader.load_threaded_request(file)
 
 
 func sphere(radius: float) -> SphereMesh:
@@ -59,11 +71,26 @@ func tulle(color: Color, opacity: float) -> ShaderMaterial:
 	)
 
 
+func wing() -> StandardMaterial3D:
+	return _prepared(WING)
+
+
+func _prepared(file: String) -> StandardMaterial3D:
+	return _shared(
+		file,
+		func() -> Resource:
+			var status := ResourceLoader.load_threaded_get_status(file)
+			if status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+				return load(file)
+			return ResourceLoader.load_threaded_get(file)
+	)
+
+
 func _smooth(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:
 	return _shared(
 		["smooth", color, metallic, roughness],
 		func() -> StandardMaterial3D:
-			var m := StandardMaterial3D.new()
+			var m: StandardMaterial3D = _prepared(SOLID).duplicate()
 			m.albedo_color = color
 			m.metallic = metallic
 			m.roughness = roughness
@@ -83,10 +110,45 @@ func variant(base: StandardMaterial3D, changes: Dictionary) -> StandardMaterial3
 	)
 
 
-func _shared(key: Array, create: Callable) -> Resource:
+func _shared(key: Variant, create: Callable) -> Resource:
 	if key not in _cache:
 		_cache[key] = create.call()
 	return _cache[key]
+
+
+## Flor de cinco pétalas arredondadas, de frente para +Z.
+static func flower(radius: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for petal in 5:
+		_blade(st, Basis(Vector3.BACK, TAU * petal / 5), radius, 0.62, 0.3)
+	st.generate_normals()
+	return st.commit()
+
+
+## Folha deitada em XY, com a ponta em +Y.
+static func leaf(length: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_blade(st, Basis(), length, 0.36, 0.2)
+	st.generate_normals()
+	return st.commit()
+
+
+## Lâmina oval do centro até `length`, que sobe para as bordas como uma colher.
+static func _blade(st: SurfaceTool, turn: Basis, length: float, width: float, cup: float) -> void:
+	const SIDES := 10
+	var middle := turn * Vector3(0, length * 0.55, 0)
+	for i in SIDES:
+		var corners: Array[Vector3] = []
+		for k: int in [i + 1, i]:
+			var a := TAU * k / SIDES
+			var tall := 0.5 - 0.5 * cos(a)
+			corners.append(
+				turn * Vector3(sin(a) * width * (0.35 + 0.3 * tall), tall, cup * tall) * length
+			)
+		for v: Vector3 in [middle, corners[0], corners[1]]:
+			st.add_vertex(v)
 
 
 static func star(outer: float, inner: float, depth: float) -> ArrayMesh:
