@@ -247,39 +247,56 @@ func _wings(size: Vector2, beat: float) -> void:
 		flap.tween_property(mesh, "rotation:y", 0.15, beat)
 
 
-## Saia de tule: três camadas onduladas, uma por cima da outra.
+## Saia de tule franzida: forro e véus, um por cima do outro, com laço de cetim.
 func _skirt() -> void:
 	var hips := _attach_to_bone("Bip01 Pelvis")
 	var waist := _bone_point("Bip01 Pelvis") + Vector3(0, 0.1, 0.01)
-	const SEGMENTS := 120
-	for layer in 3:
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for f in 7:
-			var t := f / 6.0
-			for v in SEGMENTS + 1:
-				var a := TAU * v / SEGMENTS
-				var wave := 1.0 + 0.09 * t * sin(a * 15 + layer * 2)
-				var radius := (0.175 + (0.2 - 0.03 * layer) * pow(t, 0.7)) * wave
-				st.add_vertex(
-					(
-						waist
-						+ Vector3(sin(a) * radius, -t * (0.2 + 0.05 * layer), cos(a) * radius * 0.9)
-					)
-				)
-		for f in 6:
-			for v in SEGMENTS:
-				var i := f * (SEGMENTS + 1) + v
-				for k: int in [
-					i, i + 1, i + SEGMENTS + 1, i + 1, i + SEGMENTS + 2, i + SEGMENTS + 1
-				]:
-					st.add_index(k)
-		st.generate_normals()
-		var color: Color = [Color(1, 0.62, 0.82), Color(0.86, 0.6, 1), Color(0.62, 0.75, 1)][layer]
-		var tulle := _factory.variant(
-			_factory.matte(color), {cull_mode = BaseMaterial3D.CULL_DISABLED}
+	const VEILS: Array[Color] = [
+		Color(0.62, 0.3, 0.62), Color(0.85, 0.55, 0.9), Color(0.95, 0.6, 0.82), Color(1, 0.74, 0.86)
+	]
+	for layer in VEILS.size():
+		var veil := _factory.tulle(VEILS[layer], 1.0 if layer == 0 else 0.5)
+		var spread := 0.175 + 0.022 * layer
+		var part := _add_part(
+			hips, _veil(spread, 0.34 - 0.03 * layer, layer * 2.0), veil, waist, Vector3.ZERO
 		)
-		_add_part(hips, st.commit(), tulle, Vector3.ZERO, Vector3.ZERO)
+		(part.material_override as ShaderMaterial).render_priority = layer
+	var satin := _factory.satin(Catalog.FAIRY_COLOR)
+	var knot := waist + Vector3(0, 0.005, -0.15)
+	_ball(hips, 0.022, satin, knot)
+	for side: float in [-1.0, 1.0]:
+		var loop := _ball(hips, 0.05, satin, knot + Vector3(side * 0.058, 0.012, 0))
+		loop.scale = Vector3(1.0, 0.75, 0.3)
+		loop.rotation.z = side * 0.35
+		var tail := _ball(hips, 0.05, satin, knot + Vector3(side * 0.035, -0.085, -0.03))
+		tail.scale = Vector3(0.4, 1.7, 0.12)
+		tail.rotation = Vector3(0.45, 0, side * 0.25)
+
+
+func _veil(spread: float, drop: float, turn: float) -> ArrayMesh:
+	const SEGMENTS := 180
+	const RINGS := 8
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for f in RINGS + 1:
+		var t := f / float(RINGS)
+		for v in SEGMENTS + 1:
+			var a := TAU * v / SEGMENTS
+			var fold := sin(a * 17 + turn) + 0.45 * sin(a * 29 + turn * 3)
+			var radius := 0.15 + spread * pow(t, 0.75) + 0.02 * t * fold
+			st.set_uv(Vector2(v / float(SEGMENTS), t))
+			st.add_vertex(
+				Vector3(
+					sin(a) * radius, -drop * pow(t, 1.25) - 0.006 * t * fold, cos(a) * radius * 0.9
+				)
+			)
+	for f in RINGS:
+		for v in SEGMENTS:
+			var i := f * (SEGMENTS + 1) + v
+			for k: int in [i, i + 1, i + SEGMENTS + 1, i + 1, i + SEGMENTS + 2, i + SEGMENTS + 1]:
+				st.add_index(k)
+	st.generate_normals()
+	return st.commit()
 
 
 func _wand() -> void:

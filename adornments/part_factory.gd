@@ -43,6 +43,22 @@ func plush(color: Color) -> ShaderMaterial:
 	)
 
 
+func satin(color: Color) -> StandardMaterial3D:
+	return _smooth(color, 0.0, 0.4)
+
+
+func tulle(color: Color, opacity: float) -> ShaderMaterial:
+	return _shared(
+		["tulle", color, opacity],
+		func() -> ShaderMaterial:
+			var m := ShaderMaterial.new()
+			m.shader = load("res://adornments/tulle.gdshader")
+			m.set_shader_parameter("color", color)
+			m.set_shader_parameter("opacity", opacity)
+			return m
+	)
+
+
 func _smooth(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:
 	return _shared(
 		["smooth", color, metallic, roughness],

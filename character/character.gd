@@ -3,6 +3,7 @@ extends Node3D
 ## O corpo em cena: gestos, queda, olhar e toque. A aparência fica em Appearance.
 
 signal gesture_finished
+signal dance_stopped  # acabou ou foi interrompida
 
 enum State { STANDING, FALLEN, FALLEN_CHEER_PENDING }  # no último, pediram hurra durante a queda
 
@@ -22,9 +23,7 @@ const CLIPS := {
 		"dust_off": [1.0, 4.6, 1.2],
 		"stretch": [0.3, 5.5, 1.3],
 		"angry": [0.3, 4.5, 1.2],
-		"dance_cool": [0.3, 28.6, 1.0],
-		"dance_silly": [0.4, 25.0, 1.0],
-		"dance_aggressive": [0.3, 25.0, 1.0],
+		"dance_party": [0.3, 25.0, 1.0],
 	},
 	"female":
 	{
@@ -37,14 +36,21 @@ const CLIPS := {
 		"dust_off": [1.0, 4.2, 1.2],
 		"stretch": [0.3, 5.5, 1.3],
 		"angry": [0.3, 4.5, 1.2],
-		"dance_cool": [0.4, 22.8, 1.0],
-		"dance_silly": [0.4, 33.8, 1.0],
-		"dance_aggressive": [0.4, 23.5, 1.0],
+		"dance_party": [0.4, 23.5, 0.853],
 	},
 }
 # O que ele faz logo depois de se levantar de uma queda, sorteado sem repetir o último.
 const RECOVERY_GESTURES: Array[String] = ["dust_off", "stretch", "angry", "head"]
-const DANCES: Array[String] = ["dance_cool", "dance_silly", "dance_aggressive"]
+# Nome no menu, quantas vezes repete e velocidade, acertada para o passo cair no ritmo da música.
+# Cada uma tem animations/<dança> em cada personagem e audio/<dança>.ogg.
+const DANCES := {
+	"dance_chicken": ["Galinha", 1, 1.0],
+	"dance_russian": ["Russa", 3, 1.09],
+	"dance_charleston": ["Charleston", 5, 1.12],
+	"dance_moonwalk": ["Moonwalk", 4, 1.0],
+	"dance_lambada": ["Lambada", 1, 0.9],
+	"dance_party": ["Balada", 1, 1.0],
+}
 const FALL := &"mocap/fall"
 const FINGER_DISTANCE := 4.0  # metros à frente da câmera; fica entre ela e o rosto
 const BONES := {
@@ -74,7 +80,8 @@ var _gaze: Gaze
 var _appearance: Appearance
 var _state := State.STANDING
 var _last_recovery := ""
-var _next_dance := 0
+var _dance := ""
+var _repeats_left := 0
 
 
 func switch_to(gender: String) -> void:
@@ -82,6 +89,7 @@ func switch_to(gender: String) -> void:
 		return
 	_gender = gender
 	_state = State.STANDING
+	_end_dance()
 	if _body:
 		_body.free()
 	_body = load("res://character/%s/body.fbx" % gender).instantiate()
@@ -95,6 +103,11 @@ func switch_to(gender: String) -> void:
 	mocap.add_animation("idle", _load_animation("idle", Animation.LOOP_LINEAR))
 	for gesture: String in CLIPS[gender]:
 		mocap.add_animation(gesture, _load_animation(gesture, Animation.LOOP_NONE))
+	for dance_name: String in DANCES:
+		if not mocap.has_animation(dance_name):
+			mocap.add_animation(
+				dance_name, load("res://character/%s/animations/%s.res" % [gender, dance_name])
+			)
 	mocap.add_animation("fall", load("res://character/%s/animations/fall.res" % gender))
 	_anim.add_animation_library("mocap", mocap)
 	_anim.animation_finished.connect(_on_animation_finished)
@@ -110,6 +123,7 @@ func fall() -> bool:
 	if _state != State.STANDING:
 		return false
 	_state = State.FALLEN
+	_end_dance()
 	_gaze.active = false
 	_anim.stop(true)
 	_anim.play(FALL, 0.08)
@@ -117,7 +131,12 @@ func fall() -> bool:
 
 
 func _on_animation_finished(animation: StringName) -> void:
+	if _dance and _repeats_left > 0:
+		_repeats_left -= 1
+		_play_clip(_dance, 0.25)
+		return
 	if animation != FALL:
+		_end_dance()
 		_anim.play(IDLE, 0.35)
 		gesture_finished.emit()
 		return
@@ -140,18 +159,38 @@ func play_gesture(gesture: String) -> void:
 		if gesture == "cheer":
 			_state = State.FALLEN_CHEER_PENDING
 		return
-	var clip: Array = CLIPS[_gender][gesture]
+	_end_dance()
 	_anim.stop(true)
-	_anim.play_section("mocap/" + gesture, clip[0], clip[1], 0.15, clip[2])
+	_play_clip(gesture, 0.15)
 
 
-## Cada chamada passa para a dança seguinte. Devolve false se estiver no chão.
-func dance() -> bool:
+func _play_clip(clip_name: String, blend: float) -> void:
+	# As danças de outra origem já vêm cortadas: tocam do começo ao fim.
+	var speed: float = DANCES.get(clip_name, ["", 1, 1.0])[2]
+	var clip: Array = CLIPS[_gender].get(clip_name, [0.0, -1.0, speed])
+	_anim.play_section("mocap/" + clip_name, clip[0], clip[1], blend, clip[2])
+
+
+## Devolve false se estiver no chão.
+func dance(dance_name: String) -> bool:
 	if _state != State.STANDING:
 		return false
-	play_gesture(DANCES[_next_dance])
-	_next_dance = (_next_dance + 1) % DANCES.size()
+	play_gesture(dance_name)
+	_dance = dance_name
+	_repeats_left = DANCES[dance_name][1] - 1
 	return true
+
+
+func stop_dancing() -> void:
+	if _dance:
+		_end_dance()
+		_anim.play(IDLE, 0.35)
+
+
+func _end_dance() -> void:
+	if _dance:
+		_dance = ""
+		dance_stopped.emit()
 
 
 func look_toward(point: Vector2) -> void:

@@ -4,12 +4,13 @@ O texto de cada versão vira a página dela em Releases.
 
 ## 1.10
 
-- Botão Dançar: três danças para cada personagem; cada toque passa para a próxima.
+- Botão Dançar com seis danças, cada uma com a música dela: galinha, russa, charleston, moonwalk, lambada e balada.
 - Fantasias novas: abelha e vaquinha.
+- Fada com vestido de cetim, renda e tule.
 - Com fantasia, a roupa não aparece mais por baixo.
 - Trocar de fantasia trava bem menos.
 - O corpo balança conforme o lado do toque e o tronco acompanha o dedo.
-- O grito do hurra aparece antes da torcida, em vez de disputar com ela.
+- Hurra com voz de homem ou de mulher, conforme o personagem, e na frente da torcida.
 
 ## 1.9
 

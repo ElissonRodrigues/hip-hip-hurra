@@ -2,6 +2,10 @@ extends Node3D
 ## Liga as partes do jogo: cada uma avisa por sinais e só este arquivo conhece todas.
 
 const PREFERENCES := "user://preferences.cfg"
+const CHEERS := {
+	"male": preload("res://audio/cheer_male.ogg"),
+	"female": preload("res://audio/cheer_female.ogg"),
+}
 const TAP_SLOP := 30.0  # menos que isso é toque, mais que isso é arrastar
 
 var preferences_path := PREFERENCES  # os testes usam outro arquivo
@@ -28,6 +32,8 @@ func _ready() -> void:
 	_wardrobe = Wardrobe.new(preferences_path)
 	_character.switch_to(_wardrobe.gender)
 	_character.dress(_wardrobe.look())
+	%CheerSound.stream = CHEERS[_wardrobe.gender]
+	_character.dance_stopped.connect(%Music.stop)
 	_character.gesture_finished.connect(func() -> void: _title.text = "Hip hip...")
 	_scenery.switch_to(_wardrobe.selected("background"))
 
@@ -36,7 +42,14 @@ func _ready() -> void:
 	_style_panel.change_requested.connect(_change_style)
 	_style_panel.closed.connect(_set_style_panel_open.bind(false))
 	%StyleButton.pressed.connect(_set_style_panel_open.bind(true))
-	%DanceButton.pressed.connect(_dance)
+	%DanceButton.toggled.connect(func(open: bool) -> void: %DanceMenu.visible = open)
+	for dance: String in Character.DANCES:
+		var option := Button.new()
+		option.text = Character.DANCES[dance][0]
+		option.custom_minimum_size.y = 100
+		option.theme_type_variation = &"SideButton"
+		option.pressed.connect(_dance.bind(dance))
+		%DanceMenu.add_child(option)
 	(%FemaleButton if _wardrobe.gender == "female" else %MaleButton).button_pressed = true
 	%MaleButton.pressed.connect(_select_gender.bind("male"))
 	%FemaleButton.pressed.connect(_select_gender.bind("female"))
@@ -99,9 +112,13 @@ func _react_to_tap(point: Vector2) -> void:
 		_character.sway_from(point)
 
 
-func _dance() -> void:
-	if _character.dance():
-		_title.text = "Dançando!"
+func _dance(dance: String) -> void:
+	%DanceButton.button_pressed = false
+	if not _character.dance(dance):
+		return
+	_title.text = Character.DANCES[dance][0] + "!"
+	%Music.stream = load("res://audio/%s.ogg" % dance)
+	%Music.play()
 
 
 func _on_knocked() -> void:
@@ -118,6 +135,7 @@ func _select_gender(gender: String) -> void:
 		return
 	_character.switch_to(gender)
 	_character.dress(_wardrobe.look())
+	%CheerSound.stream = CHEERS[gender]
 	_style_panel.show_names(_wardrobe.names())
 	_title.text = "Hip hip..."
 	if not _style_panel.visible:
@@ -143,6 +161,7 @@ func _change_style(row: String, direction: int) -> void:
 func _set_style_panel_open(open: bool) -> void:
 	if open:
 		_voice.stop_listening()
+		%DanceButton.button_pressed = false
 	else:
 		_character.rotation.y = 0.0
 	_style_panel.visible = open
@@ -170,7 +189,10 @@ func _on_text_changed(text: String) -> void:
 
 func _show_listening(text: String, listening: bool) -> void:
 	if listening:
-		%CheerSound.stop()  # para o microfone não ouvir a torcida
+		%CheerSound.stop()  # para o microfone não ouvir a torcida nem a música
+		if %Music.playing:
+			_character.stop_dancing()
+			_title.text = "Hip hip..."
 	_microphone.accessibility_name = "Parar de ouvir" if listening else "Falar"
 	_microphone.theme_type_variation = &"ListeningButton" if listening else &"TalkButton"
 	_status.text = text

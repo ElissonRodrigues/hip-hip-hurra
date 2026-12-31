@@ -87,7 +87,7 @@ const COSTUMES := {
 	"cow": "Vaquinha",
 }
 # Toda fantasia cobre o corpo inteiro. As de pelúcia têm capuz.
-const FAIRY_COLOR := Color(0.93, 0.62, 0.86)
+const FAIRY_COLOR := Color(0.8, 0.3, 0.52)
 const PLUSH_COLORS := {
 	"unicorn": Color(0.8, 0.76, 0.84),
 	"bear": Color(0.42, 0.24, 0.12),

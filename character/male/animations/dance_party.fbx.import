@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b2okjoq70iddh"
-path="res://.godot/imported/dance_cool.fbx-30a18453f6c7101a0e21fbd594e11d65.scn"
+uid="uid://bega7nx2pgcvp"
+path="res://.godot/imported/dance_party.fbx-a672c105478a076140e954e52437e3c3.scn"
 
 [deps]
 
-source_file="res://character/female/animations/dance_cool.fbx"
-dest_files=["res://.godot/imported/dance_cool.fbx-30a18453f6c7101a0e21fbd594e11d65.scn"]
+source_file="res://character/male/animations/dance_party.fbx"
+dest_files=["res://.godot/imported/dance_party.fbx-a672c105478a076140e954e52437e3c3.scn"]
 
 [params]
 

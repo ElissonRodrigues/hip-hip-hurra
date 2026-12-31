@@ -130,19 +130,50 @@ func _test_touch(game: Node) -> void:
 func _test_dance(game: Node) -> void:
 	var anim: AnimationPlayer = game._character._anim
 	var button: Button = game.get_node("%DanceButton")
-	var dances: Array[String] = []
+	var menu: Control = game.get_node("%DanceMenu")
+	var music: AudioStreamPlayer = game.get_node("%Music")
 	for i in Character.DANCES.size():
-		button.pressed.emit()
-		dances.append(anim.current_animation)
+		var dance: String = Character.DANCES.keys()[i]
+		button.button_pressed = true
+		_check("o botão abre o menu", menu.visible)
+		menu.get_child(i).pressed.emit()
+		_check(
+			"escolher %s dança com a música dela" % dance,
+			(
+				anim.current_animation == "mocap/" + dance
+				and music.playing
+				and music.stream.resource_path.get_file() == dance + ".ogg"
+				and not menu.visible
+			)
+		)
+		var turns := 0
+		while anim.current_animation == "mocap/" + dance and turns < 10:
+			anim.advance(60.0)
+			turns += 1
+		_check(
+			"%s repete, acaba e a música para" % dance,
+			(
+				turns == Character.DANCES[dance][1]
+				and anim.current_animation == Character.IDLE
+				and not music.playing
+				and game._title.text == "Hip hip..."
+			)
+		)
+	game._dance("dance_russian")
+	game._character.play_gesture("head")
+	_check("tocar no personagem para a música", not music.playing)
+	game._dance("dance_russian")
+	game._show_listening("", true)
 	_check(
-		"cada toque no botão muda a dança",
-		dances == Character.DANCES.map(func(dance: String) -> String: return "mocap/" + dance)
+		"o microfone para a dança", not music.playing and anim.current_animation == Character.IDLE
 	)
-	anim.advance(60.0)
-	_check(
-		"a dança acaba e ele volta a esperar",
-		anim.current_animation == Character.IDLE and game._title.text == "Hip hip..."
-	)
+	game._show_listening("", false)
+	for gender: String in ["male", "female"]:
+		game._select_gender(gender)
+		_check(
+			"o hurra tem a voz do personagem",
+			game.get_node("%CheerSound").stream.resource_path.ends_with("cheer_%s.ogg" % gender)
+		)
 
 
 ## Encosta o dedo, arrasta e, se `lift`, solta.

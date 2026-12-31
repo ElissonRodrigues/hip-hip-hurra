@@ -6,6 +6,7 @@ extends RefCounted
 const HEAD_SHADER := preload("res://character/head.gdshader")
 const STRANDS_SHADER := preload("res://character/strands.gdshader")
 const PLUSH_SHADER := preload("res://adornments/plush.gdshader")
+const FAIRY_SHADER := preload("res://adornments/fairy.gdshader")
 
 var _gender: String
 var _skeleton: Skeleton3D
@@ -121,7 +122,20 @@ func _add_body(outfit: String, costume: String) -> void:
 		_add_surface(model, "_mittens").material_override = body.material_override
 	else:
 		_add_surface(model, "_hands").material_override = _body_skin()
-		body.material_override = PartFactory.new().matte(Catalog.FAIRY_COLOR)
+		body.material_override = _material(
+			FAIRY_SHADER,
+			{
+				satin = Catalog.FAIRY_COLOR,
+				shoulder = _place("Bip01 L UpperArm"),
+				wrist = _place("Bip01 L Hand"),
+			}
+		)
+
+
+## Onde o osso fica no corpo em repouso: lado e altura.
+func _place(bone: String) -> Vector2:
+	var origin := _skeleton.get_bone_global_rest(_skeleton.find_bone(bone)).origin
+	return Vector2(origin.x, origin.y)
 
 
 ## Material do corpo original, que tem a pele das mãos.

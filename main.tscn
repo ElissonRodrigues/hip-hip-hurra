@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://main.gd" id="1"]
 [ext_resource type="Script" path="res://character/character.gd" id="2"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="3"]
-[ext_resource type="AudioStream" path="res://audio/cheer.ogg" id="4"]
+[ext_resource type="AudioStream" path="res://audio/cheer_male.ogg" id="4"]
 [ext_resource type="AudioStream" path="res://audio/fall.ogg" id="5"]
 [ext_resource type="Script" path="res://scenery/scenery.gd" id="6"]
 [ext_resource type="Shader" path="res://scenery/panorama.gdshader" id="7"]
@@ -102,6 +102,10 @@ script = ExtResource("2")
 [node name="CheerSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("4")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -4.0
 
 [node name="FallSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
@@ -320,6 +324,24 @@ text = "Dançar"
 icon = ExtResource("13")
 icon_alignment = 1
 vertical_icon_alignment = 0
+toggle_mode = true
+
+[node name="DanceMenu" type="VBoxContainer" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -580.0
+offset_top = -1200.0
+offset_right = -250.0
+offset_bottom = -552.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3")
+theme_override_constants/separation = 12
 
 [node name="StylePanel" type="PanelContainer" parent="Screen"]
 unique_name_in_owner = true

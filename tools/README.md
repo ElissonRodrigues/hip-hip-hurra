@@ -17,3 +17,7 @@ Nada desta pasta vai para o APK.
 - `generate_fall.gd`: animação de queda.
 - `costume/`: macacão das fantasias (`character/*/costume.res`), feito do corpo de cada personagem.
   Precisa de numpy, scipy e scikit-image: `PYTHON=<python com elas> godot --headless --path . -s tools/costume/mesh.gd`.
+- `dances/retarget.gd`: danças (`character/*/animations/dance_*.res`), das gravações da CMU em `character/CREDITS-CMU.md`.
+  Uma gravação serve para todos os personagens. Dança nova: uma linha em `DANCES` do script, uma em `DANCES` de
+  `character/character.gd` e a música em `audio/`.
+  Baixar os `.bvh` citados no script: `BVH=<pasta deles> godot --headless --path . -s tools/dances/retarget.gd`.
