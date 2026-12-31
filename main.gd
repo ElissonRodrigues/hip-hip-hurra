@@ -2,6 +2,7 @@ extends Node3D
 ## Liga as partes do jogo: cada uma avisa por sinais e só este arquivo conhece todas.
 
 const PREFERENCES := "user://preferences.cfg"
+const RACE_MUSIC := "dance_charleston"
 const TAP_SLOP := 30.0  # menos que isso é toque, mais que isso é arrastar
 
 var preferences_path := PREFERENCES  # os testes usam outro arquivo
@@ -10,6 +11,7 @@ var _score := 0
 var _finger_down := false
 var _dragging := false
 var _touch_start := Vector2.ZERO
+var _race: Race
 
 @onready var _character: Character = $Character
 @onready var _scenery: Scenery = $Scenery
@@ -37,6 +39,7 @@ func _ready() -> void:
 	_style_panel.change_requested.connect(_change_style)
 	_style_panel.closed.connect(_set_style_panel_open.bind(false))
 	%StyleButton.pressed.connect(_set_style_panel_open.bind(true))
+	%RaceButton.pressed.connect(_open_race)
 	%DanceButton.toggled.connect(func(open: bool) -> void: %DanceMenu.visible = open)
 	for dance: String in Character.DANCES:
 		var option := Button.new()
@@ -61,7 +64,9 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if _style_panel.visible:
+		if _race:
+			_close_race()
+		elif _style_panel.visible:
 			_set_style_panel_open(false)
 		else:
 			get_tree().quit()
@@ -112,12 +117,48 @@ func _dance(dance: String) -> void:
 	if not _character.dance(dance):
 		return
 	_title.text = Character.DANCES[dance][0] + "!"
-	%Music.stream = load("res://audio/%s.ogg" % dance)
+	_play_music(dance)
+
+
+func _play_music(song: String) -> void:
+	%Music.stream = load("res://audio/%s.ogg" % song)
 	%Music.play()
 
 
+func _open_race() -> void:
+	if not _character.is_standing():
+		return
+	_voice.stop_listening()
+	%DanceButton.button_pressed = false
+	_race = load("res://race/race.tscn").instantiate()
+	_race.won.connect(_cheer)
+	_race.closed.connect(_close_race)
+	add_child(_race)
+	_race.open(_character)
+	_scenery.switch_to(Scenery.FIELD)
+	_show_main_screen(false)
+	_play_music(RACE_MUSIC)
+
+
+func _close_race() -> void:
+	_race.release()
+	_race.queue_free()
+	_race = null
+	%Music.stop()
+	_camera.make_current()
+	_scenery.switch_to(_wardrobe.selected("background"))
+	_show_main_screen(true)
+	_title.text = "Hip hip..."
+
+
+func _show_main_screen(shown: bool) -> void:
+	$Screen.visible = shown
+	$Scenery/Ground.visible = shown and $Scenery/Ground.visible  # a pista traz o próprio chão
+	set_process_unhandled_input(shown)
+
+
 func _on_knocked() -> void:
-	if not _character.fall():
+	if _race or not _character.fall():
 		return
 	_set_style_panel_open(false)
 	_title.text = "Ai!"
@@ -159,7 +200,9 @@ func _set_style_panel_open(open: bool) -> void:
 	else:
 		_character.rotation.y = 0.0
 	_style_panel.visible = open
-	for node: Control in [_title, _text_input, _status, _microphone, %StyleButton, %DanceButton]:
+	for node: Control in [
+		_title, _text_input, _status, _microphone, %StyleButton, %DanceButton, %RaceButton
+	]:
 		node.visible = not open
 	_camera.move_to(GameCamera.BODY if open else GameCamera.GAME)
 

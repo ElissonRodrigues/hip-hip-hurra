@@ -82,6 +82,7 @@ var _state := State.STANDING
 var _last_recovery := ""
 var _dance := ""
 var _repeats_left := 0
+var _rider: Rider
 
 
 func switch_to(gender: String) -> void:
@@ -116,6 +117,10 @@ func switch_to(gender: String) -> void:
 
 func dress(look: Dictionary) -> void:
 	_appearance.dress(look)
+
+
+func is_standing() -> bool:
+	return _state == State.STANDING
 
 
 ## Cai de costas e se levanta. Devolve false se já estiver no chão.
@@ -191,6 +196,21 @@ func _end_dance() -> void:
 	if _dance:
 		_dance = ""
 		dance_stopped.emit()
+
+
+## Passa a dirigir `vehicle`; null volta a ficar de pé.
+func ride(vehicle: Vehicle) -> Rider:
+	if _rider:
+		_rider.free()
+		_rider = null
+		_skeleton.reset_bone_poses()
+	if vehicle:
+		_end_dance()
+		_anim.play(IDLE)
+		_rider = Rider.new()
+		_rider.vehicle = vehicle
+		_skeleton.add_child(_rider)
+	return _rider
 
 
 func look_toward(point: Vector2) -> void:

@@ -47,6 +47,7 @@ Cada pasta reúne o código e os arquivos de uma parte do jogo, como recomenda a
 | `adornments/` | Joias, acessórios, fantasias e maquiagens. |
 | `wardrobe/` | Regras e lista de opções de estilo. Não conhece a tela nem o 3D. |
 | `scenery/` | Fundos, luzes e câmera. |
+| `race/` | Minijogo de corrida: pista, veículos e a pose de quem dirige. |
 | `voice/` | "Hip hip" falado e digitado. |
 | `ui/` | Painel de estilo, tema, fonte e ícones. |
 | `audio/` | Sons. |

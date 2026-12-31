@@ -57,6 +57,7 @@ run_test() { # nome do teste, última linha esperada
 run_test test_hip_hip "ok"
 run_test test_voice "voice ok"
 run_test test_wardrobe "wardrobe ok"
+run_test test_race "race ok"
 if [ "${1:-}" = test ]; then exit; fi
 
 # Sem outra chave indicada, usa a de depuração deste computador: serve para instalar direto, não para a Play Store.
