@@ -85,6 +85,7 @@ const COSTUMES := {
 	"bear": "Urso",
 	"bee": "Abelha",
 	"cow": "Vaquinha",
+	"dinosaur": "Dinossauro",
 }
 # Toda fantasia cobre o corpo inteiro. As de pelúcia têm capuz.
 const FAIRY_COLOR := Color(0.8, 0.3, 0.52)
@@ -93,6 +94,7 @@ const PLUSH_COLORS := {
 	"bear": Color(0.42, 0.24, 0.12),
 	"bee": Color(0.98, 0.72, 0.08),
 	"cow": Color(0.88, 0.86, 0.83),
+	"dinosaur": Color(0.22, 0.55, 0.2),
 }
 # Desenho da pelúcia: listras com esta largura em metros, ou manchas.
 const PLUSH_PATTERNS := {

@@ -70,6 +70,8 @@ func costume(type: String, gender: String) -> void:
 			_cow()
 			if gender == "female":
 				_udder()
+		"dinosaur":
+			_dinosaur()
 	_merge_parts()
 
 
@@ -490,6 +492,100 @@ func _udder() -> void:
 			var end := root + Vector3(side * 0.012, -0.03, 0.032)
 			_rod(belly, 0.013, pink, root, end)
 			_ball(belly, 0.0145, tip, end)
+
+
+func _dinosaur() -> void:
+	var green: Color = Catalog.PLUSH_COLORS.dinosaur
+	var skin := _factory.plush(green)
+	var light := _factory.plush(Color(0.78, 0.85, 0.45))
+	var ivory := _factory.matte(Color(0.97, 0.95, 0.86))
+	var bone := _attach_to_bone("Bip01 Head")
+	var center := _hood(bone, green)
+	# Focinho por cima da testa, com os dentes em volta do rosto.
+	_ball(bone, 0.085, skin, center + Vector3(0, 0.15, 0.1)).scale = Vector3(1.1, 0.62, 1.15)
+	for side: float in [1.0, -1.0]:
+		var eye := center + Vector3(side * 0.062, 0.2, 0.045)
+		_ball(bone, 0.034, skin, eye + Vector3(0, 0, -0.012))
+		_ball(bone, 0.027, ivory, eye)
+		_ball(bone, 0.014, _factory.metal(BLACK), eye + Vector3(side * 0.004, 0.003, 0.019))
+		_ball(bone, 0.007, _factory.matte(BLACK), center + Vector3(side * 0.03, 0.178, 0.182))
+	for i in 9:
+		var a := PI / 2 + (i - 4) * 0.27
+		var place := center + _hood_point(deg_to_rad(132.0), a)
+		_spike(bone, ivory, place + Vector3(0, 0, 0.012), Vector3(0, -0.032, 0), 0.011)
+	for i in 5:
+		var a := lerpf(0.0, -1.9, i / 4.0)
+		var way := Vector3(0, cos(a), sin(a))
+		_plate(bone, center + way * Vector3(0, 0.16, 0.148), way, 0.06)
+	for spot: Array in [["Bip01 Spine2", 0.06], ["Bip01 Spine1", 0.05], ["Bip01 Spine", 0.05]]:
+		var place := _bone_point(spot[0]) + Vector3(0, spot[1], -0.12)
+		_plate(_attach_to_bone(spot[0]), place, Vector3(0, 0.25, -1).normalized(), 0.1)
+	var belly := _bone_point("Bip01 Spine") + Vector3(0, 0.09, 0.115)
+	_ball(_attach_to_bone("Bip01 Spine"), 0.15, light, belly).scale = Vector3(0.82, 1.2, 0.58)
+	_dinosaur_tail(skin)
+	for side: String in ["L", "R"]:
+		var foot := _attach_to_bone("Bip01 %s Toe0" % side)
+		var toe := _bone_point("Bip01 %s Toe0" % side)
+		var ahead := (toe - _bone_point("Bip01 %s Foot" % side)) * Vector3(1, 0, 1)
+		ahead = ahead.normalized()
+		for i: int in [-1, 0, 1]:
+			var place := (
+				toe + ahead * (0.075 - 0.012 * absi(i)) + ahead.cross(Vector3.UP) * 0.024 * i
+			)
+			place.y = 0.024
+			_spike(foot, ivory, place, ahead * 0.045 + Vector3(0, -0.012, 0), 0.013)
+
+
+## Rabo grosso que desce e empina na ponta, com placas em cima.
+func _dinosaur_tail(skin: Material) -> void:
+	const RINGS := 14
+	const SIDES := 16
+	var hips := _attach_to_bone("Bip01 Pelvis")
+	var root := _bone_point("Bip01 Pelvis") + Vector3(0, 0.02, -0.03)
+	var curve := Curve3D.new()
+	curve.add_point(root, Vector3.ZERO, Vector3(0, -0.05, -0.22))
+	curve.add_point(root + Vector3(0, -0.24, -0.72), Vector3(0, -0.06, 0.26))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for ring in RINGS + 1:
+		var t := ring / float(RINGS)
+		var along := t * curve.get_baked_length()
+		var frame := curve.sample_baked_with_rotation(along)
+		var radius := 0.145 * pow(1.0 - t, 0.8) + 0.002
+		for side in SIDES + 1:
+			var a := TAU * side / SIDES
+			st.set_uv(Vector2(side / float(SIDES), t))
+			st.add_vertex(frame * (Vector3(sin(a), cos(a), 0) * radius))
+		if ring in [4, 6, 8, 10, 12]:
+			var up := frame.basis.y
+			_plate(hips, frame.origin + up * radius * 0.85, up, 0.1 * (1.0 - 0.6 * t))
+	for ring in RINGS:
+		for side in SIDES:
+			var i := ring * (SIDES + 1) + side
+			for k: int in [i, i + 1, i + SIDES + 1, i + 1, i + SIDES + 2, i + SIDES + 1]:
+				st.add_index(k)
+	st.generate_normals()
+	_add_part(hips, st.commit(), skin, Vector3.ZERO, Vector3.ZERO)
+
+
+## Placa triangular das costas, no meio do corpo, apontada para `way`.
+func _plate(parent: Node3D, place: Vector3, way: Vector3, size: float) -> void:
+	var plate := PrismMesh.new()
+	plate.size = Vector3(size * 1.1, size, 0.022)
+	var node := _add_part(parent, plate, _factory.plush(Color(1, 0.55, 0.12)), place, Vector3.ZERO)
+	node.position += way * size * 0.3
+	node.basis = Basis(way.cross(Vector3.RIGHT), way, Vector3.RIGHT)
+
+
+func _spike(parent: Node3D, material: Material, base: Vector3, way: Vector3, radius: float) -> void:
+	var cone := CylinderMesh.new()
+	cone.top_radius = 0.0
+	cone.bottom_radius = radius
+	cone.height = way.length()
+	cone.radial_segments = 8
+	cone.rings = 0
+	var node := _add_part(parent, cone, material, base + way / 2, Vector3.ZERO)
+	node.quaternion = Quaternion(Vector3.UP, way.normalized())
 
 
 func _unicorn() -> void:
