@@ -2,3 +2,4 @@
 android/
 *.aar
 *.apk
+__pycache__/

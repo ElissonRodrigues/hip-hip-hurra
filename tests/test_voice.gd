@@ -39,6 +39,7 @@ func _run_tests() -> void:
 	var voice: Voice = game._voice
 	voice.attach_plugin(plugin)
 	_check("começa sentindo batidas", plugin.requests == ["startKnockDetection"])
+	await _test_touch(game)
 
 	voice._on_permission_result(Voice.PERMISSION, false)
 	_check(
@@ -88,6 +89,59 @@ func _run_tests() -> void:
 	plugin.free()
 	print("voice ok" if _failures == 0 else "FALHOU")
 	quit(_failures)
+
+
+func _test_touch(game: Node) -> void:
+	await process_frame
+	var character: Character = game._character
+	var skeleton := character._skeleton
+	var bone := skeleton.get_bone_global_pose(skeleton.find_bone("Bip01 Head"))
+	var head: Vector2 = game._camera.unproject_position(skeleton.global_transform * bone.origin)
+	_drag(head, Vector2(10, 0))
+	_check(
+		"toque com o dedo tremendo mexe na cabeça",
+		character._anim.current_animation == "mocap/head"
+	)
+	character._anim.play(Character.IDLE)
+
+	_drag(head, Vector2(200, 0), false)
+	_check("arrastar leva o olhar", character._gaze.following and character.rotation.y == 0.0)
+	_release(head)
+	_check(
+		"soltar para o olhar sem virar toque",
+		not character._gaze.following and character._anim.current_animation == Character.IDLE
+	)
+
+	game._set_style_panel_open(true)
+	_drag(Vector2(300, 600), Vector2(270, 0))
+	var turn := TAU * 270 / root.get_visible_rect().size.x
+	_check(
+		"arrastar com o painel aberto gira",
+		is_equal_approx(character.rotation.y, turn) and not character._gaze.following
+	)
+	game._set_style_panel_open(false)
+
+
+## Encosta o dedo, arrasta e, se `lift`, solta.
+func _drag(from: Vector2, distance: Vector2, lift := true) -> void:
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = from
+	root.push_input(press, true)
+	var motion := InputEventMouseMotion.new()
+	motion.position = from + distance
+	motion.relative = distance
+	root.push_input(motion, true)
+	if lift:
+		_release(from + distance)
+
+
+func _release(point: Vector2) -> void:
+	var release := InputEventMouseButton.new()
+	release.button_index = MOUSE_BUTTON_LEFT
+	release.position = point
+	root.push_input(release, true)
 
 
 func _check(label: String, passed: bool) -> void:

@@ -49,7 +49,6 @@ add_group(
         if "jeff" in f or ("_en_" in f and int(f.split("_")[2][:3]) % 5 == 0)
     ],
 )
-None
 for snr in (30, 12):
     for n, L in C.items():
         s = np.array([score(read_wav(f), rng, snr) for f in L])

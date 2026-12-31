@@ -7,7 +7,7 @@ import java.nio.file.Files;
 
 /**
  * Passa gravações (wav, 16 kHz, mono) pelo detector do app. Uso: HipHipDetectorTest positive
- * negative [count]
+ * negative
  */
 public class HipHipDetectorTest {
     static boolean recognizes(HipHipDetector d, File f) throws Exception {
@@ -33,22 +33,15 @@ public class HipHipDetectorTest {
         HipHipDetector d = new HipHipDetector();
         int errors = 0;
         for (int k = 0; k < 2; k++) {
-            int found = 0;
             File[] files = new File(a[k]).listFiles((p, n) -> n.endsWith(".wav"));
             for (File f : files) {
-                boolean matched = recognizes(d, f);
-                if (matched)
-                    found++;
-                if (matched != (k == 0)) {
+                if (recognizes(d, f) != (k == 0)) {
                     errors++;
-                    if (a.length < 3)
-                        System.err.println("errou: " + f);
+                    System.err.println("errou: " + f);
                 }
             }
-            if (a.length > 2)
-                System.out.println(a[k] + ": reconheceu " + found + " de " + files.length);
         }
-        if (a.length < 3 && errors > 0)
+        if (errors > 0)
             throw new AssertionError(errors + " gravações erradas");
         System.out.println("hip hip ok");
     }
