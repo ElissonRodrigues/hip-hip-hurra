@@ -4,6 +4,7 @@ extends Node3D
 
 # speed: m/s; turn: rapidez para os lados; lean: quanto deita na curva.
 # size: largura e comprimento, para as batidas. room: quanto a câmera recua.
+# cycle: metros por passada completa; hop: altura do pulo.
 # hips, hands, feet: juntas do quadril, do pulso e do tornozelo esquerdos; o lado direito espelha.
 const KINDS := {
 	"formula":
@@ -68,18 +69,69 @@ const KINDS := {
 		hands = Vector3(0.17, 0.92, 0.12),
 		feet = Vector3(0.13, 0.36, 0.36),
 	},
+	"horse":
+	{
+		name = "Cavalo",
+		speed = 18.0,
+		size = Vector2(1.0, 2.8),
+		room = 1.3,
+		turn = 6.0,
+		lean = 0.2,
+		bend = 0.2,
+		cycle = 7.0,
+		hop = 0.12,
+		hips = Vector3(0, 1.5, -0.12),
+		hands = Vector3(0.09, 1.66, 0.34),
+		feet = Vector3(0.36, 0.86, 0.02),
+	},
+	"stilts":
+	{
+		name = "Pernas de pau",
+		speed = 13.0,
+		size = Vector2(0.9, 1.4),
+		room = 1.25,
+		turn = 7.0,
+		lean = 0.2,
+		bend = 0.08,
+		cycle = 5.0,
+		hips = Vector3(0, 1.5, 0),
+	},
+	"pogo":
+	{
+		name = "Pula-pula",
+		speed = 14.0,
+		size = Vector2(0.8, 1.2),
+		room = 1.15,
+		turn = 7.0,
+		lean = 0.25,
+		bend = 0.12,
+		cycle = 11.0,
+		hop = 0.5,
+		hips = Vector3(0, 1.17, -0.14),
+		hands = Vector3(0.2, 1.36, 0.2),
+		feet = Vector3(0.13, 0.48, -0.02),
+	},
 }
 const RUBBER := Color(0.08, 0.08, 0.1)
 const STEEL := Color(0.75, 0.78, 0.82)
 const DARK := Color(0.16, 0.17, 0.22)
 const CRANK := Vector3(0, 0.32, 0.0)
 const CRANK_LENGTH := 0.16
+const DOLL_LEG := 0.4  # coxa e canela do piloto de brinquedo
+const SPRING := 0.12  # quanto a mola do pula-pula cede
+const PEG := 0.72  # altura do apoio na perna de pau
+const GRIP := 1.62  # e de onde a mão segura
 
 var kind: Dictionary
 var _color: Color
 var _wheels: Array[Node3D] = []
 var _wheel_radius := 0.34
 var _crank: Node3D
+var _phase := 0.0  # ângulo da passada
+var _energy := 0.0  # 0 parado, 1 andando
+var _legs: Array[Node3D] = []  # do cavalo ou de pau
+var _spring: Node3D
+var _doll_legs: Array[Node3D] = []
 
 
 func _init(type: String, color: Color) -> void:
@@ -94,9 +146,27 @@ func roll(meters: float) -> void:
 		wheel.rotate_x(meters / _wheel_radius)
 	if _crank:
 		_crank.rotate_x(meters / _wheel_radius * 0.4)
+	if "cycle" in kind:
+		_phase += TAU * meters / kind.cycle
+		_energy = lerpf(_energy, 1.0 if meters > 0.02 else 0.0, 0.1)
+		if kind == KINDS.horse:
+			_gallop()
+		elif kind == KINDS.stilts:
+			for i in 2:
+				_aim(_legs[i], _stilt_tip(1.0 - i * 2.0), _stilt_top(1.0 - i * 2.0))
+		else:  # a ponta fica no chão até a mola esticar toda
+			_spring.position.y = -minf(bounce(), SPRING)
+	_move_doll_legs()
+
+
+## Altura do pulo agora.
+func bounce() -> float:
+	return kind.get("hop", 0.0) * absf(sin(_phase)) * _energy
 
 
 func hand(side: float) -> Vector3:
+	if kind == KINDS.stilts:
+		return _along_stilt(side, GRIP)
 	return kind.hands * Vector3(side, 1, 1)
 
 
@@ -104,6 +174,8 @@ func foot(side: float) -> Vector3:
 	if _crank:
 		var pedal := _crank.basis * Vector3(0, -CRANK_LENGTH * side, 0) + CRANK
 		return pedal + Vector3(side * 0.13, 0.1, -0.07)
+	if kind == KINDS.stilts:
+		return _along_stilt(side, PEG) + Vector3(side * -0.07, 0.1, -0.03)
 	if kind == KINDS.scooter and side < 0:
 		return Vector3(-0.05, 0.27, -0.2)
 	return kind.feet * Vector3(side, 1, 1)
@@ -124,11 +196,144 @@ func add_doll(suit: Color, skin: Color) -> void:
 		var elbow := Rider.joint(shoulder, hand(side), 0.29, 0.29, Vector3(side, -0.6, -0.3))
 		b.tube(suit, shoulder, elbow, 0.055).tube(suit, elbow, hand(side), 0.045)
 		b.ball(DARK, hand(side), Vector3.ONE * 0.06)
-		var hip := hips + Vector3(side * 0.09, 0, 0)
-		var knee := Rider.joint(hip, foot(side), 0.4, 0.4, Vector3(side * 0.25, 0.5, 1))
-		b.tube(DARK, hip, knee, 0.075).tube(DARK, knee, foot(side), 0.055)
-		b.ball(RUBBER, foot(side) + Vector3(0, -0.05, 0.06), Vector3(0.05, 0.05, 0.13))
+		for lower: bool in [false, true]:
+			var leg := Blocks.new()
+			leg.tube(DARK, Vector3.ZERO, Vector3(0, DOLL_LEG, 0), 0.055 if lower else 0.075)
+			if lower:
+				leg.ball(RUBBER, Vector3(0, DOLL_LEG, 0.06), Vector3(0.05, 0.05, 0.13))
+			var node := leg.instance()
+			add_child(node)
+			_doll_legs.append(node)
 	add_child(b.instance())
+	_move_doll_legs()
+
+
+func _move_doll_legs() -> void:
+	for i in _doll_legs.size():
+		var side := 1.0 if i < 2 else -1.0
+		var hip: Vector3 = kind.hips + Vector3(side * 0.09, 0, 0)
+		var ankle := foot(side)
+		var pole := Vector3(side * 0.25, 0.5, 1)
+		var knee := Rider.joint(hip, ankle, DOLL_LEG, DOLL_LEG, pole)
+		if i % 2:
+			_aim(_doll_legs[i], knee, ankle)
+		else:
+			_aim(_doll_legs[i], hip, knee)
+
+
+## Põe o começo da peça em `from`, com o +Y dela apontando para `to`.
+func _aim(part: Node3D, from: Vector3, to: Vector3) -> void:
+	part.transform = Transform3D(Basis(Quaternion(Vector3.UP, (to - from).normalized())), from)
+
+
+func _gallop() -> void:
+	for i in 4:
+		# Dianteiras quase juntas, traseiras meia passada depois.
+		var angle := _phase + (i % 2) * 0.5 + (0.0 if i < 2 else PI * 0.9)
+		_legs[i].rotation.x = sin(angle) * 0.65 * _energy
+		_legs[i].get_child(0).rotation.x = maxf(-cos(angle), 0.0) * 1.2 * _energy
+
+
+func _stilt_tip(side: float) -> Vector3:
+	var angle := _phase + (0.0 if side > 0 else PI)
+	var lift := maxf(cos(angle), 0.0) * 0.16
+	return Vector3(side * 0.24, lift * _energy, sin(angle) * 0.42 * _energy)
+
+
+func _stilt_top(side: float) -> Vector3:
+	return Vector3(side * 0.34, 1.85, 0.2)
+
+
+func _along_stilt(side: float, reach: float) -> Vector3:
+	var tip := _stilt_tip(side)
+	return tip + (_stilt_top(side) - tip).normalized() * reach
+
+
+func _build_horse() -> void:
+	var coat := Color(0.5, 0.27, 0.13)
+	var mane := Color(0.13, 0.07, 0.05)
+	var muzzle := Vector3(0, 1.64, 1.36)
+	var b := Blocks.new()
+	b.ball(coat, Vector3(0, 1.12, 0), Vector3(0.27, 0.29, 0.7))
+	b.ball(coat, Vector3(0, 1.17, 0.46), Vector3(0.25, 0.32, 0.31))
+	b.ball(coat, Vector3(0, 1.17, -0.46), Vector3(0.28, 0.31, 0.34))
+	var nape := Vector3(0, 1.93, 0.98)
+	var neck := Vector3(0, 1.28, 0.55)
+	b.cone(coat, (neck + nape) / 2, (nape - neck).normalized(), 0.21, 0.11, 0.78)
+	b.ball(coat, nape, Vector3(0.115, 0.13, 0.14))
+	b.tube(coat, nape + Vector3(0, -0.03, 0.05), muzzle, 0.085)
+	b.ball(mane.lightened(0.12), muzzle + Vector3(0, -0.01, 0.03), Vector3(0.085, 0.085, 0.08))
+	b.ball(Color.WHITE, Vector3(0, 1.86, 1.17), Vector3(0.035, 0.09, 0.09))
+	for i in 9:
+		var place := (
+			neck.lerp(nape, i / 8.0) + Vector3(0, 0.12, -0.13).lerp(Vector3(0, 0.13, 0), i / 8.0)
+		)
+		b.ball(mane, place, Vector3(0.045, 0.1, 0.09))
+	for side: float in [1.0, -1.0]:
+		var ear := nape + Vector3(side * 0.065, 0.15, -0.02)
+		b.cone(coat, ear, Vector3(side * 0.2, 1, 0).normalized(), 0.04, 0.005, 0.14)
+		b.ball(RUBBER, nape + Vector3(side * 0.1, 0.0, 0.09), Vector3(0.02, 0.028, 0.028))
+		var hands := hand(side)
+		b.tube(DARK, muzzle + Vector3(side * 0.08, 0.05, -0.05), hands, 0.011)
+		var stirrup: Vector3 = kind.feet * Vector3(side, 1, 1)
+		b.tube(DARK, Vector3(side * 0.26, 1.36, -0.08), stirrup + Vector3(0, 0.03, 0.03), 0.014)
+		b.box(STEEL, stirrup + Vector3(0, -0.11, 0.06), Vector3(0.12, 0.02, 0.07))
+	b.ball(_color, Vector3(0, 1.17, -0.12), Vector3(0.295, 0.28, 0.3))
+	b.ball(DARK, Vector3(0, 1.42, -0.14), Vector3(0.17, 0.06, 0.27))
+	b.ball(DARK, Vector3(0, 1.48, 0.1), Vector3(0.05, 0.09, 0.05))
+	b.tube(mane, Vector3(0, 1.32, -0.74), Vector3(0, 1.18, -0.98), 0.06)
+	b.tube(mane, Vector3(0, 1.18, -0.98), Vector3(0, 0.68, -1.06), 0.075)
+	add_child(b.instance())
+	for i in 4:
+		var side := 1.0 if i % 2 == 0 else -1.0
+		var upper := Blocks.new()
+		upper.tube(coat, Vector3.ZERO, Vector3(0, -0.45, 0), 0.085)
+		var leg := upper.instance()
+		leg.position = Vector3(side * 0.16, 1.0, 0.46 if i < 2 else -0.5)
+		var lower := Blocks.new()
+		lower.tube(coat, Vector3.ZERO, Vector3(0, -0.4, 0), 0.055)
+		lower.tube(Color.WHITE, Vector3(0, -0.3, 0), Vector3(0, -0.42, 0), 0.057)
+		lower.cone(RUBBER, Vector3(0, -0.5, 0.01), Vector3.UP, 0.085, 0.06, 0.1)
+		var shin := lower.instance()
+		shin.position.y = -0.45
+		leg.add_child(shin)
+		add_child(leg)
+		_legs.append(leg)
+
+
+func _build_stilts() -> void:
+	for side: float in [1.0, -1.0]:
+		var b := Blocks.new()
+		b.tube(Color(0.72, 0.5, 0.26), Vector3(0, 0.03, 0), Vector3(0, 1.95, 0), 0.03)
+		b.tube(RUBBER, Vector3(0, 0.035, 0), Vector3(0, 0.08, 0), 0.036)
+		for y: float in [0.3, 0.45, 1.3]:
+			b.cone(_color, Vector3(0, y, 0), Vector3.UP, 0.034, 0.034, 0.08)
+		b.box(_color, Vector3(-side * 0.08, PEG, 0.02), Vector3(0.15, 0.05, 0.2))
+		var stilt := b.instance()
+		add_child(stilt)
+		_legs.append(stilt)
+		_aim(stilt, _stilt_tip(side), _stilt_top(side))
+
+
+func _build_pogo() -> void:
+	var b := Blocks.new()
+	b.tube(_color, Vector3(0, 0.42, 0), Vector3(0, 1.3, 0.14), 0.04)
+	b.tube(DARK, Vector3(-0.24, 0.36, 0), Vector3(0.24, 0.36, 0), 0.028)
+	b.cone(_color, Vector3(0, 0.38, 0), Vector3.UP, 0.075, 0.075, 0.05)
+	_handlebar(b, Vector3(0, 1.28, 0.14), 0.2)
+	add_child(b.instance())
+	var low := Blocks.new()
+	low.tube(STEEL, Vector3(0, 0.06, 0), Vector3(0, 0.45, 0), 0.02)
+	low.cone(RUBBER, Vector3(0, 0.035, 0), Vector3.UP, 0.06, 0.045, 0.07)
+	for i in 6:
+		var coil := TorusMesh.new()
+		coil.inner_radius = 0.04
+		coil.outer_radius = 0.062
+		coil.rings = 16
+		coil.ring_segments = 6
+		low.add(coil, STEEL, Vector3(0, 0.1 + i * 0.045, 0), Basis(Vector3.RIGHT, 0.2))
+	_spring = low.instance()
+	add_child(_spring)
 
 
 func _build_bicycle() -> void:

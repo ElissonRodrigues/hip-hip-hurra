@@ -315,7 +315,7 @@ func _place_everything(delta: float) -> void:
 	drift += _circuit.curvature(distance) * _speed * 3.0
 	var tilt := clampf(drift / 6.0, -1.0, 1.0)
 	var smooth := 1.0 - exp(-10.0 * delta)
-	_vehicle.position = Vector3(_side, 0, 0)
+	_vehicle.position = Vector3(_side, _vehicle.bounce(), 0)
 	_vehicle.rotation.z = lerpf(_vehicle.rotation.z, -tilt * _vehicle.kind.lean, smooth)
 	_vehicle.rotation.y = lerpf(_vehicle.rotation.y, tilt * 0.2, smooth)
 	_vehicle.roll(_speed * delta)
@@ -324,7 +324,11 @@ func _place_everything(delta: float) -> void:
 	_circuit.transform = _circuit.frame(distance).inverse()
 	for rival in _rivals:
 		rival.node.transform = _circuit.frame(rival.distance, rival.side)
-		rival.node.visible = state != State.CHOOSING
+		rival.node.position.y += rival.node.bounce()
+		# Na chegada, ninguém para entre a câmera e quem correu.
+		var ahead: float = rival.distance - distance
+		var is_in_front := state == State.FINISHED and ahead > 2.0 and ahead < 9.0
+		rival.node.visible = state != State.CHOOSING and not is_in_front
 
 	var follow := Vector3(_side * (0.75 if _shot == CHASE else 1.0), 0, 0)
 	var near := 1.0 if delta == 0.0 else 1.0 - exp(-4.0 * delta)
