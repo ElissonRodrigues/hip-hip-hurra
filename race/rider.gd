@@ -35,13 +35,14 @@ func _process_modification_with_delta(_delta: float) -> void:
 		var name_start := "L " if side > 0 else "R "
 		var up := Vector3(side * 0.42, 2.0, -0.02) + Vector3(0, start.y, start.z)
 		var hand := vehicle.hand(side).lerp(up, cheer) - start
-		var elbow := Vector3(side, -0.6, -0.3).lerp(Vector3(side, 0, 0.3), cheer)
+		var elbow := vehicle.elbow(side).lerp(Vector3(side, 0, 0.3), cheer)
 		_limb(skeleton, name_start, ["UpperArm", "Forearm", "Hand"], hand, elbow)
 		var knee := Vector3(side * 0.25, 0.5, 1)
 		_limb(skeleton, name_start, ["Thigh", "Calf", "Foot"], vehicle.foot(side) - start, knee)
 		var foot := _bone(name_start + "Foot")
 		var pose := skeleton.get_bone_global_pose(foot)
-		pose.basis = skeleton.get_bone_global_rest(foot).basis
+		var pitch := Basis(Vector3.RIGHT, vehicle.foot_pitch(side))
+		pose.basis = pitch * skeleton.get_bone_global_rest(foot).basis
 		skeleton.set_bone_global_pose(foot, pose)
 
 

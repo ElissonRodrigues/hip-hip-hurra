@@ -118,16 +118,13 @@ const KINDS := {
 	{
 		name = "Chinelo",
 		speed = 15.0,
-		size = Vector2(1.0, 2.2),
-		room = 1.1,
-		turn = 7.0,
-		lean = 0.25,
-		bend = 0.15,
-		cycle = 6.0,
-		hop = 0.28,
-		hips = Vector3(0, 0.4, -0.62),
-		hands = Vector3(0.3, 0.68, -0.1),
-		feet = Vector3(0.17, 0.37, 0.14),
+		size = Vector2(0.8, 1.2),
+		turn = 8.0,
+		lean = 0.2,
+		bend = 0.2,
+		cycle = 4.6,
+		hop = 0.07,
+		hips = Vector3(0, 0.92, 0),
 	},
 	"stilts":
 	{
@@ -164,6 +161,7 @@ const CRANK := Vector3(0, 0.32, 0.0)
 const CRANK_LENGTH := 0.16
 const DOLL_LEG := 0.4  # coxa e canela do piloto de brinquedo
 const SPRING := 0.12  # quanto a mola do pula-pula cede
+const SOLE := 0.05  # altura da sola do chinelo
 const PEG := 0.72  # altura do apoio na perna de pau
 const GRIP := 1.62  # e de onde a mão segura
 
@@ -202,6 +200,8 @@ func roll(meters: float) -> void:
 			_strut()
 		elif kind == KINDS.frog:
 			_leap()
+		elif kind == KINDS.flipflop:
+			_flap()
 		elif kind == KINDS.stilts:
 			for i in 2:
 				_aim(_legs[i], _stilt_tip(1.0 - i * 2.0), _stilt_top(1.0 - i * 2.0))
@@ -215,17 +215,25 @@ func bounce() -> float:
 	return kind.get("hop", 0.0) * absf(sin(_phase)) * _energy
 
 
-## Quanto empina agora: o chinelo sai batendo na pista; o sapo sobe de nariz para cima.
+## Quanto empina agora: o sapo sobe de nariz para cima.
 func pitch() -> float:
 	if kind == KINDS.frog:
 		return -cos(_phase) * signf(sin(_phase)) * 0.3 * _energy
-	return -sin(_phase * 2.0) * 0.16 * _energy if kind == KINDS.flipflop else 0.0
+	return 0.0
 
 
 func hand(side: float) -> Vector3:
 	if kind == KINDS.stilts:
 		return _along_stilt(side, GRIP)
+	if kind == KINDS.flipflop:  # braço de corrida, ao contrário da perna do mesmo lado
+		var swing := -sin(_stride(side)) * _energy
+		return Vector3(side * 0.24, 1.14 + swing * 0.1, 0.24 + swing * 0.24)
 	return kind.hands * Vector3(side, 1, 1)
+
+
+## Para onde o cotovelo dobra: aberto no guidão, para trás ao correr.
+func elbow(side: float) -> Vector3:
+	return Vector3(side * 0.25, -0.5, -1) if kind == KINDS.flipflop else Vector3(side, -0.6, -0.3)
 
 
 func foot(side: float) -> Vector3:
@@ -234,9 +242,26 @@ func foot(side: float) -> Vector3:
 		return pedal + Vector3(side * 0.13, 0.1, -0.07)
 	if kind == KINDS.stilts:
 		return _along_stilt(side, PEG) + Vector3(side * -0.07, 0.1, -0.03)
+	if kind == KINDS.flipflop:
+		var forward := sin(_stride(side)) * 0.4 * _energy
+		return Vector3(side * 0.12, SOLE + 0.1 + _lift(side) * 0.3, forward)
 	if kind == KINDS.scooter and side < 0:
 		return Vector3(-0.05, 0.27, -0.2)
 	return kind.feet * Vector3(side, 1, 1)
+
+
+## Quanto a ponta do pé aponta para baixo.
+func foot_pitch(side: float) -> float:
+	return _lift(side) * 0.9 if kind == KINDS.flipflop else 0.0
+
+
+func _stride(side: float) -> float:
+	return _phase + (0.0 if side > 0 else PI)
+
+
+## 1 no alto da passada, 0 com o pé no chão.
+func _lift(side: float) -> float:
+	return maxf(cos(_stride(side)), 0.0) * _energy
 
 
 ## Piloto de brinquedo, para os adversários.
@@ -251,8 +276,8 @@ func add_doll(suit: Color, skin: Color) -> void:
 	b.box(DARK, neck + Vector3(0, 0.17, 0.14), Vector3(0.2, 0.05, 0.08))
 	for side: float in [1.0, -1.0]:
 		var shoulder := hips + up * 0.44 + Vector3(side * 0.18, 0, 0)
-		var elbow := Rider.joint(shoulder, hand(side), 0.29, 0.29, Vector3(side, -0.6, -0.3))
-		b.tube(suit, shoulder, elbow, 0.055).tube(suit, elbow, hand(side), 0.045)
+		var bent := Rider.joint(shoulder, hand(side), 0.29, 0.29, elbow(side))
+		b.tube(suit, shoulder, bent, 0.055).tube(suit, bent, hand(side), 0.045)
 		b.ball(DARK, hand(side), Vector3.ONE * 0.06)
 		for lower: bool in [false, true]:
 			var leg := Blocks.new()
@@ -319,8 +344,18 @@ func _leap() -> void:
 		parts[3].rotation.x = stretch * 1.0
 
 
+## O chinelo segue o pé, preso só pela ponta: no ar, o calcanhar dele cai.
+func _flap() -> void:
+	for i in 2:
+		var side := 1.0 - i * 2.0
+		var turn := Basis(Vector3.RIGHT, foot_pitch(side))
+		var toe := foot(side) + turn * Vector3(side * 0.02, -SOLE - 0.1, 0.13)
+		var drop := Basis(Vector3.RIGHT, -0.45 * _lift(side))
+		_legs[i].transform = Transform3D(turn * drop * Basis.from_scale(Vector3.ONE * 0.24), toe)
+
+
 func _stilt_tip(side: float) -> Vector3:
-	var angle := _phase + (0.0 if side > 0 else PI)
+	var angle := _stride(side)
 	var lift := maxf(cos(angle), 0.0) * 0.16
 	return Vector3(side * 0.24, lift * _energy, sin(angle) * 0.42 * _energy)
 
@@ -499,37 +534,40 @@ func _build_frog() -> void:
 	_leap()
 
 
+## Um chinelo por pé, bem maior que o pé. A origem fica embaixo do dedo.
 func _build_flipflop() -> void:
-	# Meia largura da sola, do calcanhar à ponta.
+	# Meia largura da sola, do calcanhar à ponta; o desenho é 4 vezes maior que a peça.
 	const OUTLINE: Array[float] = [0.36, 0.37, 0.36, 0.36, 0.39, 0.44, 0.49, 0.5, 0.48]
-	var b := Blocks.new()
-	for i in 33:
-		var at := i / 4.0
-		var low := mini(int(at), OUTLINE.size() - 2)
-		var radius := lerpf(OUTLINE[low], OUTLINE[low + 1], at - low)
-		var place := Vector3(0, 0, lerpf(-0.8, 0.75, i / 32.0))
-		b.cone(_color, place + Vector3(0, 0.12, 0), Vector3.UP, radius, radius, 0.14)
-		b.cone(
-			Color(0.97, 0.97, 0.94), place + Vector3(0, 0.225, 0), Vector3.UP, radius, radius, 0.07
-		)
-	var toe := Vector3(0, 0.26, 0.72)
-	var knot := Vector3(0, 0.52, 0.62)
-	b.tube(_color, toe, knot, 0.055)
-	b.ball(_color, toe, Vector3(0.1, 0.03, 0.1))
-	b.ball(_color, knot, Vector3(0.09, 0.075, 0.1))
 	for side: float in [1.0, -1.0]:
-		var root := Vector3(side * 0.37, 0.24, -0.4)
-		var arch := hand(side) + Vector3(0, 0.12, 0.05)
-		var last := knot
-		for i in range(1, 13):  # tira curva, que passa pela mão
-			var t := i / 12.0
-			var next := knot.bezier_interpolate(
-				knot + Vector3(side * 0.12, 0.14, -0.2), arch, root, t
-			)
-			b.tube(_color, last, next, 0.05)
-			last = next
-		b.ball(_color, root, Vector3(0.09, 0.04, 0.11))
-	add_child(b.instance())
+		var b := Blocks.new()
+		for i in 33:
+			var at := i / 4.0
+			var low := mini(int(at), OUTLINE.size() - 2)
+			var radius := lerpf(OUTLINE[low], OUTLINE[low + 1], at - low)
+			var place := Vector3(0, 0, lerpf(-1.45, 0.05, i / 32.0))
+			var top := place + Vector3(0, 0.175, 0)
+			b.cone(_color, place + Vector3(0, 0.07, 0), Vector3.UP, radius, radius, 0.14)
+			b.cone(Color(0.97, 0.97, 0.94), top, Vector3.UP, radius, radius, 0.07)
+		var knot := Vector3(0, 0.5, -0.1)
+		b.tube(_color, Vector3(0, 0.2, 0), knot, 0.05)
+		b.ball(_color, knot, Vector3(0.09, 0.07, 0.1))
+		for edge: float in [1.0, -1.0]:
+			var root := Vector3(edge * 0.35, 0.19, -0.85)
+			var last := knot
+			for i in range(1, 11):
+				var next := knot.bezier_interpolate(
+					knot + Vector3(edge * 0.15, 0.2, -0.2),
+					Vector3(edge * 0.42, 0.75, -0.6),
+					root,
+					i / 10.0
+				)
+				b.tube(_color, last, next, 0.055)
+				last = next
+			b.ball(_color, root, Vector3(0.09, 0.04, 0.11))
+		var node := b.instance()
+		add_child(node)
+		_legs.append(node)
+	_flap()
 
 
 func _build_stilts() -> void:
