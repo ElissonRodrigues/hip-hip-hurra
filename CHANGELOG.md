@@ -4,7 +4,7 @@ O texto de cada versão vira a página dela em Releases.
 
 ## 1.10
 
-- Botão Corrida: circuito no estilo Fórmula 1, com duas voltas, três adversários, impulsos e obstáculos: cones, fardos de feno, barreiras, pneus rolando e óleo que derrapa. Na chegada, quem vence grita "Hakuna matata!". Botões para virar, frear e acelerar. Dá para ir de Fórmula 1, bicicleta, patinete, moto, carro, cavalo, galinha, sapo, barata, bola de futebol, no colo de outra pessoa, chinelo, pernas de pau ou pula-pula, com a roupa ou fantasia que estiver usando.
+- Botão Corrida: circuito no estilo Fórmula 1, com duas voltas, três adversários, impulsos e obstáculos: cones, fardos de feno, barreiras, pneus rolando e óleo que derrapa. Na chegada, quem vence grita "Hakuna matata!". O veículo acelera sozinho: é só virar e frear. Quem cola atrás de outro pega o vácuo e corre mais; bater treme a tela e faz barulho. O botão "1ª pessoa" mostra a pista pelos olhos de quem dirige. Dá para ir de Fórmula 1, bicicleta, patinete, moto, carro, cavalo, galinha, sapo, barata, bola de futebol, no colo de outra pessoa, chinelo, pernas de pau ou pula-pula, com a roupa ou fantasia que estiver usando.
 - Trocar de fantasia ou de veículo, abrir a corrida e largar não travam mais a tela.
 - Na corrida, ninguém atravessa ninguém.
 - Os pés ficam retos e firmes no chão nas danças Galinha, Charleston, Moonwalk e Lambada.

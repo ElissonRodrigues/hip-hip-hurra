@@ -3,6 +3,7 @@ extends SkeletonModifier3D
 ## Senta o personagem no veículo: mãos no guidão, pés nos pedais e olhos na pista.
 
 var vehicle: Vehicle
+var eyes := Vector3(0, 1.6, 0)  # no espaço do personagem
 var cheer := 0.0  # 0: dirigindo; 1: braços para cima
 
 
@@ -35,6 +36,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var here := place().affine_inverse()
 	var ahead := Basis.IDENTITY.slerp(here.basis, 0.6)  # de lado, vira o rosto para a pista
 	_turn(skeleton, "Head", ahead * Basis(Vector3.RIGHT, -bend * 0.5))
+	eyes = skeleton.get_bone_global_pose(_bone("Head")).origin + Vector3.UP * 0.1
 	for side: float in [1.0, -1.0]:
 		var name_start := "L " if side > 0 else "R "
 		var up := Vector3(side * 0.42, 2.0, minf(bend, 0.0) * 0.9 - 0.02)

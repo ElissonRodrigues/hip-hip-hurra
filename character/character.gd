@@ -73,6 +73,7 @@ const BONES := {
 }
 
 var _gender := ""
+var _has_costume := false
 var _body: Node3D
 var _anim: AnimationPlayer
 var _skeleton: Skeleton3D
@@ -132,7 +133,12 @@ func switch_to(gender: String) -> void:
 
 
 func dress(look: Dictionary) -> void:
+	_has_costume = look.costume != "none"
 	_appearance.dress(look)
+
+
+func has_costume() -> bool:
+	return _has_costume
 
 
 func is_male() -> bool:

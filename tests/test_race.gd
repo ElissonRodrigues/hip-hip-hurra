@@ -32,7 +32,6 @@ func _run_tests() -> void:
 			var time := 0.0
 			var overlaps := 0
 			while race.state != Race.State.FINISHED and time < 200.0:
-				race._gas = true
 				race._target = _way_around(race)
 				if not careful:
 					for obstacle in race._obstacles:
@@ -63,19 +62,23 @@ func _run_tests() -> void:
 				failures.append(obstacle.type + " não atrapalha")
 		race.start()
 		await process_frame
-		for control: String in ["Right", "Gas"]:  # dois dedos ao mesmo tempo
+		for control: String in ["Right", "View"]:  # dois dedos ao mesmo tempo
 			var finger := InputEventScreenTouch.new()
 			finger.index = race._fingers.size()
 			finger.pressed = true
 			finger.position = race.get_node("%" + control).get_global_rect().get_center()
 			root.push_input(finger, true)
 		race._read_controls()
-		if race._steering != 1.0 or not race._gas or race._brake:
+		if race._steering != 1.0 or not race._is_inside or race._brake:
 			failures.append("os botões não respondem aos dedos")
 		for k in 120:
 			race.advance(STEP)
 		if race._speed <= 0.0 or race._target >= race.RIVALS[1][3]:
 			failures.append(type + " não obedece aos botões")
+		var eyes: Vector3 = race._camera.position - race._vehicle.position
+		if absf(eyes.x) > 0.5 or absf(eyes.z) > 0.9 or eyes.y < 0.6 or eyes.y > 2.9:
+			failures.append("%s: primeira pessoa fora do rosto, em %s" % [type, eyes])
+		race._is_inside = false
 		game._on_knocked()
 		race.set_process(true)  # fechar no meio do quadro não pode deixar a corrida andar mais um passo
 		await process_frame

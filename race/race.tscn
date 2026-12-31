@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://race/race.gd" id="1"]
 [ext_resource type="Theme" path="res://ui/theme.tres" id="3"]
 [ext_resource type="Texture2D" path="res://race/left.svg" id="left"]
 [ext_resource type="Texture2D" path="res://race/right.svg" id="right"]
-[ext_resource type="Texture2D" path="res://race/gas.svg" id="gas"]
 [ext_resource type="Texture2D" path="res://race/brake.svg" id="brake"]
 
 [sub_resource type="StyleBoxFlat" id="bar"]
@@ -69,6 +68,16 @@ theme_override_styles/fill = SubResource("fill")
 max_value = 1.0
 step = 0.001
 show_percentage = false
+
+[node name="View" type="Button" parent="Screen/Margin/Column/Header"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(260, 92)
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"GenderButton"
+toggle_mode = true
+text = "1ª pessoa"
 
 [node name="Place" type="Label" parent="Screen/Margin/Column"]
 unique_name_in_owner = true
@@ -136,8 +145,9 @@ theme_override_constants/separation = 20
 
 [node name="Left" type="Button" parent="Screen/Margin/Column/Controls"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(218, 250)
+custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"SideButton"
 toggle_mode = true
@@ -146,27 +156,12 @@ icon = ExtResource("left")
 icon_alignment = 1
 vertical_icon_alignment = 0
 
-[node name="Right" type="Button" parent="Screen/Margin/Column/Controls"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(218, 250)
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"SideButton"
-toggle_mode = true
-text = "Direita"
-icon = ExtResource("right")
-icon_alignment = 1
-vertical_icon_alignment = 0
-
-[node name="Gap" type="Control" parent="Screen/Margin/Column/Controls"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-
 [node name="Brake" type="Button" parent="Screen/Margin/Column/Controls"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(218, 250)
+custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
 mouse_filter = 2
 theme_type_variation = &"SideButton"
 toggle_mode = true
@@ -175,14 +170,15 @@ icon = ExtResource("brake")
 icon_alignment = 1
 vertical_icon_alignment = 0
 
-[node name="Gas" type="Button" parent="Screen/Margin/Column/Controls"]
+[node name="Right" type="Button" parent="Screen/Margin/Column/Controls"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(218, 250)
+custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"SideButton"
 toggle_mode = true
-text = "Acelerar"
-icon = ExtResource("gas")
+text = "Direita"
+icon = ExtResource("right")
 icon_alignment = 1
 vertical_icon_alignment = 0

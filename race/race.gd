@@ -4,6 +4,7 @@ extends Node3D
 
 signal started
 signal finished(won: bool)
+signal crashed
 signal closed
 
 enum State { CHOOSING, COUNTDOWN, RUNNING, FINISHED }
@@ -25,12 +26,15 @@ const SHOUT := "Hakuna matata!"
 const OBSTACLE_GAP := 0.8  # segundos de um para o outro
 const SKID_SECONDS := 0.9
 const BOOST_REACH := Vector2(1.0, 1.2)
+const DRAFT := 1.08  # o vácuo de quem vai na frente ajuda a ultrapassar
+const SHAKE := 0.12  # metros que a câmera treme na batida
 const SHARPNESS := 0.6  # resolução do 3D; com mais, o celular quente cai de 60 para 45 quadros/s
 const ROAD := preload("res://race/road.tres")
 const CHASE := [Vector3(0, 2.7, -5.0), Vector3(0, 1.0, 5.0)]
 const FRONT := [Vector3(-1.7, 1.5, 5.2), Vector3(0, 0.75, 0)]
 
 static var _boost_mesh: Mesh
+static var _is_inside := false  # em primeira pessoa; vale até fechar o jogo
 
 var state := State.CHOOSING
 var distance := 0.0
@@ -41,12 +45,12 @@ var _rider: Rider
 var _vehicle: Vehicle
 var _fingers := {}  # dedo -> ponto da tela
 var _steering := 0.0  # 1: direita; -1: esquerda
-var _gas := false
 var _brake := false
 var _speed := 0.0
 var _side := 0.0
 var _target := 0.0
 var _boost := 0.0  # segundos que faltam
+var _shake := 0.0  # 1 na batida, some logo
 var _countdown := 0.0
 var _rivals: Array[Dictionary] = []
 var _skid := 0.0  # segundos escorregando no óleo
@@ -64,6 +68,7 @@ func _ready() -> void:
 	%Next.pressed.connect(_choose.bind(1))
 	%Start.pressed.connect(start)
 	%Exit.pressed.connect(closed.emit)
+	%View.set_pressed_no_signal(_is_inside)
 
 
 ## Recebe o personagem do jogo, com a roupa que estiver usando.
@@ -99,7 +104,8 @@ func start() -> void:
 	_shot = CHASE
 	%Chooser.hide()
 	%Controls.show()
-	%Hint.text = "Segure Acelerar"
+	%View.show()
+	%Hint.text = "Desvie e use o vácuo!"
 	started.emit()
 
 
@@ -116,6 +122,7 @@ func _go_to_start() -> void:
 	_target = _side
 	_boost = 0.0
 	_skid = 0.0
+	_shake = 0.0
 	_rider = _character.ride(_vehicle)  # senta de novo quem estava comemorando
 
 
@@ -154,6 +161,7 @@ func _prepare() -> void:
 	%Progress.value = 0
 	%Chooser.show()
 	%Controls.hide()
+	%View.hide()
 	_place_everything(0.0)
 
 
@@ -215,22 +223,26 @@ static func _build_boost() -> Mesh:
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch and not event.pressed:
 		_fingers.erase(event.index)
+	elif event is InputEventScreenTouch and _is_over(%View, event.position):
+		_is_inside = not _is_inside
+		%View.set_pressed_no_signal(_is_inside)
 	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
 		_fingers[event.index] = event.position
 
 
 func _read_controls() -> void:
 	_steering = float(_is_held(%Right)) - float(_is_held(%Left))
-	_gas = _is_held(%Gas)
 	_brake = _is_held(%Brake)
 
 
 func _is_held(control: Button) -> bool:
-	var held := (
-		control.is_visible_in_tree() and _fingers.values().any(control.get_global_rect().has_point)
-	)
+	var held := _fingers.values().any(func(at: Vector2) -> bool: return _is_over(control, at))
 	control.set_pressed_no_signal(held)
 	return held
+
+
+func _is_over(control: Button, at: Vector2) -> bool:
+	return control.is_visible_in_tree() and control.get_global_rect().has_point(at)
 
 
 func _process(delta: float) -> void:
@@ -262,6 +274,9 @@ func advance(delta: float) -> void:
 func _run(delta: float) -> void:
 	_boost = maxf(_boost - delta, 0.0)
 	var top: float = _vehicle.kind.speed * (1.35 if _boost > 0.0 else 1.0)
+	var is_drafting := _is_drafting()
+	if is_drafting:
+		top *= DRAFT
 	if absf(_side) > CURB:
 		top *= 0.8
 	var push := _circuit.curvature(distance) * _speed * _speed * DRIFT * delta
@@ -276,9 +291,6 @@ func _run(delta: float) -> void:
 	if _brake:
 		top = 0.0
 		change = 1.0
-	elif not _gas and _boost == 0.0:
-		top = 0.0
-		change = 0.2
 	_speed = move_toward(_speed, top, delta * _vehicle.kind.speed * change)
 	distance += _speed * delta
 	_hit_obstacles()
@@ -290,7 +302,7 @@ func _run(delta: float) -> void:
 	%Place.text = "%dº" % place
 	%Progress.value = distance / length
 	var lap := clampi(int((distance - Circuit.LINE) / _circuit.lap) + 1, 1, LAPS)
-	%Hint.text = "Volta %d de %d" % [lap, LAPS]
+	%Hint.text = "Vácuo!" if is_drafting else "Volta %d de %d" % [lap, LAPS]
 	if distance >= length:
 		_finish(place)
 
@@ -303,6 +315,7 @@ func _finish(place: int) -> void:
 	%Start.text = "De novo"
 	%Chooser.show()
 	%Controls.hide()
+	%View.hide()
 	if place == 1:
 		_rider.create_tween().tween_property(_rider, "cheer", 1.0, 0.4)
 	finished.emit(place == 1)
@@ -314,6 +327,16 @@ func _leader() -> String:
 		if _rivals[i].distance > _rivals[first].distance:
 			first = i
 	return RIVAL_NAMES[first]
+
+
+## Colado atrás de alguém, na mesma faixa.
+func _is_drafting() -> bool:
+	var size: Vector2 = _vehicle.kind.size
+	for rival in _rivals:
+		var gap: float = rival.distance - distance - size.y
+		if gap > 0.0 and gap < _vehicle.kind.speed * 0.5 and absf(rival.side - _side) < size.x:
+			return true
+	return false
 
 
 func _hit_obstacles() -> void:
@@ -332,6 +355,8 @@ func _hit_obstacles() -> void:
 		obstacle.fly(distance, _side)
 		_speed *= Obstacle.KINDS[obstacle.type].keep
 		_boost = 0.0
+		_shake = 1.0
+		crashed.emit()
 	for boost in _boosts:
 		if _touches(
 			_ahead(boost.get_meta("along"), distance), boost.get_meta("side") - _side, BOOST_REACH
@@ -445,11 +470,33 @@ func _place_everything(delta: float) -> void:
 		var is_in_front := state == State.FINISHED and ahead > 2.0 and ahead < 9.0
 		rival.node.visible = state != State.CHOOSING and not is_in_front
 
-	var follow := Vector3(_side * (0.75 if _shot == CHASE else 1.0), 0, 0)
+	_move_camera(delta)
+
+
+func _move_camera(delta: float) -> void:
 	var near := 1.0 if delta == 0.0 else 1.0 - exp(-4.0 * delta)
+	var wide := lerpf(56.0, 66.0, _speed / _vehicle.kind.speed) if _shot == CHASE else 62.0
+	_camera.fov = lerpf(_camera.fov, 76.0 if _boost > 0.0 else wide, near)
+	_shake = move_toward(_shake, 0.0, delta * 3.0)
+	_camera.v_offset = sin(_shake * 30.0) * _shake * SHAKE
+	if _is_inside and _shot == CHASE:
+		_look_from_inside()
+		return
+	_camera.near = 0.05
+	var follow := Vector3(_side * (0.75 if _shot == CHASE else 1.0), 0, 0)
 	_camera.position = _camera.position.lerp(
 		_shot[0] * _vehicle.kind.get("room", 1.0) + follow, near
 	)
 	var gaze := Transform3D(Basis(), _camera.position).looking_at(_shot[1] + follow)
 	_camera.basis = _camera.basis.slerp(gaze.basis, near)
-	_camera.fov = lerpf(_camera.fov, 74.0 if _boost > 0.0 else 62.0, near)
+
+
+## Dos olhos de quem dirige para a pista adiante. O horizonte fica reto, para não enjoar.
+func _look_from_inside() -> void:
+	# Recua para as mãos aparecerem; de fantasia ou no colo, o corpo taparia a pista.
+	var back := 0.0 if _character.has_costume() or "aside" in _vehicle.kind else 0.3
+	_camera.near = 0.3 + back * 0.7  # esconde o próprio rosto e o focinho da fantasia
+	_camera.position = _character.transform * _rider.eyes
+	_camera.position -= Vector3(0, _vehicle.bounce() * 0.7, back)  # o corpo pula mais que os olhos
+	var ahead := _circuit.transform * _circuit.frame(distance + 14.0, _side).origin
+	_camera.look_at_from_position(_camera.position, ahead + Vector3.DOWN * 1.6)

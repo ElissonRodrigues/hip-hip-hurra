@@ -133,6 +133,7 @@ func _open_race() -> void:
 	_race = load("res://race/race.tscn").instantiate()
 	_race.started.connect(_play_music.bind(RACE_MUSIC))
 	_race.finished.connect(_on_race_finished)
+	_race.crashed.connect(%FallSound.play)
 	_race.closed.connect(_close_race)
 	add_child(_race)
 	_race.open(_character)
