@@ -25,6 +25,7 @@ const SHOUT := "Hakuna matata!"
 const OBSTACLE_GAP := 0.8  # segundos de um para o outro
 const SKID_SECONDS := 0.9
 const BOOST_REACH := Vector2(1.0, 1.2)
+const SHARPNESS := 0.6  # resolução do 3D; com mais, o celular quente cai de 60 para 45 quadros/s
 const ROAD := preload("res://race/road.tres")
 const CHASE := [Vector3(0, 2.7, -5.0), Vector3(0, 1.0, 5.0)]
 const FRONT := [Vector3(-1.7, 1.5, 5.2), Vector3(0, 0.75, 0)]
@@ -69,6 +70,7 @@ func _ready() -> void:
 func open(character: Character) -> void:
 	_character = character
 	_camera.make_current()
+	get_viewport().scaling_3d_scale = SHARPNESS
 	Character.load_ahead(_carrier_gender())  # sem isto, escolher "Humano" trava
 	_prepare()
 
@@ -78,6 +80,7 @@ func release() -> void:
 	set_process(false)  # ainda daria um passo neste quadro, já sem o personagem
 	_character.ride(null)
 	_character.transform = Transform3D()
+	get_viewport().scaling_3d_scale = ProjectSettings.get_setting("rendering/scaling_3d/scale")
 
 
 func _carrier_gender() -> String:

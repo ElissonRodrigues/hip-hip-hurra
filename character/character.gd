@@ -91,8 +91,13 @@ static func load_ahead(gender: String) -> void:
 	var files: Array[String] = [folder + "body.fbx", folder + "animations/idle.fbx"]
 	for gesture: String in CLIPS[gender]:
 		files.append(folder + "animations/%s.fbx" % gesture)
+	for dance_name: String in DANCES:
+		files.append(folder + "animations/%s.res" % dance_name)
+	files.append(folder + "animations/fall.res")
+	for kind: String in ["head", "normal", "strands"]:
+		files.append(folder + "hairstyles/original/%s.png" % kind)
 	for file in files:
-		if not ResourceLoader.has_cached(file):
+		if ResourceLoader.exists(file) and not ResourceLoader.has_cached(file):
 			ResourceLoader.load_threaded_request(file)
 
 
