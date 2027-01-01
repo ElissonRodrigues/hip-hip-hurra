@@ -38,17 +38,16 @@ cp addons/hurra_voice/AndroidManifest.xml "$tmp/aar/"
 jar --create --no-manifest --file addons/hurra_voice/HurraVoice.aar -C "$tmp/aar" .
 
 # --- jogo ---
-# Numa cópia nova falta importar os arquivos. O Godot importa e não fecha sozinho: espera a última mensagem.
-if [ ! -d .godot/imported ]; then
-  "$GODOT" --headless --path . --import > "$tmp/import.txt" 2>&1 &
-  import=$!
-  for _ in $(seq 900); do
-    if grep -q 'DONE.*loading_editor_layout' "$tmp/import.txt" || ! kill -0 "$import" 2>/dev/null; then break; fi
-    sleep 1
-  done
-  kill "$import" 2>/dev/null || true
-  wait "$import" || true
-fi
+# Importa sempre: arquivo ou classe que chegou depois da última vez não existe para os testes.
+# O Godot importa e não fecha sozinho: espera a última mensagem.
+"$GODOT" --headless --path . --import > "$tmp/import.txt" 2>&1 &
+import=$!
+for _ in $(seq 900); do
+  if grep -q 'DONE.*loading_editor_layout' "$tmp/import.txt" || ! kill -0 "$import" 2>/dev/null; then break; fi
+  sleep 1
+done
+kill "$import" 2>/dev/null || true
+wait "$import" || true
 
 run_test() { # nome do teste, última linha esperada
   timeout 180 "$GODOT" --headless --path . -s "tests/$1.gd" 2>&1 | tee "$tmp/$1.txt"

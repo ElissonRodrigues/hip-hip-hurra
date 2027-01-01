@@ -31,14 +31,14 @@ func matte(color: Color) -> StandardMaterial3D:
 	return _smooth(color, 0.0, 0.8)
 
 
-func plush(color: Color, thickness := 0.0) -> ShaderMaterial:
+func plush(color: Color) -> ShaderMaterial:
 	return _shared(
-		["plush", color, thickness],
+		["plush", color],
 		func() -> ShaderMaterial:
 			var m := ShaderMaterial.new()
 			m.shader = load("res://adornments/plush.gdshader")
 			m.set_shader_parameter("color", color)
-			m.set_shader_parameter("thickness", thickness)
+			m.set_shader_parameter("thickness", 0.0)
 			return m
 	)
 
