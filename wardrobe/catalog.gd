@@ -4,6 +4,16 @@ class_name Catalog
 
 const GENDERS: Array[String] = ["male", "female"]
 const DEFAULT := "default"  # a roupa que já vem no body.fbx
+# Como cada personagem vem, para quem só aparece de coadjuvante.
+const PLAIN_LOOK := {
+	outfit = DEFAULT,
+	costume = "none",
+	hairstyle = "original",
+	hair_color = "natural",
+	makeup = "none",
+	jewelry = "none",
+	accessory = "none",
+}
 # Primeira opção = a que vale quando nada foi escolhido. Roupas e cabelos têm uma pasta por opção.
 const OUTFITS := {
 	"male":
@@ -78,9 +88,43 @@ const JEWELRY := {
 	"set": "Brincos e colar"
 }
 const ACCESSORIES := {"none": "Nenhum", "glasses": "Óculos", "crown": "Coroa", "flowers": "Flores"}
-const COSTUMES := {"none": "Sem fantasia", "fairy": "Fada", "unicorn": "Unicórnio", "bear": "Urso"}
-# Fantasias de corpo inteiro: cor da pelúcia.
-const PLUSH_COLORS := {"unicorn": Color(0.8, 0.76, 0.84), "bear": Color(0.42, 0.24, 0.12)}
+const COSTUMES := {
+	"none": "Sem fantasia",
+	"fairy": "Fada",
+	"unicorn": "Unicórnio",
+	"bear": "Urso",
+	"bee": "Abelha",
+	"cow": "Vaquinha",
+	"dinosaur": "Dinossauro",
+	"shark": "Tubarão",
+	"panda": "Panda",
+	"rabbit": "Coelho",
+	"donkey": "Burro",
+	"butterfly": "Borboleta",
+	"coxinha": "Coxinha",
+}
+# Toda fantasia cobre o corpo inteiro. As de pelúcia têm capuz.
+const FAIRY_COLOR := Color(0.8, 0.3, 0.52)
+const PLUSH_COLORS := {
+	"unicorn": Color(0.8, 0.76, 0.84),
+	"bear": Color(0.42, 0.24, 0.12),
+	"bee": Color(0.98, 0.72, 0.08),
+	"cow": Color(0.88, 0.86, 0.83),
+	"dinosaur": Color(0.22, 0.55, 0.2),
+	"shark": Color(0.28, 0.42, 0.55),
+	"panda": Color(0.88, 0.87, 0.85),
+	"rabbit": Color(0.68, 0.6, 0.58),
+	"donkey": Color(0.42, 0.4, 0.42),
+	"butterfly": Color(0.12, 0.09, 0.14),
+	"coxinha": Color(0.93, 0.87, 0.74),  # só braços e pernas; a gota é frita
+}
+# Desenho da pelúcia: listras com esta largura em metros, manchas, barriga ou braços e pernas.
+const PLUSH_PATTERNS := {
+	"bee": {stripe_width = 0.085, second_color = Color(0.05, 0.04, 0.04)},
+	"cow": {has_patches = true, second_color = Color(0.05, 0.045, 0.045)},
+	"shark": {has_belly = true, second_color = Color(0.9, 0.92, 0.93)},
+	"panda": {has_limbs = true, second_color = Color(0.05, 0.03, 0.03)},
+}
 # Brilho médio do cabelo em cada head.png, para a tinta sair na cor certa.
 const HAIR_BRIGHTNESS := {
 	"male":

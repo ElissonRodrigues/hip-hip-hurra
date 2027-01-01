@@ -14,4 +14,13 @@ Nada desta pasta vai para o APK.
   `ffmpeg -i gravacao.m4a -ar 16000 -ac 1 -c:a pcm_s16le -bitexact -map_metadata -1 ../tests/samples/positive/nome.wav`
 - `images/hair.py`: texturas de cabelo. Espera em `cab/<avatar>/` os avatares da Microsoft Rocketbox listados em `hair_avatars.txt`.
 - `images/makeup.py`: maquiagens e asa da fada.
+- `images/butterfly.py`: asa da borboleta.
 - `generate_fall.gd`: animação de queda.
+- `costume/`: macacão das fantasias (`character/*/costume.res`), feito do corpo de cada personagem.
+  Precisa de numpy, scipy e scikit-image: `PYTHON=<python com elas> godot --headless --path . -s tools/costume/mesh.gd`.
+  Pano da fada (`character/*/fairy.png`), numa máquina com tela: `godot --path . -s tools/costume/bake_fairy.gd`.
+- `dances/retarget.gd`: danças (`character/*/animations/dance_*.res`), das gravações da CMU em `character/CREDITS-CMU.md`.
+  Na russa, só tronco e braços vêm da gravação; as pernas são calculadas.
+  Uma gravação serve para todos os personagens. Dança nova: uma linha em `DANCES` do script, uma em `DANCES` de
+  `character/character.gd` e a música em `audio/`.
+  Baixar os `.bvh` citados no script: `BVH=<pasta deles> godot --headless --path . -s tools/dances/retarget.gd`.

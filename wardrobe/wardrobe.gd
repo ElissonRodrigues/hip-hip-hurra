@@ -40,8 +40,8 @@ func select_gender(new_gender: String) -> bool:
 func options(row: String) -> Dictionary:
 	match row:
 		"outfit":
-			if _is_plush():
-				return {Catalog.DEFAULT: "Pelúcia"}  # cobre qualquer roupa
+			if selected("costume") != "none":
+				return {Catalog.DEFAULT: "Da fantasia"}  # ela substitui a roupa
 			return Catalog.OUTFITS[gender]
 		"costume":
 			return Catalog.COSTUMES
@@ -74,7 +74,7 @@ func selected(row: String) -> String:
 func step(row: String, direction: int) -> bool:
 	var keys := options(row).keys()
 	if keys.size() < 2:
-		return false  # não guarda "capuz" ou "pelúcia" por cima do que foi escolhido
+		return false  # não guarda "capuz" ou "da fantasia" por cima do que foi escolhido
 	_save(_key(row), keys[posmod(keys.find(selected(row)) + direction, keys.size())])
 	return true
 

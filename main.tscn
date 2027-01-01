@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://main.gd" id="1"]
 [ext_resource type="Script" path="res://character/character.gd" id="2"]
@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://scenery/game_camera.gd" id="10"]
 [ext_resource type="Script" path="res://ui/style_panel.gd" id="11"]
 [ext_resource type="Script" path="res://voice/voice.gd" id="12"]
+[ext_resource type="Texture2D" path="res://ui/note.svg" id="13"]
+[ext_resource type="Texture2D" path="res://ui/flag.svg" id="14"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.16, 0.36, 0.72, 1)
@@ -74,6 +76,7 @@ rotation_degrees = Vector3(-42, 35, 0)
 light_color = Color(1, 0.96, 0.88, 1)
 light_energy = 1.2
 shadow_enabled = true
+directional_shadow_mode = 0
 directional_shadow_max_distance = 12.0
 
 [node name="Ground" type="MeshInstance3D" parent="Scenery"]
@@ -98,9 +101,16 @@ script = ExtResource("12")
 [node name="Character" type="Node3D" parent="."]
 script = ExtResource("2")
 
+[node name="ShoutSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
 [node name="CheerSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 stream = ExtResource("4")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -4.0
 
 [node name="FallSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
@@ -300,6 +310,62 @@ text = "Estilo"
 icon = ExtResource("9")
 icon_alignment = 1
 vertical_icon_alignment = 0
+
+[node name="DanceButton" type="Button" parent="Screen"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -226.0
+offset_top = -770.0
+offset_right = -36.0
+offset_bottom = -552.0
+grow_vertical = 0
+theme = ExtResource("3")
+theme_type_variation = &"SideButton"
+text = "Dançar"
+icon = ExtResource("13")
+icon_alignment = 1
+vertical_icon_alignment = 0
+toggle_mode = true
+
+[node name="RaceButton" type="Button" parent="Screen"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -226.0
+offset_top = -1012.0
+offset_right = -36.0
+offset_bottom = -794.0
+grow_vertical = 0
+theme = ExtResource("3")
+theme_type_variation = &"SideButton"
+text = "Corrida"
+icon = ExtResource("14")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="DanceMenu" type="VBoxContainer" parent="Screen"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -580.0
+offset_top = -1200.0
+offset_right = -250.0
+offset_bottom = -552.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3")
+theme_override_constants/separation = 12
 
 [node name="StylePanel" type="PanelContainer" parent="Screen"]
 unique_name_in_owner = true

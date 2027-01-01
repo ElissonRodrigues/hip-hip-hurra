@@ -1,8 +1,9 @@
 class_name Adornments
 extends RefCounted
-## Constrói joias, acessórios e fantasias e os prende aos ossos do personagem.
+## Constrói joias e acessórios e os prende aos ossos do personagem. As fantasias estão em Costumes.
 
 const GOLD := Color(1.0, 0.72, 0.22)
+const BLACK := Color(0.05, 0.03, 0.03)
 const RAINBOW: Array[Color] = [
 	Color(1, 0.35, 0.45),
 	Color(1, 0.62, 0.25),
@@ -24,7 +25,7 @@ var _roots: Array[Node3D] = []
 
 func _init(skeleton: Skeleton3D, head: ArrayMesh, skin: Skin) -> void:
 	_skeleton = skeleton
-	_face = head.surface_get_arrays(0)
+	_face = MeshJoiner.arrays_of(head)
 	_skin = skin
 
 
@@ -41,6 +42,7 @@ func jewelry(type: String) -> void:
 		_earrings(true)
 	if type in ["necklace", "set"]:
 		_necklace()
+	_merge_parts()
 
 
 func accessory(type: String) -> void:
@@ -51,16 +53,7 @@ func accessory(type: String) -> void:
 			_crown()
 		"flowers":
 			_flowers()
-
-
-func costume(type: String) -> void:
-	match type:
-		"fairy":
-			_fairy()
-		"unicorn":
-			_unicorn()
-		"bear":
-			_bear()
+	_merge_parts()
 
 
 # --- joias ---
@@ -111,8 +104,7 @@ func _necklace() -> void:
 
 func _glasses() -> void:
 	var bone := _attach_to_bone("Bip01 Head")
-	var black: StandardMaterial3D = _factory.metal(Color(0.03, 0.03, 0.04)).duplicate()
-	black.roughness = 0.08
+	var black := _factory.variant(_factory.metal(Color(0.03, 0.03, 0.04)), {roughness = 0.08})
 	var d := _bone_point("Bip01 REye")
 	var e := _bone_point("Bip01 LEye")
 	var z := maxf(d.z, e.z) + 0.034
@@ -142,292 +134,141 @@ func _glasses() -> void:
 	)
 
 
+## Aro de ouro com oito pontas altas, bolinhas em cima e pedras na faixa.
 func _crown() -> void:
+	const POINTS := 8
+	const STEPS := 96
 	var bone := _attach_to_bone("Bip01 Head")
-	var base := _head_top() - Vector3(0, 0.045, 0)
-	var ring := CylinderMesh.new()
-	ring.top_radius = 0.088
-	ring.bottom_radius = 0.08
-	ring.height = 0.03
-	ring.cap_top = false
-	ring.cap_bottom = false
-	var gold: StandardMaterial3D = _factory.metal(GOLD).duplicate()
-	gold.cull_mode = BaseMaterial3D.CULL_DISABLED
-	_add_part(bone, ring, gold, base, Vector3.ZERO)
-	for i in 8:
-		var a := TAU * i / 8
-		var direction := Vector3(sin(a), 0, cos(a))
-		var tip := CylinderMesh.new()
-		tip.top_radius = 0.0
-		tip.bottom_radius = 0.022
-		tip.height = 0.045
-		_add_part(bone, tip, gold, base + direction * 0.088 + Vector3(0, 0.035, 0), Vector3.ZERO)
-		_ball(
-			bone,
-			0.007,
-			_factory.metal(RAINBOW[i % 6]),
-			base + direction * 0.09 + Vector3(0, 0.06, 0)
-		)
-		_ball(
-			bone,
-			0.006,
-			_factory.metal(RAINBOW[(i + 2) % 6]),
-			base + direction.rotated(Vector3.UP, PI / 8) * 0.085
-		)
-
-
-func _flowers() -> void:
-	var bone := _attach_to_bone("Bip01 Head")
-	var center := _head_top() - Vector3(0, 0.05, 0)
-	for i in 14:
-		var a := TAU * i / 14
-		var flower := center + Vector3(sin(a) * 0.088, 0.012 - 0.02 * cos(a), cos(a) * 0.103)
-		var color := RAINBOW[[0, 5, 2, 1][i % 4]]
-		for p in 5:
-			var b := TAU * p / 5
-			var petal := Vector3(cos(b), sin(b), 0).rotated(Vector3.UP, a) * 0.0095
-			_ball(bone, 0.0075, _factory.matte(color), flower + petal)
-		_ball(
-			bone,
-			0.0058,
-			_factory.matte(Color(1, 0.85, 0.2)),
-			flower + Vector3(sin(a), 0, cos(a)) * 0.006
-		)
-
-
-# --- fantasias ---
-
-
-func _fairy() -> void:
-	_flowers()
-	var back := _attach_to_bone("Bip01 Spine2")
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = load("res://adornments/wing.png")
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.emission_enabled = true
-	material.emission = Color(0.35, 0.45, 0.6)
-	material.emission_energy_multiplier = 0.35
-	material.roughness = 0.3
-	var wing_root := _bone_point("Bip01 Spine2") + Vector3(0, 0.02, -0.13)
-	for side: float in [1.0, -1.0]:
-		var hinge := Node3D.new()
-		hinge.position = wing_root + Vector3(side * 0.02, 0, 0)
-		hinge.scale.x = side
-		back.add_child(hinge)
-		var wing := QuadMesh.new()
-		wing.size = Vector2(0.62, 0.72)
-		wing.center_offset = Vector3(0.31, 0.06, 0)
-		var mesh := MeshInstance3D.new()
-		mesh.mesh = wing
-		mesh.material_override = material
-		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		hinge.add_child(mesh)
-		mesh.rotation.y = 0.25
-		var flap := mesh.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-		flap.tween_property(mesh, "rotation:y", 0.75, 0.35)
-		flap.tween_property(mesh, "rotation:y", 0.15, 0.35)
-	_skirt()
-	_wand()
-
-
-## Saia de tule: três camadas onduladas, uma por cima da outra.
-func _skirt() -> void:
-	var hips := _attach_to_bone("Bip01 Pelvis")
-	var waist := _bone_point("Bip01 Pelvis") + Vector3(0, 0.1, 0.01)
-	const SEGMENTS := 120
-	for layer in 3:
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for f in 7:
-			var t := f / 6.0
-			for v in SEGMENTS + 1:
-				var a := TAU * v / SEGMENTS
-				var wave := 1.0 + 0.09 * t * sin(a * 15 + layer * 2)
-				var radius := (0.175 + (0.2 - 0.03 * layer) * pow(t, 0.7)) * wave
-				st.add_vertex(
-					(
-						waist
-						+ Vector3(sin(a) * radius, -t * (0.2 + 0.05 * layer), cos(a) * radius * 0.9)
-					)
-				)
-		for f in 6:
-			for v in SEGMENTS:
-				var i := f * (SEGMENTS + 1) + v
-				for k: int in [
-					i, i + 1, i + SEGMENTS + 1, i + 1, i + SEGMENTS + 2, i + SEGMENTS + 1
-				]:
-					st.add_index(k)
-		st.generate_normals()
-		var tulle: StandardMaterial3D = (
-			_factory
-			. matte([Color(1, 0.62, 0.82), Color(0.86, 0.6, 1), Color(0.62, 0.75, 1)][layer])
-			. duplicate()
-		)
-		tulle.cull_mode = BaseMaterial3D.CULL_DISABLED
-		_add_part(hips, st.commit(), tulle, Vector3.ZERO, Vector3.ZERO)
-
-
-func _wand() -> void:
-	var hand := _attach_to_bone("Bip01 R Hand")
-	var wrist := _bone_point("Bip01 R Hand")
-	var finger := _bone_point("Bip01 R Finger1")
-	var along := (finger - wrist).normalized()
-	var palm := wrist + along * 0.085
-	# Perpendicular aos dedos, como quem segura um cabo.
-	var direction := along.cross(Vector3.RIGHT).normalized()
-	if direction.z < 0:
-		direction = -direction
-	_rod(
-		hand,
-		0.005,
-		_factory.matte(Color(1, 0.95, 1)),
-		palm - direction * 0.06,
-		palm + direction * 0.26
-	)
-	var star := palm + direction * 0.285
-	var glowing: StandardMaterial3D = _factory.matte(Color(1, 0.86, 0.3)).duplicate()
-	glowing.emission_enabled = true
-	glowing.emission = Color(1, 0.75, 0.2)
-	glowing.emission_energy_multiplier = 0.8
-	_add_part(hand, PartFactory.star(0.05, 0.022, 0.014), glowing, star, Vector3.ZERO)
-	var dust := CPUParticles3D.new()
-	var grain := SphereMesh.new()
-	grain.radius = 0.006
-	grain.height = 0.012
-	grain.radial_segments = 6
-	grain.rings = 3
-	grain.material = glowing
-	dust.mesh = grain
-	dust.amount = 24
-	dust.lifetime = 1.0
-	dust.spread = 180.0
-	dust.gravity = Vector3(0, -0.35, 0)
-	dust.initial_velocity_min = 0.05
-	dust.initial_velocity_max = 0.22
-	dust.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	dust.position = star
-	hand.add_child(dust)
-
-
-func _bear() -> void:
-	var brown: Color = Catalog.PLUSH_COLORS.bear
-	var light := Color(0.82, 0.62, 0.42)
-	var bone := _attach_to_bone("Bip01 Head")
-	var center := _hood(bone, brown)
-	for side: float in [1.0, -1.0]:
-		var ear := center + Vector3(side * 0.095, 0.125, 0.0)
-		_ball(bone, 0.045, _factory.plush(brown), ear).scale.z = 0.55
-		_ball(bone, 0.028, _factory.plush(light), ear + Vector3(0, -0.002, 0.018)).scale.z = 0.4
-	_ball(bone, 0.034, _factory.plush(light), center + Vector3(0, 0.135, 0.085)).scale = Vector3(
-		1.15, 0.8, 0.8
-	)
-	_ball(bone, 0.012, _factory.metal(Color(0.05, 0.03, 0.03)), center + Vector3(0, 0.145, 0.112))
-	for side: float in [1.0, -1.0]:
-		_ball(
-			bone,
-			0.009,
-			_factory.metal(Color(0.05, 0.03, 0.03)),
-			center + Vector3(side * 0.042, 0.162, 0.07)
-		)
-	var belly := _attach_to_bone("Bip01 Spine")
-	var tummy := _ball(
-		belly, 0.15, _factory.plush(light), _bone_point("Bip01 Spine") + Vector3(0, 0.09, 0.1)
-	)
-	tummy.scale = Vector3(0.82, 1.15, 0.52)
-	var hips := _attach_to_bone("Bip01 Pelvis")
-	_ball(hips, 0.055, _factory.plush(brown), _bone_point("Bip01 Pelvis") + Vector3(0, 0.03, -0.16))
-
-
-func _unicorn() -> void:
-	var white: Color = Catalog.PLUSH_COLORS.unicorn
-	var pink := Color(1, 0.7, 0.82)
-	var bone := _attach_to_bone("Bip01 Head")
-	var center := _hood(bone, white)
-	for side: float in [1.0, -1.0]:
-		var tip := CylinderMesh.new()
-		tip.top_radius = 0.0
-		tip.bottom_radius = 0.032
-		tip.height = 0.085
-		var place := center + Vector3(side * 0.085, 0.155, 0.01)
-		_add_part(bone, tip, _factory.plush(white), place, Vector3(0, 0, -side * 18)).scale.z = 0.5
-		var inner_place := place + Vector3(0, -0.006, 0.011)
-		var inner := _add_part(
-			bone, tip, _factory.plush(pink), inner_place, Vector3(0, 0, -side * 18)
-		)
-		inner.scale = Vector3(0.6, 0.75, 0.3)
-	# Chifre: anéis dourados cada vez menores.
-	var start := center + Vector3(0, 0.15, 0.085)
-	var direction := Vector3(0, 0.88, 0.47)
-	for i in 12:
-		var t := i / 12.0
-		_ball(bone, 0.022 * (1.0 - t * 0.85), _factory.metal(GOLD), start + direction * 0.17 * t)
-	# Crina arco-íris do topo até a nuca.
-	for i in 15:
-		var a := lerpf(0.25, -2.3, i / 14.0)
-		for side: float in [-1.0, 0.0, 1.0]:
-			var tuft := center + Vector3(side * 0.022, cos(a) * 0.172, sin(a) * 0.168)
-			_ball(bone, 0.027, _factory.plush(RAINBOW[(i + int(side) + 6) % 6]), tuft)
-	var hips := _attach_to_bone("Bip01 Pelvis")
-	for i in 9:
-		var t := i / 8.0
-		for side: float in [-1.0, 1.0]:
-			_ball(
-				hips,
-				0.038 - 0.012 * t,
-				_factory.plush(RAINBOW[(i + (1 if side > 0 else 0)) % 6]),
-				(
-					_bone_point("Bip01 Pelvis")
-					+ Vector3(side * 0.02, 0.03 - 0.38 * t * t, -0.13 - 0.13 * sin(t * 2.2))
-				)
-			)
-
-
-## Capuz felpudo com abertura para o rosto. Devolve o centro da cabeça.
-func _hood(bone: Node3D, color: Color) -> Vector3:
-	var eyes := (_bone_point("Bip01 REye") + _bone_point("Bip01 LEye")) / 2
-	var center := eyes + Vector3(0, 0.01, -0.085)
-	const OPENING := 132.0
+	var base := _head_top() - Vector3(0, 0.05, 0)
+	var gold := _factory.metal(GOLD)
+	var size := _head_size(base.y)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	const SEGMENTS := 40
-	const BANDS := 20
-	# Polo atrás da cabeça; as faixas avançam até a borda da abertura.
-	for f in BANDS + 1:
-		var a := deg_to_rad(OPENING) * f / BANDS
-		for v in SEGMENTS + 1:
-			var b := TAU * v / SEGMENTS
-			st.set_uv(Vector2(b / TAU, a))
-			st.add_vertex(center + _hood_point(a, b))
-	for f in BANDS:
-		for v in SEGMENTS:
-			var i := f * (SEGMENTS + 1) + v
-			for k: int in [i, i + SEGMENTS + 1, i + 1, i + 1, i + SEGMENTS + 1, i + SEGMENTS + 2]:
-				st.add_index(k)
+	for i in STEPS + 1:
+		var a := TAU * i / STEPS
+		var peak := 1.0 - absf(fposmod(POINTS * a / TAU, 1.0) * 2.0 - 1.0)  # 0 no vale, 1 na ponta
+		st.add_vertex(_around_head(base, size, a, 0.0))
+		st.add_vertex(_around_head(base, size, a, 0.032 + 0.045 * pow(peak, 1.4)))
+	for i in STEPS:
+		for k: int in [0, 1, 2, 1, 3, 2]:
+			st.add_index(2 * i + k)
 	st.generate_normals()
-	var material := _factory.plush(color)
-	_add_part(bone, st.commit(), material, Vector3.ZERO, Vector3.ZERO)
-	# Barra do capuz, que também esconde a borda aberta da malha.
-	for v in 44:
-		_ball(
+	_add_part(bone, MeshJoiner.finish(st), gold, Vector3.ZERO, Vector3.ZERO)
+	for height: float in [0.001, 0.027]:
+		for i in STEPS:
+			_rod(
+				bone,
+				0.0028,
+				gold,
+				_around_head(base, size, TAU * i / STEPS, height),
+				_around_head(base, size, TAU * (i + 1) / STEPS, height)
+			)
+	for i in POINTS:
+		var tip := TAU * (i + 0.5) / POINTS
+		_ball(bone, 0.0065, gold, _around_head(base, size, tip, 0.08))
+		_ball(bone, 0.0075, _factory.metal(RAINBOW[i % 6]), _around_head(base, size, tip, 0.014))
+		_ball(bone, 0.004, _factory.pearl(), _around_head(base, size, TAU * i / POINTS, 0.014))
+
+
+## Guirlanda de ramo verde com folhas e flores encostadas, apoiada no cabelo.
+func _flowers() -> void:
+	const FLOWERS := 18
+	const STEPS := 48
+	var bone := _attach_to_bone("Bip01 Head")
+	var base := _head_top() - Vector3(0, 0.055, 0)
+	var size := _head_size(base.y) * 0.97
+	var green := _factory.matte(Color(0.2, 0.45, 0.16))
+	for i in STEPS:
+		_rod(
 			bone,
-			0.0135,
-			_factory.plush(color.lightened(0.12)),
-			center + _hood_point(deg_to_rad(OPENING), TAU * v / 44)
+			0.004,
+			green,
+			_around_head(base, size, TAU * i / STEPS, 0.004 * sin(i * 1.7)),
+			_around_head(base, size, TAU * (i + 1) / STEPS, 0.004 * sin((i + 1) * 1.7))
 		)
-	return center
+	for i in FLOWERS:
+		var a := TAU * i / FLOWERS
+		var big := i % 2 == 0
+		var place := _around_head(base, size, a, 0.003 if big else -0.004)
+		var outward := Basis(Vector3.UP, a) * Basis(Vector3.RIGHT, -0.25)
+		var paint := _factory.matte(
+			[Color(1, 0.55, 0.7), Color(1, 0.93, 0.95), Color(0.75, 0.55, 0.95)][i % 3]
+		)
+		var radius := 0.025 if big else 0.019
+		var petals := _add_part(
+			bone,
+			_factory.mesh(["flower", radius], PartFactory.flower.bind(radius)),
+			paint,
+			place + outward.z * 0.005,
+			Vector3.ZERO
+		)
+		petals.basis = outward * Basis(Vector3.BACK, i * 0.9)
+		_ball(bone, radius * 0.3, _factory.matte(Color(1, 0.8, 0.2)), place + outward.z * 0.008)
+		for side: float in [-1.0, 1.0]:
+			var leaf := _add_part(
+				bone,
+				_factory.mesh(["leaf"], PartFactory.leaf.bind(0.042)),
+				green,
+				_around_head(base, size, a + side * 0.12, 0.0),
+				Vector3.ZERO
+			)
+			leaf.basis = outward * Basis(Vector3.BACK, -side * (0.8 if big else 2.3))
 
 
-## Ponto da superfície do capuz; `a` vai da nuca para a frente e `b` dá a volta.
-static func _hood_point(a: float, b: float) -> Vector3:
-	var n := Vector3(sin(a) * cos(b), sin(a) * sin(b), -cos(a))
-	var p := n * Vector3(0.123, 0.165, 0.152)
-	if n.y < -0.35:  # desce até os ombros
-		p.y -= 0.05 * smoothstep(-0.35, -0.9, n.y)
-	return p
+## Metade da largura e do comprimento da cabeça com cabelo na altura `height`.
+func _head_size(height: float) -> Vector2:
+	var size := Vector2(0.07, 0.08)
+	var middle := _head_middle()
+	for v: Vector3 in _face[Mesh.ARRAY_VERTEX]:
+		var point := v * Z_UP_TO_Y_UP
+		if absf(point.y - height) < 0.008:
+			size.x = maxf(size.x, absf(point.x - middle.x))
+			size.y = maxf(size.y, absf(point.z - middle.z))
+	return size + Vector2(0.004, 0.004)
+
+
+## Ponto em volta da cabeça: `angle` 0 é a testa; mais alto, um pouco mais aberto.
+func _around_head(base: Vector3, size: Vector2, angle: float, height: float) -> Vector3:
+	var spread := 1.0 + 1.6 * maxf(height, 0.0)
+	return base + Vector3(sin(angle) * size.x * spread, height, cos(angle) * size.y * spread)
 
 
 # --- peças ---
+
+
+## Cone de `base` até `base + way`.
+func _spike(parent: Node3D, material: Material, base: Vector3, way: Vector3, radius: float) -> void:
+	_stretch(
+		_add_part(parent, _factory.spike(), material, base + way / 2, Vector3.ZERO), way, radius
+	)
+
+
+## Aponta um cilindro de tamanho 1 para `way`, com o comprimento dele.
+func _stretch(node: Node3D, way: Vector3, radius: float) -> void:
+	node.quaternion = Quaternion(Vector3.UP, way.normalized())
+	node.scale = Vector3(radius, way.length(), radius)
+
+
+## Junta as peças de mesmo osso e material numa malha só: cada peça solta é um desenho a mais
+## por quadro, e o celular não dá conta de centenas.
+func _merge_parts() -> void:
+	for hook in _roots:
+		if hook is not BoneAttachment3D:
+			continue
+		var groups := {}
+		for node in hook.get_child(0).get_children():
+			var part := node as MeshInstance3D
+			if part:
+				groups.get_or_add(part.material_override, []).append(part)
+		for material: Material in groups:
+			var parts: Array = groups[material]
+			if parts.size() == 1:
+				continue
+			var joiner := MeshJoiner.new()
+			for part: MeshInstance3D in parts:
+				joiner.append(MeshJoiner.arrays_of(part.mesh), part.transform)
+				part.free()
+			_add_part(hook.get_child(0), joiner.mesh(), material, Vector3.ZERO, Vector3.ZERO)
 
 
 ## Nó que acompanha um osso; os filhos usam as coordenadas do corpo em repouso, em metros.
@@ -453,9 +294,13 @@ func _bone_point(bone: String) -> Vector3:
 	return _rest_pose(bone).origin * Z_UP_TO_Y_UP
 
 
-func _head_top() -> Vector3:
+func _head_middle() -> Vector3:
 	var eyes := (_bone_point("Bip01 REye") + _bone_point("Bip01 LEye")) / 2
-	var top := eyes + Vector3(0, 0.12, -0.085)
+	return eyes + Vector3(0, 0.12, -0.085)
+
+
+func _head_top() -> Vector3:
+	var top := _head_middle()
 	for v: Vector3 in _face[Mesh.ARRAY_VERTEX]:
 		top.y = maxf(top.y, v.z)
 	return top
@@ -508,10 +353,5 @@ func _ball(parent: Node3D, radius: float, material: Material, place: Vector3) ->
 
 
 func _rod(parent: Node3D, radius: float, material: Material, from: Vector3, to: Vector3) -> void:
-	var cylinder := CylinderMesh.new()
-	cylinder.top_radius = radius
-	cylinder.bottom_radius = radius
-	cylinder.height = from.distance_to(to)
-	cylinder.radial_segments = 8
-	var node := _add_part(parent, cylinder, material, (from + to) / 2, Vector3.ZERO)
-	node.quaternion = Quaternion(Vector3.UP, (to - from).normalized())
+	var middle := (from + to) / 2
+	_stretch(_add_part(parent, _factory.rod(), material, middle, Vector3.ZERO), to - from, radius)

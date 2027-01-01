@@ -40,6 +40,7 @@ func _run_tests() -> void:
 	voice.attach_plugin(plugin)
 	_check("começa sentindo batidas", plugin.requests == ["startKnockDetection"])
 	await _test_touch(game)
+	_test_dance(game)
 
 	voice._on_permission_result(Voice.PERMISSION, false)
 	_check(
@@ -102,6 +103,10 @@ func _test_touch(game: Node) -> void:
 		"toque com o dedo tremendo mexe na cabeça",
 		character._anim.current_animation == "mocap/head"
 	)
+	for side: float in [-1.0, 1.0]:
+		_drag(head + Vector2(side * 60, 0), Vector2.ZERO)
+		var axis := skeleton.global_basis * character._gaze._sway_axis
+		_check("toque de um lado empurra para o outro", signf(axis.z) == side)
 	character._anim.play(Character.IDLE)
 
 	_drag(head, Vector2(200, 0), false)
@@ -120,6 +125,49 @@ func _test_touch(game: Node) -> void:
 		is_equal_approx(character.rotation.y, turn) and not character._gaze.following
 	)
 	game._set_style_panel_open(false)
+
+
+func _test_dance(game: Node) -> void:
+	var anim: AnimationPlayer = game._character._anim
+	var button: Button = game.get_node("%DanceButton")
+	var menu: Control = game.get_node("%DanceMenu")
+	var music: AudioStreamPlayer = game.get_node("%Music")
+	for i in Character.DANCES.size():
+		var dance: String = Character.DANCES.keys()[i]
+		button.button_pressed = true
+		_check("o botão abre o menu", menu.visible)
+		menu.get_child(i).pressed.emit()
+		_check(
+			"escolher %s dança com a música dela" % dance,
+			(
+				anim.current_animation == "mocap/" + dance
+				and music.playing
+				and music.stream.resource_path.get_file() == dance + ".ogg"
+				and not menu.visible
+			)
+		)
+		var turns := 0
+		while anim.current_animation == "mocap/" + dance and turns < 10:
+			anim.advance(60.0)
+			turns += 1
+		_check(
+			"%s repete, acaba e a música para" % dance,
+			(
+				turns == Character.DANCES[dance][1]
+				and anim.current_animation == Character.IDLE
+				and not music.playing
+				and game._title.text == "Hip hip..."
+			)
+		)
+	game._dance("dance_russian")
+	game._character.play_gesture("head")
+	_check("tocar no personagem para a música", not music.playing)
+	game._dance("dance_russian")
+	game._show_listening("", true)
+	_check(
+		"o microfone para a dança", not music.playing and anim.current_animation == Character.IDLE
+	)
+	game._show_listening("", false)
 
 
 ## Encosta o dedo, arrasta e, se `lift`, solta.
